@@ -1,0 +1,18 @@
+# Dependencies
+node_modules/
+
+# Remotion build & rendered video outputs
+out/
+.remotion/
+*.mp4
+*.mov
+*.webm
+
+# Python & audio scratch
+__pycache__/
+*.pyc
+test_suara.mp3
+
+# OS & editor
+.DS_Store
+Thumbs.db

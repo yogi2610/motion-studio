@@ -1,0 +1,51 @@
+{
+    "projectTitle": "Kenapa Langit Berwarna Oranye Saat Pagi Datang",
+    "fps": 30,
+    "defaultVoice": "id-ID-ArdiNeural",
+    "defaultRate": "+10%",
+    "defaultPitch": "+0Hz",
+    "scenes": [
+        {
+            "id": "scene_01_hook",
+            "text": "Sebenarnya matahari tidak pernah berubah warna. Langit kita saja yang lagi pasang filter alami setiap pagi!",
+            "mascot": "shock",
+            "pauseAfter": 0.2,
+            "sfx": "pop"
+        },
+        {
+            "id": "scene_02_spectrum",
+            "text": "Cahaya matahari aslinya berwarna putih, gabungan dari berbagai warna pelangi dengan panjang gelombang berbeda.",
+            "mascot": "think",
+            "pauseAfter": 0.25,
+            "sfx": "whoosh"
+        },
+        {
+            "id": "scene_03_filter",
+            "text": "Saat pagi hari, posisi matahari masih rendah sehingga sinarnya menembus lapisan atmosfer yang jauh lebih tebal.",
+            "mascot": "point",
+            "pauseAfter": 0.25,
+            "sfx": "ding"
+        },
+        {
+            "id": "scene_04_scatter",
+            "text": "Filter udara ini menyaring dan memantulkan gelombang biru yang pendek, sementara gelombang oranye lolos lurus ke mata kita.",
+            "mascot": "smug",
+            "pauseAfter": 0.25,
+            "sfx": "stamp"
+        },
+        {
+            "id": "scene_05_noon",
+            "text": "Begitu siang tiba dan matahari tepat di atas kepala, lapisan filternya menipis, jadi langit kembali biru cerah.",
+            "mascot": "point",
+            "pauseAfter": 0.25,
+            "sfx": "click"
+        },
+        {
+            "id": "scene_06_outro",
+            "text": "Jadi pemandangan jingga di pagi hari itu bukan editan alam, melainkan efek filter optik atmosfer bumi.",
+            "mascot": "happy",
+            "pauseAfter": 0.4,
+            "sfx": "ding"
+        }
+    ]
+}
