@@ -1,5 +1,5 @@
-// File ini digenerate otomatis oleh scripts/build_audio.py
-// Jangan edit manual—ubah script.json lalu jalankan ulang skripnya.
+// File ini digenerate otomatis oleh scripts/import_srt.py
+// Jangan edit manual—jalankan ulang skrip jika audio/SRT berubah.
 
 export interface WordTiming {
   word: string;
@@ -21,579 +21,1072 @@ export interface SceneTiming {
   words: WordTiming[];
 }
 
-export const PROJECT_TITLE = "Kenapa Langit Berwarna Oranye Saat Pagi Datang";
+export const PROJECT_TITLE = "5 Obrolan Nggak Romantis Sebelum Lamaran";
 export const FPS = 30;
-export const TOTAL_DURATION_FRAMES = 1152;
+export const TOTAL_DURATION_FRAMES = 2702;
 
 export const SCENES: SceneTiming[] = [
   {
-    "id": "scene_01_hook",
-    "text": "Sebenarnya matahari tidak pernah berubah warna. Langit kita saja yang lagi pasang filter alami setiap pagi!",
-    "audioFile": "audio/scene_01_hook.mp3",
-    "mascot": "shock",
+    "id": "scene_01",
+    "text": "Cinta doang nggak cukup bayar katering. Kalau 5 topik ini belum dibahas, tunda dulu lamarannya.",
+    "audioFile": "audio/scene_01.mp3",
+    "mascot": "idle",
     "sfx": "pop",
-    "audioDurationSec": 6.264,
-    "durationInSeconds": 6.464,
-    "durationInFrames": 194,
+    "audioDurationSec": 7.222,
+    "durationInSeconds": 7.222,
+    "durationInFrames": 225,
     "words": [
       {
-        "word": "Sebenarnya",
-        "startFrame": 2,
-        "endFrame": 18
-      },
-      {
-        "word": "matahari",
-        "startFrame": 17,
-        "endFrame": 31
-      },
-      {
-        "word": "tidak",
-        "startFrame": 30,
-        "endFrame": 38
-      },
-      {
-        "word": "pernah",
-        "startFrame": 37,
-        "endFrame": 44
-      },
-      {
-        "word": "berubah",
-        "startFrame": 43,
-        "endFrame": 53
-      },
-      {
-        "word": "warna",
-        "startFrame": 52,
-        "endFrame": 67
-      },
-      {
-        "word": "Langit",
-        "startFrame": 89,
-        "endFrame": 98
-      },
-      {
-        "word": "kita",
-        "startFrame": 97,
-        "endFrame": 103
-      },
-      {
-        "word": "saja",
-        "startFrame": 102,
-        "endFrame": 112
-      },
-      {
-        "word": "yang",
-        "startFrame": 111,
-        "endFrame": 115
-      },
-      {
-        "word": "lagi",
-        "startFrame": 114,
-        "endFrame": 121
-      },
-      {
-        "word": "pasang",
-        "startFrame": 120,
-        "endFrame": 128
-      },
-      {
-        "word": "filter",
-        "startFrame": 127,
-        "endFrame": 136
-      },
-      {
-        "word": "alami",
-        "startFrame": 135,
-        "endFrame": 144
-      },
-      {
-        "word": "setiap",
-        "startFrame": 143,
-        "endFrame": 152
-      },
-      {
-        "word": "pagi",
-        "startFrame": 151,
-        "endFrame": 165
-      }
-    ],
-    "startFrame": 0,
-    "endFrame": 194
-  },
-  {
-    "id": "scene_02_spectrum",
-    "text": "Cahaya matahari aslinya berwarna putih, gabungan dari berbagai warna pelangi dengan panjang gelombang berbeda.",
-    "audioFile": "audio/scene_02_spectrum.mp3",
-    "mascot": "think",
-    "sfx": "whoosh",
-    "audioDurationSec": 5.952,
-    "durationInSeconds": 6.202,
-    "durationInFrames": 187,
-    "words": [
-      {
-        "word": "Cahaya",
-        "startFrame": 3,
-        "endFrame": 13
-      },
-      {
-        "word": "matahari",
-        "startFrame": 12,
-        "endFrame": 23
-      },
-      {
-        "word": "aslinya",
-        "startFrame": 22,
-        "endFrame": 35
-      },
-      {
-        "word": "berwarna",
-        "startFrame": 34,
-        "endFrame": 46
-      },
-      {
-        "word": "putih",
-        "startFrame": 45,
-        "endFrame": 61
-      },
-      {
-        "word": "gabungan",
-        "startFrame": 67,
-        "endFrame": 81
-      },
-      {
-        "word": "dari",
-        "startFrame": 80,
-        "endFrame": 85
-      },
-      {
-        "word": "berbagai",
-        "startFrame": 84,
-        "endFrame": 96
-      },
-      {
-        "word": "warna",
-        "startFrame": 95,
-        "endFrame": 102
-      },
-      {
-        "word": "pelangi",
-        "startFrame": 101,
-        "endFrame": 112
-      },
-      {
-        "word": "dengan",
-        "startFrame": 111,
-        "endFrame": 119
-      },
-      {
-        "word": "panjang",
-        "startFrame": 118,
-        "endFrame": 129
-      },
-      {
-        "word": "gelombang",
-        "startFrame": 128,
-        "endFrame": 139
-      },
-      {
-        "word": "berbeda",
-        "startFrame": 138,
-        "endFrame": 156
-      }
-    ],
-    "startFrame": 194,
-    "endFrame": 381
-  },
-  {
-    "id": "scene_03_filter",
-    "text": "Saat pagi hari, posisi matahari masih rendah sehingga sinarnya menembus lapisan atmosfer yang jauh lebih tebal.",
-    "audioFile": "audio/scene_03_filter.mp3",
-    "mascot": "point",
-    "sfx": "ding",
-    "audioDurationSec": 6.144,
-    "durationInSeconds": 6.394,
-    "durationInFrames": 192,
-    "words": [
-      {
-        "word": "Saat",
-        "startFrame": 2,
-        "endFrame": 12
-      },
-      {
-        "word": "pagi",
-        "startFrame": 11,
-        "endFrame": 17
-      },
-      {
-        "word": "hari",
-        "startFrame": 16,
-        "endFrame": 31
-      },
-      {
-        "word": "posisi",
-        "startFrame": 38,
-        "endFrame": 49
-      },
-      {
-        "word": "matahari",
-        "startFrame": 48,
-        "endFrame": 61
-      },
-      {
-        "word": "masih",
-        "startFrame": 60,
-        "endFrame": 68
-      },
-      {
-        "word": "rendah",
-        "startFrame": 67,
-        "endFrame": 75
-      },
-      {
-        "word": "sehingga",
-        "startFrame": 74,
-        "endFrame": 84
-      },
-      {
-        "word": "sinarnya",
-        "startFrame": 83,
-        "endFrame": 95
-      },
-      {
-        "word": "menembus",
-        "startFrame": 94,
-        "endFrame": 106
-      },
-      {
-        "word": "lapisan",
-        "startFrame": 105,
-        "endFrame": 116
-      },
-      {
-        "word": "atmosfer",
-        "startFrame": 115,
-        "endFrame": 130
-      },
-      {
-        "word": "yang",
-        "startFrame": 129,
-        "endFrame": 135
-      },
-      {
-        "word": "jauh",
-        "startFrame": 134,
-        "endFrame": 143
-      },
-      {
-        "word": "lebih",
-        "startFrame": 142,
-        "endFrame": 149
-      },
-      {
-        "word": "tebal",
-        "startFrame": 148,
-        "endFrame": 162
-      }
-    ],
-    "startFrame": 381,
-    "endFrame": 573
-  },
-  {
-    "id": "scene_04_scatter",
-    "text": "Filter udara ini menyaring dan memantulkan gelombang biru yang pendek, sementara gelombang oranye lolos lurus ke mata kita.",
-    "audioFile": "audio/scene_04_scatter.mp3",
-    "mascot": "smug",
-    "sfx": "stamp",
-    "audioDurationSec": 6.096,
-    "durationInSeconds": 6.346,
-    "durationInFrames": 191,
-    "words": [
-      {
-        "word": "Filter",
-        "startFrame": 3,
-        "endFrame": 12
-      },
-      {
-        "word": "udara",
-        "startFrame": 11,
-        "endFrame": 19
-      },
-      {
-        "word": "ini",
-        "startFrame": 18,
-        "endFrame": 24
-      },
-      {
-        "word": "menyaring",
-        "startFrame": 24,
-        "endFrame": 36
-      },
-      {
-        "word": "dan",
-        "startFrame": 35,
-        "endFrame": 39
-      },
-      {
-        "word": "memantulkan",
-        "startFrame": 39,
-        "endFrame": 54
-      },
-      {
-        "word": "gelombang",
+        "word": "Cinta",
         "startFrame": 53,
-        "endFrame": 63
+        "endFrame": 58
       },
       {
-        "word": "biru",
-        "startFrame": 62,
-        "endFrame": 69
+        "word": "doang",
+        "startFrame": 57,
+        "endFrame": 62
       },
       {
-        "word": "yang",
-        "startFrame": 68,
+        "word": "nggak",
+        "startFrame": 61,
+        "endFrame": 66
+      },
+      {
+        "word": "cukup",
+        "startFrame": 65,
+        "endFrame": 70
+      },
+      {
+        "word": "bayar",
+        "startFrame": 69,
         "endFrame": 74
       },
       {
-        "word": "pendek",
+        "word": "katering.",
         "startFrame": 73,
-        "endFrame": 87
+        "endFrame": 81
       },
       {
-        "word": "sementara",
+        "word": "Kalau",
+        "startFrame": 87,
+        "endFrame": 101
+      },
+      {
+        "word": "5",
+        "startFrame": 100,
+        "endFrame": 103
+      },
+      {
+        "word": "topik",
+        "startFrame": 102,
+        "endFrame": 116
+      },
+      {
+        "word": "ini",
+        "startFrame": 115,
+        "endFrame": 123
+      },
+      {
+        "word": "belum",
+        "startFrame": 122,
+        "endFrame": 136
+      },
+      {
+        "word": "dibahas,",
+        "startFrame": 135,
+        "endFrame": 156
+      },
+      {
+        "word": "tunda",
+        "startFrame": 155,
+        "endFrame": 168
+      },
+      {
+        "word": "dulu",
+        "startFrame": 167,
+        "endFrame": 178
+      },
+      {
+        "word": "lamarannya.",
+        "startFrame": 177,
+        "endFrame": 200
+      }
+    ],
+    "startFrame": 0,
+    "endFrame": 225
+  },
+  {
+    "id": "scene_02",
+    "text": "Satu, tempat tinggal setelah menikah. Mau ngontrak mandiri atau tinggal bareng orang tua.",
+    "audioFile": "audio/scene_02.mp3",
+    "mascot": "idle",
+    "sfx": "whoosh",
+    "audioDurationSec": 7.092,
+    "durationInSeconds": 7.092,
+    "durationInFrames": 221,
+    "words": [
+      {
+        "word": "Satu,",
+        "startFrame": 16,
+        "endFrame": 28
+      },
+      {
+        "word": "tempat",
+        "startFrame": 27,
+        "endFrame": 42
+      },
+      {
+        "word": "tinggal",
+        "startFrame": 41,
+        "endFrame": 58
+      },
+      {
+        "word": "setelah",
+        "startFrame": 57,
+        "endFrame": 74
+      },
+      {
+        "word": "menikah.",
+        "startFrame": 73,
+        "endFrame": 92
+      },
+      {
+        "word": "Mau",
+        "startFrame": 115,
+        "endFrame": 122
+      },
+      {
+        "word": "ngontrak",
+        "startFrame": 121,
+        "endFrame": 138
+      },
+      {
+        "word": "mandiri",
+        "startFrame": 137,
+        "endFrame": 152
+      },
+      {
+        "word": "atau",
+        "startFrame": 151,
+        "endFrame": 159
+      },
+      {
+        "word": "tinggal",
+        "startFrame": 159,
+        "endFrame": 173
+      },
+      {
+        "word": "bareng",
+        "startFrame": 172,
+        "endFrame": 185
+      },
+      {
+        "word": "orang",
+        "startFrame": 184,
+        "endFrame": 195
+      },
+      {
+        "word": "tua.",
+        "startFrame": 194,
+        "endFrame": 203
+      }
+    ],
+    "startFrame": 225,
+    "endFrame": 446
+  },
+  {
+    "id": "scene_03",
+    "text": "Kalau nggak disepakati, baru sebulan menikah bisa langsung muncul drama canggung di rumah mertua.",
+    "audioFile": "audio/scene_03.mp3",
+    "mascot": "idle",
+    "sfx": "whoosh",
+    "audioDurationSec": 6.172,
+    "durationInSeconds": 6.172,
+    "durationInFrames": 194,
+    "words": [
+      {
+        "word": "Kalau",
+        "startFrame": 9,
+        "endFrame": 21
+      },
+      {
+        "word": "nggak",
+        "startFrame": 20,
+        "endFrame": 32
+      },
+      {
+        "word": "disepakati,",
+        "startFrame": 31,
+        "endFrame": 55
+      },
+      {
+        "word": "baru",
+        "startFrame": 54,
+        "endFrame": 64
+      },
+      {
+        "word": "sebulan",
+        "startFrame": 63,
+        "endFrame": 79
+      },
+      {
+        "word": "menikah",
+        "startFrame": 78,
+        "endFrame": 94
+      },
+      {
+        "word": "bisa",
+        "startFrame": 93,
+        "endFrame": 102
+      },
+      {
+        "word": "langsung",
+        "startFrame": 101,
+        "endFrame": 120
+      },
+      {
+        "word": "muncul",
+        "startFrame": 119,
+        "endFrame": 130
+      },
+      {
+        "word": "drama",
+        "startFrame": 129,
+        "endFrame": 139
+      },
+      {
+        "word": "canggung",
+        "startFrame": 138,
+        "endFrame": 154
+      },
+      {
+        "word": "di",
+        "startFrame": 153,
+        "endFrame": 157
+      },
+      {
+        "word": "rumah",
+        "startFrame": 156,
+        "endFrame": 166
+      },
+      {
+        "word": "mertua.",
+        "startFrame": 165,
+        "endFrame": 179
+      }
+    ],
+    "startFrame": 446,
+    "endFrame": 640
+  },
+  {
+    "id": "scene_04",
+    "text": "Karena beda kebiasaan sehari-hari.",
+    "audioFile": "audio/scene_04.mp3",
+    "mascot": "idle",
+    "sfx": "whoosh",
+    "audioDurationSec": 2.312,
+    "durationInSeconds": 2.312,
+    "durationInFrames": 78,
+    "words": [
+      {
+        "word": "Karena",
+        "startFrame": 5,
+        "endFrame": 16
+      },
+      {
+        "word": "beda",
+        "startFrame": 15,
+        "endFrame": 22
+      },
+      {
+        "word": "kebiasaan",
+        "startFrame": 21,
+        "endFrame": 37
+      },
+      {
+        "word": "sehari-hari.",
+        "startFrame": 36,
+        "endFrame": 56
+      }
+    ],
+    "startFrame": 640,
+    "endFrame": 718
+  },
+  {
+    "id": "scene_05",
+    "text": "Dua, manajemen gaji dan keuangan.",
+    "audioFile": "audio/scene_05.mp3",
+    "mascot": "idle",
+    "sfx": "whoosh",
+    "audioDurationSec": 3.782,
+    "durationInSeconds": 3.782,
+    "durationInFrames": 122,
+    "words": [
+      {
+        "word": "Dua,",
+        "startFrame": 13,
+        "endFrame": 25
+      },
+      {
+        "word": "manajemen",
+        "startFrame": 24,
+        "endFrame": 54
+      },
+      {
+        "word": "gaji",
+        "startFrame": 53,
+        "endFrame": 65
+      },
+      {
+        "word": "dan",
+        "startFrame": 64,
+        "endFrame": 74
+      },
+      {
+        "word": "keuangan.",
+        "startFrame": 73,
+        "endFrame": 100
+      }
+    ],
+    "startFrame": 718,
+    "endFrame": 840
+  },
+  {
+    "id": "scene_06",
+    "text": "Apakah penghasilan digabung semua atau patungan per pos? Tanpa aturan jelas, hal sepele seperti jatah belanja atau nongkrong bisa berubah jadi saling curiga setiap akhir bulan.",
+    "audioFile": "audio/scene_06.mp3",
+    "mascot": "idle",
+    "sfx": "whoosh",
+    "audioDurationSec": 12.642,
+    "durationInSeconds": 12.642,
+    "durationInFrames": 388,
+    "words": [
+      {
+        "word": "Apakah",
+        "startFrame": 13,
+        "endFrame": 27
+      },
+      {
+        "word": "penghasilan",
+        "startFrame": 26,
+        "endFrame": 50
+      },
+      {
+        "word": "digabung",
+        "startFrame": 49,
+        "endFrame": 67
+      },
+      {
+        "word": "semua",
+        "startFrame": 66,
+        "endFrame": 78
+      },
+      {
+        "word": "atau",
+        "startFrame": 77,
+        "endFrame": 86
+      },
+      {
+        "word": "patungan",
+        "startFrame": 85,
+        "endFrame": 103
+      },
+      {
+        "word": "per pos?",
+        "startFrame": 102,
+        "endFrame": 118
+      },
+      {
+        "word": "Tanpa",
+        "startFrame": 135,
+        "endFrame": 148
+      },
+      {
+        "word": "aturan",
+        "startFrame": 147,
+        "endFrame": 163
+      },
+      {
+        "word": "jelas,",
+        "startFrame": 162,
+        "endFrame": 178
+      },
+      {
+        "word": "hal",
+        "startFrame": 177,
+        "endFrame": 185
+      },
+      {
+        "word": "sepele",
+        "startFrame": 184,
+        "endFrame": 200
+      },
+      {
+        "word": "seperti",
+        "startFrame": 199,
+        "endFrame": 217
+      },
+      {
+        "word": "jatah",
+        "startFrame": 216,
+        "endFrame": 229
+      },
+      {
+        "word": "belanja",
+        "startFrame": 228,
+        "endFrame": 246
+      },
+      {
+        "word": "atau",
+        "startFrame": 245,
+        "endFrame": 255
+      },
+      {
+        "word": "nongkrong",
+        "startFrame": 254,
+        "endFrame": 276
+      },
+      {
+        "word": "bisa",
+        "startFrame": 275,
+        "endFrame": 285
+      },
+      {
+        "word": "berubah",
+        "startFrame": 284,
+        "endFrame": 301
+      },
+      {
+        "word": "jadi",
+        "startFrame": 300,
+        "endFrame": 310
+      },
+      {
+        "word": "saling",
+        "startFrame": 309,
+        "endFrame": 323
+      },
+      {
+        "word": "curiga",
+        "startFrame": 322,
+        "endFrame": 337
+      },
+      {
+        "word": "setiap",
+        "startFrame": 336,
+        "endFrame": 351
+      },
+      {
+        "word": "akhir",
+        "startFrame": 350,
+        "endFrame": 359
+      },
+      {
+        "word": "bulan.",
+        "startFrame": 358,
+        "endFrame": 369
+      }
+    ],
+    "startFrame": 840,
+    "endFrame": 1228
+  },
+  {
+    "id": "scene_07",
+    "text": "Tiga, utang lama dan cicilan. Cicilan kartu kredit, paylater atau tanggungan sebelum menikah, wajib dibuka di awal.",
+    "audioFile": "audio/scene_07.mp3",
+    "mascot": "idle",
+    "sfx": "whoosh",
+    "audioDurationSec": 9.722,
+    "durationInSeconds": 9.722,
+    "durationInFrames": 300,
+    "words": [
+      {
+        "word": "Tiga,",
+        "startFrame": 9,
+        "endFrame": 27
+      },
+      {
+        "word": "utang",
+        "startFrame": 26,
+        "endFrame": 43
+      },
+      {
+        "word": "lama",
+        "startFrame": 42,
+        "endFrame": 56
+      },
+      {
+        "word": "dan",
+        "startFrame": 55,
+        "endFrame": 66
+      },
+      {
+        "word": "cicilan.",
+        "startFrame": 65,
+        "endFrame": 92
+      },
+      {
+        "word": "Cicilan",
+        "startFrame": 111,
+        "endFrame": 129
+      },
+      {
+        "word": "kartu",
+        "startFrame": 128,
+        "endFrame": 140
+      },
+      {
+        "word": "kredit,",
+        "startFrame": 139,
+        "endFrame": 157
+      },
+      {
+        "word": "paylater",
+        "startFrame": 156,
+        "endFrame": 178
+      },
+      {
+        "word": "atau",
+        "startFrame": 177,
+        "endFrame": 187
+      },
+      {
+        "word": "tanggungan",
+        "startFrame": 186,
+        "endFrame": 213
+      },
+      {
+        "word": "sebelum",
+        "startFrame": 212,
+        "endFrame": 229
+      },
+      {
+        "word": "menikah,",
+        "startFrame": 228,
+        "endFrame": 246
+      },
+      {
+        "word": "wajib",
+        "startFrame": 245,
+        "endFrame": 257
+      },
+      {
+        "word": "dibuka",
+        "startFrame": 256,
+        "endFrame": 270
+      },
+      {
+        "word": "di",
+        "startFrame": 269,
+        "endFrame": 275
+      },
+      {
+        "word": "awal.",
+        "startFrame": 274,
+        "endFrame": 286
+      }
+    ],
+    "startFrame": 1228,
+    "endFrame": 1528
+  },
+  {
+    "id": "scene_08",
+    "text": "Jangan sampai pasangan mu kaget saat tahu gaji bulanan langsung habis buat bayar tagihan masa lalu.",
+    "audioFile": "audio/scene_08.mp3",
+    "mascot": "idle",
+    "sfx": "whoosh",
+    "audioDurationSec": 5.932,
+    "durationInSeconds": 5.932,
+    "durationInFrames": 186,
+    "words": [
+      {
+        "word": "Jangan",
+        "startFrame": 5,
+        "endFrame": 17
+      },
+      {
+        "word": "sampai",
+        "startFrame": 16,
+        "endFrame": 28
+      },
+      {
+        "word": "pasangan",
+        "startFrame": 27,
+        "endFrame": 43
+      },
+      {
+        "word": "mu",
+        "startFrame": 42,
+        "endFrame": 50
+      },
+      {
+        "word": "kaget",
+        "startFrame": 49,
+        "endFrame": 55
+      },
+      {
+        "word": "saat",
+        "startFrame": 54,
+        "endFrame": 62
+      },
+      {
+        "word": "tahu",
+        "startFrame": 61,
+        "endFrame": 70
+      },
+      {
+        "word": "gaji",
+        "startFrame": 69,
+        "endFrame": 77
+      },
+      {
+        "word": "bulanan",
+        "startFrame": 76,
+        "endFrame": 90
+      },
+      {
+        "word": "langsung",
+        "startFrame": 89,
+        "endFrame": 106
+      },
+      {
+        "word": "habis",
+        "startFrame": 105,
+        "endFrame": 115
+      },
+      {
+        "word": "buat",
+        "startFrame": 114,
+        "endFrame": 123
+      },
+      {
+        "word": "bayar",
+        "startFrame": 122,
+        "endFrame": 132
+      },
+      {
+        "word": "tagihan",
+        "startFrame": 131,
+        "endFrame": 146
+      },
+      {
+        "word": "masa",
+        "startFrame": 145,
+        "endFrame": 153
+      },
+      {
+        "word": "lalu.",
+        "startFrame": 152,
+        "endFrame": 163
+      }
+    ],
+    "startFrame": 1528,
+    "endFrame": 1714
+  },
+  {
+    "id": "scene_09",
+    "text": "Empat, batas campur tangan keluarga. Seberapa jauh orang tua boleh ikut menentukan keputusan rumah tangga kalian.",
+    "audioFile": "audio/scene_09.mp3",
+    "mascot": "idle",
+    "sfx": "whoosh",
+    "audioDurationSec": 7.632,
+    "durationInSeconds": 7.632,
+    "durationInFrames": 237,
+    "words": [
+      {
+        "word": "Empat,",
+        "startFrame": 15,
+        "endFrame": 30
+      },
+      {
+        "word": "batas",
+        "startFrame": 29,
+        "endFrame": 43
+      },
+      {
+        "word": "campur",
+        "startFrame": 42,
+        "endFrame": 57
+      },
+      {
+        "word": "tangan",
+        "startFrame": 56,
+        "endFrame": 72
+      },
+      {
+        "word": "keluarga.",
+        "startFrame": 71,
+        "endFrame": 94
+      },
+      {
+        "word": "Seberapa",
+        "startFrame": 110,
+        "endFrame": 126
+      },
+      {
+        "word": "jauh",
+        "startFrame": 125,
+        "endFrame": 133
+      },
+      {
+        "word": "orang",
+        "startFrame": 132,
+        "endFrame": 141
+      },
+      {
+        "word": "tua",
+        "startFrame": 140,
+        "endFrame": 147
+      },
+      {
+        "word": "boleh",
+        "startFrame": 146,
+        "endFrame": 156
+      },
+      {
+        "word": "ikut",
+        "startFrame": 155,
+        "endFrame": 163
+      },
+      {
+        "word": "menentukan",
+        "startFrame": 162,
+        "endFrame": 180
+      },
+      {
+        "word": "keputusan",
+        "startFrame": 179,
+        "endFrame": 196
+      },
+      {
+        "word": "rumah",
+        "startFrame": 195,
+        "endFrame": 202
+      },
+      {
+        "word": "tangga",
+        "startFrame": 201,
+        "endFrame": 210
+      },
+      {
+        "word": "kalian.",
+        "startFrame": 209,
+        "endFrame": 219
+      }
+    ],
+    "startFrame": 1714,
+    "endFrame": 1951
+  },
+  {
+    "id": "scene_10",
+    "text": "Kalau batas ini kabur, konflik kecil suami istri bisa melebar jadi masalah dua keluarga besar.",
+    "audioFile": "audio/scene_10.mp3",
+    "mascot": "idle",
+    "sfx": "whoosh",
+    "audioDurationSec": 6.832,
+    "durationInSeconds": 6.832,
+    "durationInFrames": 213,
+    "words": [
+      {
+        "word": "Kalau",
+        "startFrame": 9,
+        "endFrame": 22
+      },
+      {
+        "word": "batas",
+        "startFrame": 21,
+        "endFrame": 34
+      },
+      {
+        "word": "ini",
+        "startFrame": 33,
+        "endFrame": 41
+      },
+      {
+        "word": "kabur,",
+        "startFrame": 40,
+        "endFrame": 55
+      },
+      {
+        "word": "konflik",
+        "startFrame": 54,
+        "endFrame": 71
+      },
+      {
+        "word": "kecil",
+        "startFrame": 70,
+        "endFrame": 83
+      },
+      {
+        "word": "suami",
+        "startFrame": 82,
+        "endFrame": 94
+      },
+      {
+        "word": "istri",
         "startFrame": 93,
         "endFrame": 106
       },
       {
-        "word": "gelombang",
+        "word": "bisa",
         "startFrame": 105,
-        "endFrame": 115
+        "endFrame": 114
       },
       {
-        "word": "oranye",
-        "startFrame": 114,
-        "endFrame": 124
-      },
-      {
-        "word": "lolos",
-        "startFrame": 123,
-        "endFrame": 132
-      },
-      {
-        "word": "lurus",
-        "startFrame": 131,
-        "endFrame": 140
-      },
-      {
-        "word": "ke",
-        "startFrame": 139,
-        "endFrame": 142
-      },
-      {
-        "word": "mata",
-        "startFrame": 141,
-        "endFrame": 148
-      },
-      {
-        "word": "kita",
-        "startFrame": 147,
-        "endFrame": 161
-      }
-    ],
-    "startFrame": 573,
-    "endFrame": 764
-  },
-  {
-    "id": "scene_05_noon",
-    "text": "Begitu siang tiba dan matahari tepat di atas kepala, lapisan filternya menipis, jadi langit kembali biru cerah.",
-    "audioFile": "audio/scene_05_noon.mp3",
-    "mascot": "point",
-    "sfx": "click",
-    "audioDurationSec": 6.408,
-    "durationInSeconds": 6.658,
-    "durationInFrames": 200,
-    "words": [
-      {
-        "word": "Begitu",
-        "startFrame": 3,
-        "endFrame": 12
-      },
-      {
-        "word": "siang",
-        "startFrame": 11,
-        "endFrame": 18
-      },
-      {
-        "word": "tiba",
-        "startFrame": 17,
-        "endFrame": 27
-      },
-      {
-        "word": "dan",
-        "startFrame": 26,
-        "endFrame": 31
-      },
-      {
-        "word": "matahari",
-        "startFrame": 30,
-        "endFrame": 42
-      },
-      {
-        "word": "tepat",
-        "startFrame": 41,
-        "endFrame": 50
-      },
-      {
-        "word": "di",
-        "startFrame": 49,
-        "endFrame": 52
-      },
-      {
-        "word": "atas",
-        "startFrame": 51,
-        "endFrame": 59
-      },
-      {
-        "word": "kepala",
-        "startFrame": 58,
-        "endFrame": 74
-      },
-      {
-        "word": "lapisan",
-        "startFrame": 81,
-        "endFrame": 93
-      },
-      {
-        "word": "filternya",
-        "startFrame": 92,
-        "endFrame": 104
-      },
-      {
-        "word": "menipis",
-        "startFrame": 103,
-        "endFrame": 120
+        "word": "melebar",
+        "startFrame": 113,
+        "endFrame": 129
       },
       {
         "word": "jadi",
-        "startFrame": 125,
-        "endFrame": 135
+        "startFrame": 128,
+        "endFrame": 137
       },
       {
-        "word": "langit",
-        "startFrame": 134,
-        "endFrame": 142
+        "word": "masalah",
+        "startFrame": 136,
+        "endFrame": 152
       },
       {
-        "word": "kembali",
-        "startFrame": 141,
-        "endFrame": 151
+        "word": "dua",
+        "startFrame": 151,
+        "endFrame": 158
       },
       {
-        "word": "biru",
-        "startFrame": 150,
+        "word": "keluarga",
+        "startFrame": 157,
+        "endFrame": 175
+      },
+      {
+        "word": "besar.",
+        "startFrame": 174,
+        "endFrame": 188
+      }
+    ],
+    "startFrame": 1951,
+    "endFrame": 2164
+  },
+  {
+    "id": "scene_11",
+    "text": "Lima, rencana anak.",
+    "audioFile": "audio/scene_11.mp3",
+    "mascot": "idle",
+    "sfx": "whoosh",
+    "audioDurationSec": 2.702,
+    "durationInSeconds": 2.702,
+    "durationInFrames": 90,
+    "words": [
+      {
+        "word": "Lima,",
+        "startFrame": 16,
+        "endFrame": 32
+      },
+      {
+        "word": "rencana",
+        "startFrame": 31,
+        "endFrame": 53
+      },
+      {
+        "word": "anak.",
+        "startFrame": 52,
+        "endFrame": 68
+      }
+    ],
+    "startFrame": 2164,
+    "endFrame": 2254
+  },
+  {
+    "id": "scene_12",
+    "text": "Kapan siap punya anak, berapa jumlahnya, dan bagaimana pembagian pengasuhannya. Beda ekspektasi di sini sering memicu tekanan batin berkepanjangan setelah menikah.",
+    "audioFile": "audio/scene_12.mp3",
+    "mascot": "idle",
+    "sfx": "whoosh",
+    "audioDurationSec": 10.502,
+    "durationInSeconds": 10.502,
+    "durationInFrames": 324,
+    "words": [
+      {
+        "word": "Kapan",
+        "startFrame": 12,
+        "endFrame": 25
+      },
+      {
+        "word": "siap",
+        "startFrame": 24,
+        "endFrame": 34
+      },
+      {
+        "word": "punya",
+        "startFrame": 33,
+        "endFrame": 46
+      },
+      {
+        "word": "anak,",
+        "startFrame": 45,
+        "endFrame": 58
+      },
+      {
+        "word": "berapa",
+        "startFrame": 57,
+        "endFrame": 72
+      },
+      {
+        "word": "jumlahnya,",
+        "startFrame": 71,
+        "endFrame": 96
+      },
+      {
+        "word": "dan",
+        "startFrame": 95,
+        "endFrame": 103
+      },
+      {
+        "word": "bagaimana",
+        "startFrame": 102,
+        "endFrame": 124
+      },
+      {
+        "word": "pembagian",
+        "startFrame": 123,
+        "endFrame": 137
+      },
+      {
+        "word": "pengasuhannya.",
+        "startFrame": 136,
         "endFrame": 156
       },
       {
-        "word": "cerah",
-        "startFrame": 155,
-        "endFrame": 170
-      }
-    ],
-    "startFrame": 764,
-    "endFrame": 964
-  },
-  {
-    "id": "scene_06_outro",
-    "text": "Jadi pemandangan jingga di pagi hari itu bukan editan alam, melainkan efek filter optik atmosfer bumi.",
-    "audioFile": "audio/scene_06_outro.mp3",
-    "mascot": "happy",
-    "sfx": "ding",
-    "audioDurationSec": 5.856,
-    "durationInSeconds": 6.256,
-    "durationInFrames": 188,
-    "words": [
-      {
-        "word": "Jadi",
-        "startFrame": 3,
-        "endFrame": 12
+        "word": "Beda",
+        "startFrame": 177,
+        "endFrame": 185
       },
       {
-        "word": "pemandangan",
+        "word": "ekspektasi",
+        "startFrame": 184,
+        "endFrame": 204
+      },
+      {
+        "word": "di",
+        "startFrame": 203,
+        "endFrame": 207
+      },
+      {
+        "word": "sini",
+        "startFrame": 206,
+        "endFrame": 215
+      },
+      {
+        "word": "sering",
+        "startFrame": 214,
+        "endFrame": 226
+      },
+      {
+        "word": "memicu",
+        "startFrame": 225,
+        "endFrame": 237
+      },
+      {
+        "word": "tekanan",
+        "startFrame": 236,
+        "endFrame": 250
+      },
+      {
+        "word": "batin",
+        "startFrame": 249,
+        "endFrame": 260
+      },
+      {
+        "word": "berkepanjangan",
+        "startFrame": 259,
+        "endFrame": 281
+      },
+      {
+        "word": "setelah",
+        "startFrame": 280,
+        "endFrame": 291
+      },
+      {
+        "word": "menikah.",
+        "startFrame": 290,
+        "endFrame": 304
+      }
+    ],
+    "startFrame": 2254,
+    "endFrame": 2578
+  },
+  {
+    "id": "scene_13",
+    "text": "Simpan video ini dan kirim ke pasanganmu buat bahan obrolan akhir pekan ini.",
+    "audioFile": "audio/scene_13.mp3",
+    "mascot": "idle",
+    "sfx": "whoosh",
+    "audioDurationSec": 4.602,
+    "durationInSeconds": 4.602,
+    "durationInFrames": 124,
+    "words": [
+      {
+        "word": "Simpan",
         "startFrame": 11,
         "endFrame": 24
       },
       {
-        "word": "jingga",
+        "word": "video",
         "startFrame": 23,
-        "endFrame": 33
-      },
-      {
-        "word": "di",
-        "startFrame": 32,
         "endFrame": 35
       },
       {
-        "word": "pagi",
+        "word": "ini",
         "startFrame": 34,
-        "endFrame": 42
+        "endFrame": 41
       },
       {
-        "word": "hari",
-        "startFrame": 41,
-        "endFrame": 46
+        "word": "dan",
+        "startFrame": 40,
+        "endFrame": 47
       },
       {
-        "word": "itu",
-        "startFrame": 45,
-        "endFrame": 53
+        "word": "kirim",
+        "startFrame": 46,
+        "endFrame": 58
       },
       {
-        "word": "bukan",
-        "startFrame": 52,
-        "endFrame": 60
+        "word": "ke pasanganmu",
+        "startFrame": 57,
+        "endFrame": 83
       },
       {
-        "word": "editan",
-        "startFrame": 59,
-        "endFrame": 69
+        "word": "buat",
+        "startFrame": 82,
+        "endFrame": 91
       },
       {
-        "word": "alam",
-        "startFrame": 68,
-        "endFrame": 82
-      },
-      {
-        "word": "melainkan",
+        "word": "bahan",
         "startFrame": 90,
-        "endFrame": 104
+        "endFrame": 101
       },
       {
-        "word": "efek",
-        "startFrame": 103,
-        "endFrame": 111
+        "word": "obrolan",
+        "startFrame": 100,
+        "endFrame": 112
       },
       {
-        "word": "filter",
-        "startFrame": 110,
-        "endFrame": 118
+        "word": "akhir",
+        "startFrame": 111,
+        "endFrame": 119
       },
       {
-        "word": "optik",
-        "startFrame": 117,
+        "word": "pekan",
+        "startFrame": 118,
         "endFrame": 127
       },
       {
-        "word": "atmosfer",
+        "word": "ini.",
         "startFrame": 126,
-        "endFrame": 140
-      },
-      {
-        "word": "bumi",
-        "startFrame": 139,
-        "endFrame": 153
+        "endFrame": 133
       }
     ],
-    "startFrame": 964,
-    "endFrame": 1152
+    "startFrame": 2578,
+    "endFrame": 2702
   }
 ];
 

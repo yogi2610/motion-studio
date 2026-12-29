@@ -10,7 +10,7 @@ import { linearTiming, TransitionSeries } from '@remotion/transitions';
 import { slide } from '@remotion/transitions/slide';
 import { zoomThrough } from './components/FXEngine';
 // Ganti ke './scenes/VideoScenes' saat mulai produksi video baru via SKILL.md
-import { SCENE_COMPONENTS, Scene01Hook } from './scenes/VideoScenes';
+import { SCENE_COMPONENTS, Scene01 } from './scenes/VideoScenes';
 import { SCENES, SceneTiming } from './scenes/timing';
 
 /** Durasi overlap transisi antaradegan (8 frame ≈ 0,26 detik pada 30 fps) */
@@ -164,7 +164,7 @@ export const MainVideo: React.FC = () => {
     const sequenceItems: React.ReactNode[] = [];
 
     SCENES.forEach((scene, index) => {
-        const SceneComponent = SCENE_COMPONENTS[scene.id] ?? Scene01Hook;
+        const SceneComponent = SCENE_COMPONENTS[scene.id] ?? Scene01;
 
         sequenceItems.push(
             <TransitionSeries.Sequence
@@ -176,8 +176,6 @@ export const MainVideo: React.FC = () => {
                         scene={scene}
                         usePlaceholder={USE_MASCOT_PLACEHOLDER}
                     />
-                    {/* Voiceover utama hasil build_audio.py */}
-                    <Audio src={staticFile(scene.audioFile)} volume={1} />
                     {/* Efek suara opsional di awal adegan */}
                     {ENABLE_SFX && scene.sfx && (
                         <Audio src={staticFile(`sfx/${scene.sfx}.mp3`)} volume={SFX_VOLUME} />
@@ -218,6 +216,8 @@ export const MainVideo: React.FC = () => {
 
     return (
         <AbsoluteFill>
+            {/* Voiceover utama utuh tanpa dipotong/dipercepat */}
+            <Audio src={staticFile('audio/lamaran_full.wav')} volume={1} />
             {/* Musik latar global dengan auto-ducking, fade-in/out, dan loop */}
             {ENABLE_BGM && (
                 <Audio src={staticFile(BGM_FILE)} loop volume={getBgmVolume} />
