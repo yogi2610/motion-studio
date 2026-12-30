@@ -217,7 +217,7 @@ export const MainVideo: React.FC = () => {
     return (
         <AbsoluteFill>
             {/* Voiceover utama utuh tanpa dipotong/dipercepat */}
-            <Audio src={staticFile('audio/lamaran_full.wav')} volume={1} />
+            <Audio src={staticFile('audio/budget_nikah_full.wav')} volume={1} />
             {/* Musik latar global dengan auto-ducking, fade-in/out, dan loop */}
             {ENABLE_BGM && (
                 <Audio src={staticFile(BGM_FILE)} loop volume={getBgmVolume} />

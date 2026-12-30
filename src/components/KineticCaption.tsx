@@ -1,12 +1,14 @@
 import React, { useMemo } from 'react';
 import { spring, useCurrentFrame, useVideoConfig } from 'remotion';
-import { WordTiming } from '../scenes/timing';
+import { SpeakerRole, WordTiming } from '../scenes/timing';
 import { THEME } from '../theme';
+import { getCharacterProfile } from './MascotRig';
 
 interface WordChunk {
     words: WordTiming[];
     startFrame: number;
     endFrame: number;
+    speaker?: SpeakerRole;
 }
 
 export interface KineticCaptionProps {
@@ -19,6 +21,12 @@ export interface KineticCaptionProps {
     darkBackground?: boolean;
     /** Gaya subtitle: 'reels' (ringan dengan outline halus) atau 'box' (kartu berbingkai) */
     variant?: 'reels' | 'box';
+    /** Tampilkan pill pembicara di atas subtitle saat dialog 2 karakter */
+    showSpeakerBadge?: boolean;
+    /** Pembicara fallback jika word tidak membawa tag speaker */
+    speaker?: SpeakerRole;
+    /** Kustomisasi label & warna pill pembicara */
+    speakerLabels?: Record<string, { label: string; color: string }>;
 }
 
 const ALERT_WORDS = new Set([
@@ -38,10 +46,22 @@ const ALERT_WORDS = new Set([
     'masalah',
     'katering',
     'nggak',
+    'siluman',
+    'bengkak',
+    '90',
+    'jebol',
+    'bocor',
+    'tercecer',
+    'tenggelam',
+    'dadakan',
+    'panik',
+    'kepotong',
+    'mahal',
 ]);
 
 const POSITIVE_WORDS = new Set([
     'simpan',
+    'save',
     'kirim',
     'mandiri',
     'disepakati',
@@ -49,6 +69,13 @@ const POSITIVE_WORDS = new Set([
     'akhir',
     'pekan',
     'solusi',
+    'aman',
+    'sehat',
+    'cadangan',
+    'tracking',
+    'rapi',
+    'sisanya',
+    'patokan',
 ]);
 
 function getHighlightTheme(rawWord: string): { bg: string; color: string } {
@@ -70,7 +97,12 @@ function buildChunks(words: WordTiming[], maxWords: number): WordChunk[] {
 
     for (const w of words) {
         const cleanLen = w.word.length;
+        const prevSpeaker = current.length > 0 ? current[current.length - 1].speaker : undefined;
+        const speakerChanged = Boolean(
+            current.length > 0 && w.speaker && prevSpeaker && w.speaker !== prevSpeaker
+        );
         const hitLimit =
+            speakerChanged ||
             current.length >= maxWords ||
             (current.length > 0 && charCount + cleanLen > 20);
 
@@ -79,6 +111,7 @@ function buildChunks(words: WordTiming[], maxWords: number): WordChunk[] {
                 words: current,
                 startFrame: current[0].startFrame,
                 endFrame: current[current.length - 1].endFrame,
+                speaker: current[0].speaker,
             });
             current = [];
             charCount = 0;
@@ -92,6 +125,7 @@ function buildChunks(words: WordTiming[], maxWords: number): WordChunk[] {
                 words: current,
                 startFrame: current[0].startFrame,
                 endFrame: current[current.length - 1].endFrame,
+                speaker: current[0].speaker,
             });
             current = [];
             charCount = 0;
@@ -103,6 +137,7 @@ function buildChunks(words: WordTiming[], maxWords: number): WordChunk[] {
             words: current,
             startFrame: current[0].startFrame,
             endFrame: current[current.length - 1].endFrame,
+            speaker: current[0].speaker,
         });
     }
 
@@ -122,6 +157,9 @@ export const KineticCaption: React.FC<KineticCaptionProps> = ({
     bottomOffset = THEME.safeZone.bottom,
     darkBackground = false,
     variant = 'reels',
+    showSpeakerBadge = false,
+    speaker,
+    speakerLabels,
 }) => {
     const frame = useCurrentFrame();
     const { fps } = useVideoConfig();
@@ -146,6 +184,15 @@ export const KineticCaption: React.FC<KineticCaptionProps> = ({
     });
 
     const isReels = variant === 'reels';
+    const activeSpeaker = activeChunk.speaker ?? speaker;
+    const shouldShowBadge =
+        showSpeakerBadge && activeSpeaker && activeSpeaker !== 'narrator';
+    const badgeInfo = shouldShowBadge
+        ? speakerLabels?.[activeSpeaker] ?? {
+            label: getCharacterProfile(activeSpeaker).label,
+            color: getCharacterProfile(activeSpeaker).accentColor,
+        }
+        : null;
 
     return (
         <div
@@ -155,11 +202,31 @@ export const KineticCaption: React.FC<KineticCaptionProps> = ({
                 right: THEME.safeZone.right,
                 bottom: bottomOffset,
                 display: 'flex',
-                justifyContent: 'center',
+                flexDirection: 'column',
+                alignItems: 'center',
+                gap: 8,
                 pointerEvents: 'none',
                 zIndex: 50,
             }}
         >
+            {badgeInfo && (
+                <div
+                    style={{
+                        padding: '4px 18px',
+                        borderRadius: 999,
+                        backgroundColor: badgeInfo.color,
+                        border: `3px solid ${THEME.stroke.color}`,
+                        boxShadow: `0 4px 0 ${THEME.colors.celShadow}`,
+                        fontFamily: THEME.fonts.heading,
+                        fontSize: 22,
+                        fontWeight: 700,
+                        color: THEME.colors.textLight,
+                        transform: `scale(${0.88 + chunkPop * 0.12})`,
+                    }}
+                >
+                    {badgeInfo.label}
+                </div>
+            )}
             <div
                 style={{
                     display: 'inline-flex',

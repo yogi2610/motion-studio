@@ -17,6 +17,32 @@ SRT_TIME_RE = re.compile(
 )
 HTML_TAG_RE = re.compile(r"<[^>]+>")
 WATERMARK_RE = re.compile(r"\(Transcribed by TurboScribe\.[^)]*\)\s*", re.IGNORECASE)
+# Mendukung format tag pembicara di awal cue: [PRIA] ..., [WANITA] ..., [NARATOR] ..., atau PRIA: ...
+SPEAKER_TAG_RE = re.compile(
+    r"^(?:\[([A-Za-z0-9_-]{2,20})\]|([A-Za-z0-9_-]{2,20})\s*:)\s*"
+)
+
+SPEAKER_ALIASES: dict[str, str] = {
+    "narator": "narrator",
+    "narrator": "narrator",
+    "host": "narrator",
+    "vo": "narrator",
+    "ogi": "pria",
+    "pria": "pria",
+    "cowok": "pria",
+    "laki": "pria",
+    "suami": "pria",
+    "man": "pria",
+    "male": "pria",
+    "lia": "wanita",
+    "wanita": "wanita",
+    "cewek": "wanita",
+    "perempuan": "wanita",
+    "istri": "wanita",
+    "hijab": "wanita",
+    "woman": "wanita",
+    "female": "wanita",
+}
 
 
 @dataclass
@@ -25,6 +51,12 @@ class SrtCue:
     start_sec: float
     end_sec: float
     text: str
+    speaker: str | None = None
+
+
+def normalize_speaker(raw_tag: str) -> str:
+    cleaned = raw_tag.strip().lower()
+    return SPEAKER_ALIASES.get(cleaned, cleaned)
 
 
 def parse_timestamp(h: str, m: str, s: str, ms: str) -> float:
@@ -32,10 +64,11 @@ def parse_timestamp(h: str, m: str, s: str, ms: str) -> float:
 
 
 def parse_srt(srt_path: Path) -> list[SrtCue]:
-    """Membaca file .srt menjadi daftar SrtCue terurut."""
+    """Membaca file .srt menjadi daftar SrtCue terurut, termasuk deteksi opsional tag pembicara."""
     raw = srt_path.read_text(encoding="utf-8-sig")
     blocks = re.split(r"\r?\n\s*\r?\n", raw.strip())
     cues: list[SrtCue] = []
+    last_speaker: str | None = None
 
     for block in blocks:
         lines = [line.strip() for line in block.splitlines() if line.strip()]
@@ -63,6 +96,20 @@ def parse_srt(srt_path: Path) -> list[SrtCue]:
         text = HTML_TAG_RE.sub("", text)
         text = WATERMARK_RE.sub("", text)
         text = re.sub(r"\s+", " ", text).strip()
+
+        speaker: str | None = None
+        tag_match = SPEAKER_TAG_RE.match(text)
+        if tag_match:
+            raw_tag = tag_match.group(1) or tag_match.group(2)
+            # Hindari false-positive untuk format seperti "1:" atau kata biasa jika pakai colon
+            if tag_match.group(1) or raw_tag.lower() in SPEAKER_ALIASES:
+                speaker = normalize_speaker(raw_tag)
+                last_speaker = speaker
+                text = text[tag_match.end() :].strip()
+        elif last_speaker is not None:
+            # Jika file SRT menggunakan tag pembicara, warisi pembicara terakhir untuk cue lanjutan
+            speaker = last_speaker
+
         if not text:
             continue
 
@@ -72,6 +119,7 @@ def parse_srt(srt_path: Path) -> list[SrtCue]:
                 start_sec=start_sec,
                 end_sec=end_sec,
                 text=text,
+                speaker=speaker,
             )
         )
 
@@ -137,15 +185,24 @@ def slice_audio_to_mp3(
         sys.exit(1)
 
 
+def _cue_mode(speaker: str | None) -> str:
+    if speaker in ("pria", "wanita"):
+        return "dialogue"
+    return "narration"
+
+
 def group_cues_into_scenes(
     cues: list[SrtCue],
     min_scene_sec: float,
     max_scene_sec: float,
     max_gap_sec: float,
+    split_on_speaker: bool = False,
 ) -> list[list[SrtCue]]:
     """Menggabungkan cue SRT menjadi segmen adegan yang rapi dan alami."""
     if not cues:
         return []
+
+    has_speaker_tags = any(c.speaker is not None for c in cues)
 
     groups: list[list[SrtCue]] = []
     current: list[SrtCue] = [cues[0]]
@@ -160,12 +217,20 @@ def group_cues_into_scenes(
         ends_sentence = bool(re.search(r"[.!?][\"')\]]*$", prev_cue.text))
 
         should_split = False
-        if projected_dur > max_scene_sec and cur_dur >= 1.5:
-            should_split = True
-        elif cur_dur >= min_scene_sec and (ends_sentence or gap > max_gap_sec):
-            should_split = True
-        elif gap > max_gap_sec * 1.8 and cur_dur >= 1.5:
-            should_split = True
+        if has_speaker_tags:
+            # Selalu pisahkan transisi antara narasi <-> dialog 2 karakter agar layout bersih
+            if _cue_mode(cue.speaker) != _cue_mode(prev_cue.speaker):
+                should_split = True
+            elif split_on_speaker and cue.speaker != prev_cue.speaker:
+                should_split = True
+
+        if not should_split:
+            if projected_dur > max_scene_sec and cur_dur >= 1.5:
+                should_split = True
+            elif cur_dur >= min_scene_sec and (ends_sentence or gap > max_gap_sec):
+                should_split = True
+            elif gap > max_gap_sec * 1.8 and cur_dur >= 1.5:
+                should_split = True
 
         if should_split:
             groups.append(current)
@@ -204,13 +269,14 @@ def build_word_timings(
             word_dur = cue_dur * weight
             start_frame = math.floor(cursor * fps)
             end_frame = max(start_frame + 1, math.ceil((cursor + word_dur) * fps))
-            timings.append(
-                {
-                    "word": word,
-                    "startFrame": start_frame,
-                    "endFrame": end_frame,
-                }
-            )
+            entry: dict[str, Any] = {
+                "word": word,
+                "startFrame": start_frame,
+                "endFrame": end_frame,
+            }
+            if cue.speaker:
+                entry["speaker"] = cue.speaker
+            timings.append(entry)
             cursor += word_dur
 
     return timings
@@ -237,10 +303,13 @@ def write_timing_ts(
     ts_content = f"""// File ini digenerate otomatis oleh scripts/import_srt.py
 // Jangan edit manual—jalankan ulang skrip jika audio/SRT berubah.
 
+export type SpeakerRole = 'narrator' | 'pria' | 'wanita' | (string & {{}});
+
 export interface WordTiming {{
   word: string;
   startFrame: number;
   endFrame: number;
+  speaker?: SpeakerRole;
 }}
 
 export interface SceneTiming {{
@@ -248,6 +317,10 @@ export interface SceneTiming {{
   text: string;
   audioFile: string;
   mascot: string;
+  speaker?: SpeakerRole;
+  mascotLeft?: string;
+  mascotRight?: string;
+  mode?: 'narration' | 'dialogue';
   sfx: string | null;
   audioDurationSec: number;
   durationInSeconds: number;
@@ -307,9 +380,14 @@ def main() -> None:
         help="Ekspresi maskot default tiap adegan (default: idle)",
     )
     parser.add_argument(
+        "--split-on-speaker",
+        action="store_true",
+        help="Pisahkan adegan baru setiap kali pembicara berganti (mis. [PRIA] -> [WANITA])",
+    )
+    parser.add_argument(
         "--auto-sfx",
         action="store_true",
-        help="Otomatis isi sfx ('pop' di adegan 1, 'whoosh' di adegan berikutnya)",
+        help="Otomatis isi sfx ('pop' di adegan 1, 'bubble_chat' di dialog, 'whoosh' di narasi)",
     )
     parser.add_argument(
         "--out-dir",
@@ -346,6 +424,7 @@ def main() -> None:
         min_scene_sec=args.min_scene_sec,
         max_scene_sec=args.max_scene_sec,
         max_gap_sec=args.max_gap_sec,
+        split_on_speaker=args.split_on_speaker,
     )
 
     project_title = args.title or audio_path.stem.replace("_", " ").replace("-", " ").title()
@@ -355,7 +434,7 @@ def main() -> None:
         old_mp3.unlink()
 
     print(f"\nMengimpor SRT untuk: {project_title} ({len(groups)} adegan, {args.fps} FPS)")
-    print("-" * 72)
+    print("-" * 88)
 
     scenes_data: list[dict[str, Any]] = []
     for idx, group in enumerate(groups):
@@ -378,33 +457,51 @@ def main() -> None:
         words = build_word_timings(group, slice_start, args.fps)
         full_text = " ".join(c.text for c in group)
 
+        speakers_in_group = [c.speaker for c in group if c.speaker]
+        scene_speaker = speakers_in_group[0] if speakers_in_group else None
+        scene_mode = (
+            "dialogue"
+            if any(s in ("pria", "wanita") for s in speakers_in_group)
+            else "narration"
+        )
+
         sfx_val: str | None = None
         if args.auto_sfx:
-            sfx_val = "pop" if idx == 0 else "whoosh"
+            if idx == 0:
+                sfx_val = "pop"
+            elif scene_mode == "dialogue":
+                sfx_val = "bubble_chat"
+            else:
+                sfx_val = "whoosh"
 
+        speaker_disp = scene_speaker or "default"
         print(
-            f"  [OK] {scene_id:<12} | {slice_start:5.2f}s - {slice_end:5.2f}s "
-            f"({actual_sec:5.2f} dtk) -> {duration_in_frames:4d} frame | {len(words)} kata"
+            f"  [OK] {scene_id:<10} | {scene_mode:<9} ({speaker_disp:<8}) | "
+            f"{slice_start:5.2f}s - {slice_end:5.2f}s ({actual_sec:5.2f} dtk) -> "
+            f"{duration_in_frames:4d} frame | {len(words)} kata"
         )
 
-        scenes_data.append(
-            {
-                "id": scene_id,
-                "text": full_text,
-                "audioFile": f"audio/{mp3_filename}",
-                "mascot": args.default_mascot,
-                "sfx": sfx_val,
-                "audioDurationSec": round(actual_sec, 3),
-                "durationInSeconds": round(actual_sec, 3),
-                "durationInFrames": duration_in_frames,
-                "words": words,
-            }
-        )
+        scene_entry: dict[str, Any] = {
+            "id": scene_id,
+            "text": full_text,
+            "audioFile": f"audio/{mp3_filename}",
+            "mascot": args.default_mascot,
+            "sfx": sfx_val,
+            "audioDurationSec": round(actual_sec, 3),
+            "durationInSeconds": round(actual_sec, 3),
+            "durationInFrames": duration_in_frames,
+            "words": words,
+        }
+        if scene_speaker:
+            scene_entry["speaker"] = scene_speaker
+            scene_entry["mode"] = scene_mode
+
+        scenes_data.append(scene_entry)
 
     write_timing_ts(timing_out, project_title, args.fps, scenes_data)
 
     total_frames = sum(s["durationInFrames"] for s in scenes_data)
-    print("-" * 72)
+    print("-" * 88)
     print(f"Selesai! Total durasi: {total_frames / args.fps:.2f} detik ({total_frames} frame)")
     print(f"Output audio  : {out_dir}")
     print(f"Output timing : {timing_out}\n")
