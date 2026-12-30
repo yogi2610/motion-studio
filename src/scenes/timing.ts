@@ -38,32 +38,32 @@ export const SCENES: SceneTiming[] = [
     "words": [
       {
         "word": "Cinta",
-        "startFrame": 53,
-        "endFrame": 58
+        "startFrame": 8,
+        "endFrame": 19
       },
       {
         "word": "doang",
-        "startFrame": 57,
-        "endFrame": 62
+        "startFrame": 18,
+        "endFrame": 30
       },
       {
         "word": "nggak",
-        "startFrame": 61,
-        "endFrame": 66
+        "startFrame": 29,
+        "endFrame": 41
       },
       {
         "word": "cukup",
-        "startFrame": 65,
-        "endFrame": 70
+        "startFrame": 40,
+        "endFrame": 51
       },
       {
         "word": "bayar",
-        "startFrame": 69,
-        "endFrame": 74
+        "startFrame": 50,
+        "endFrame": 62
       },
       {
         "word": "katering.",
-        "startFrame": 73,
+        "startFrame": 61,
         "endFrame": 81
       },
       {

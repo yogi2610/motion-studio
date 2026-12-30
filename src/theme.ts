@@ -58,3 +58,44 @@ export const THEME = {
         right: 140, // Ruang aman agar tidak tertutup tombol Like/Comment/Share
     },
 } as const;
+
+/**
+ * 3 Preset Palet Tema Channel agar suasana visual cepat disesuaikan per topik.
+ */
+export const THEME_PRESETS = {
+    /** Hangat & akrab: hubungan, self-improvement, keuangan, tips harian */
+    cozyWarm: {
+        bgPrimary: '#FAF4E6',
+        bgSecondary: '#F9ECE2',
+        bgAlt: '#F4EDE0',
+        ink: '#4A3228',
+        accent: '#E07A5F',
+        highlight: '#F4B942',
+        positive: '#5B9A8B',
+        darkCaption: false,
+    },
+    /** Segar & organik: biologi, alam, kesehatan, lingkungan */
+    freshNature: {
+        bgPrimary: '#E9F2E1',
+        bgSecondary: '#E6F1F5',
+        bgAlt: '#FAF4E6',
+        ink: '#3E2B22',
+        accent: '#74A55B',
+        highlight: '#F4B942',
+        positive: '#5B9BD5',
+        darkCaption: false,
+    },
+    /** Kosmik & misterius: astronomi, fisika, sejarah gelap, teknologi */
+    cosmicDark: {
+        bgPrimary: '#121028',
+        bgSecondary: '#1B1642',
+        bgAlt: '#231A4F',
+        ink: '#FFFDF8',
+        accent: '#F97316',
+        highlight: '#FBBF24',
+        positive: '#2DD4BF',
+        darkCaption: true,
+    },
+} as const;
+
+export type ThemePresetName = keyof typeof THEME_PRESETS;

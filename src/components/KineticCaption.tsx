@@ -17,6 +17,49 @@ export interface KineticCaptionProps {
     bottomOffset?: number;
     /** Gunakan mode teks terang jika latar adegan gelap */
     darkBackground?: boolean;
+    /** Gaya subtitle: 'reels' (ringan dengan outline halus) atau 'box' (kartu berbingkai) */
+    variant?: 'reels' | 'box';
+}
+
+const ALERT_WORDS = new Set([
+    'drama',
+    'canggung',
+    'curiga',
+    'utang',
+    'cicilan',
+    'paylater',
+    'kaget',
+    'habis',
+    'tagihan',
+    'konflik',
+    'kabur',
+    'tekanan',
+    'tunda',
+    'masalah',
+    'katering',
+    'nggak',
+]);
+
+const POSITIVE_WORDS = new Set([
+    'simpan',
+    'kirim',
+    'mandiri',
+    'disepakati',
+    'pasanganmu',
+    'akhir',
+    'pekan',
+    'solusi',
+]);
+
+function getHighlightTheme(rawWord: string): { bg: string; color: string } {
+    const clean = rawWord.toLowerCase().replace(/[^a-z0-9]/g, '');
+    if (ALERT_WORDS.has(clean)) {
+        return { bg: THEME.colors.accentCoral, color: THEME.colors.textLight };
+    }
+    if (POSITIVE_WORDS.has(clean)) {
+        return { bg: THEME.colors.accentTeal, color: THEME.colors.textLight };
+    }
+    return { bg: THEME.colors.accentMustard, color: THEME.colors.ink };
 }
 
 /** Mengelompokkan kata menjadi potongan pendek & anti-kedip antar kata */
@@ -44,7 +87,6 @@ function buildChunks(words: WordTiming[], maxWords: number): WordChunk[] {
         current.push(w);
         charCount += cleanLen + 1;
 
-        // Pecah chunk juga jika kata berakhir tanda baca kuat
         if (/[.!?]$/.test(w.word)) {
             chunks.push({
                 words: current,
@@ -64,7 +106,6 @@ function buildChunks(words: WordTiming[], maxWords: number): WordChunk[] {
         });
     }
 
-    // Sambungkan batas antar chunk agar subtitle tidak berkedip kosong di sela jeda singkat
     for (let i = 0; i < chunks.length - 1; i++) {
         chunks[i].endFrame = Math.max(chunks[i].endFrame, chunks[i + 1].startFrame - 1);
     }
@@ -80,6 +121,7 @@ export const KineticCaption: React.FC<KineticCaptionProps> = ({
     maxWordsPerChunk = 3,
     bottomOffset = THEME.safeZone.bottom,
     darkBackground = false,
+    variant = 'reels',
 }) => {
     const frame = useCurrentFrame();
     const { fps } = useVideoConfig();
@@ -97,12 +139,13 @@ export const KineticCaption: React.FC<KineticCaptionProps> = ({
         return null;
     }
 
-    // Pop halus setiap kali berganti potongan kalimat
     const chunkPop = spring({
         fps,
         frame: Math.max(0, frame - activeChunk.startFrame),
         config: THEME.spring.snappy,
     });
+
+    const isReels = variant === 'reels';
 
     return (
         <div
@@ -123,15 +166,23 @@ export const KineticCaption: React.FC<KineticCaptionProps> = ({
                     flexWrap: 'wrap',
                     justifyContent: 'center',
                     alignItems: 'center',
-                    gap: '10px 14px',
-                    padding: '18px 28px',
-                    borderRadius: THEME.stroke.radius,
-                    backgroundColor: darkBackground
-                        ? 'rgba(43, 38, 45, 0.92)'
-                        : 'rgba(255, 253, 248, 0.94)',
-                    border: `${THEME.stroke.thin}px solid ${THEME.stroke.color}`,
-                    boxShadow: `0 8px 0 ${THEME.colors.celShadowStrong}`,
-                    transform: `scale(${0.88 + chunkPop * 0.12})`,
+                    gap: isReels ? '8px 12px' : '10px 14px',
+                    padding: isReels ? '12px 24px' : '18px 28px',
+                    borderRadius: isReels ? 24 : THEME.stroke.radius,
+                    backgroundColor: isReels
+                        ? darkBackground
+                            ? 'rgba(26, 22, 34, 0.72)'
+                            : 'rgba(255, 253, 248, 0.82)'
+                        : darkBackground
+                            ? 'rgba(43, 38, 45, 0.92)'
+                            : 'rgba(255, 253, 248, 0.94)',
+                    border: isReels
+                        ? `3px solid ${darkBackground ? 'rgba(255,253,248,0.22)' : 'rgba(62,43,34,0.28)'}`
+                        : `${THEME.stroke.thin}px solid ${THEME.stroke.color}`,
+                    boxShadow: isReels
+                        ? '0 10px 24px rgba(62, 43, 34, 0.14)'
+                        : `0 8px 0 ${THEME.colors.celShadowStrong}`,
+                    transform: `scale(${0.9 + chunkPop * 0.1})`,
                 }}
             >
                 {activeChunk.words.map((item, idx) => {
@@ -147,12 +198,13 @@ export const KineticCaption: React.FC<KineticCaptionProps> = ({
                         })
                         : 0;
 
-                    const scale = isCurrent ? 1 + wordPop * 0.12 : 1;
+                    const scale = isCurrent ? 1 + wordPop * 0.14 : 1;
+                    const hl = getHighlightTheme(item.word);
                     const textColor = isCurrent
-                        ? THEME.colors.ink
+                        ? hl.color
                         : darkBackground
                             ? isSpoken
-                                ? 'rgba(255, 253, 248, 0.72)'
+                                ? 'rgba(255, 253, 248, 0.68)'
                                 : THEME.colors.textLight
                             : isSpoken
                                 ? THEME.colors.inkMuted
@@ -164,16 +216,17 @@ export const KineticCaption: React.FC<KineticCaptionProps> = ({
                             style={{
                                 display: 'inline-block',
                                 fontFamily: THEME.fonts.heading,
-                                fontSize: 52,
+                                fontSize: isReels ? 50 : 52,
                                 fontWeight: 700,
-                                lineHeight: 1.15,
+                                lineHeight: 1.12,
                                 padding: isCurrent ? '4px 16px' : '4px 4px',
                                 borderRadius: 16,
-                                backgroundColor: isCurrent
-                                    ? THEME.colors.accentMustard
-                                    : 'transparent',
+                                backgroundColor: isCurrent ? hl.bg : 'transparent',
                                 color: textColor,
-                                transform: `scale(${scale})`,
+                                transform: `scale(${scale}) translateY(${isCurrent ? -2 * wordPop : 0}px)`,
+                                boxShadow: isCurrent
+                                    ? `0 4px 0 ${THEME.colors.celShadow}`
+                                    : 'none',
                             }}
                         >
                             {item.word}

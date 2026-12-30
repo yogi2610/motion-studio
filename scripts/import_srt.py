@@ -16,6 +16,7 @@ SRT_TIME_RE = re.compile(
     r"(\d{1,2}):(\d{2}):(\d{2})[,.](\d{3})\s*-->\s*(\d{1,2}):(\d{2}):(\d{2})[,.](\d{3})"
 )
 HTML_TAG_RE = re.compile(r"<[^>]+>")
+WATERMARK_RE = re.compile(r"\(Transcribed by TurboScribe\.[^)]*\)\s*", re.IGNORECASE)
 
 
 @dataclass
@@ -60,6 +61,7 @@ def parse_srt(srt_path: Path) -> list[SrtCue]:
         text_lines = lines[time_line_idx + 1 :]
         text = " ".join(text_lines)
         text = HTML_TAG_RE.sub("", text)
+        text = WATERMARK_RE.sub("", text)
         text = re.sub(r"\s+", " ", text).strip()
         if not text:
             continue
