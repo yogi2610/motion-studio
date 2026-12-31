@@ -3,54 +3,77 @@ import { Img, staticFile } from 'remotion';
 import { THEME } from '../theme';
 
 /**
- * Katalog terpusat aset visual reusable (public/library/).
- * Dipakai di seluruh proyek agar ciri khas channel konsisten dan produksi lebih cepat.
+ * Katalog terpusat seluruh aset visual reusable.
+ * - Seluruh aset gambar, stiker, ikon UI, prop, & tekstur berada RATA (flat) di `public/images/` tanpa subfolder.
+ * - Aset khusus promo SaaS MenikahBersama berada di `public/library/brand/`.
  */
 export const LIBRARY_ASSETS = {
-    // === 1. STIKER REAKSI & EMOSI UNIVERSAL ===
-    lightbulb: 'library/stickers/lightbulb.png',
-    warning: 'library/stickers/warning.png',
-    check: 'library/stickers/check.png',
-    cross: 'library/stickers/cross.png',
-    question: 'library/stickers/question.png',
-    exclamation: 'library/stickers/exclamation.png',
-    fire: 'library/stickers/fire.png',
-    heart: 'library/stickers/heart.png',
-    sparkle: 'library/stickers/sparkle.png',
+    // === 1. STIKER REAKSI & EMOSI UNIVERSAL (public/images/) ===
+    lightbulb: 'images/lightbulb.png',
+    warning: 'images/warning.png',
+    check: 'images/check.png',
+    cross: 'images/cross.png',
+    question: 'images/question.png',
+    exclamation: 'images/exclamation.png',
+    fire: 'images/fire.png',
+    heart: 'images/heart.png',
+    sparkle: 'images/sparkle.png',
 
-    // === 2. IKON UI & CTA CHANNEL ===
-    bookmark: 'library/ui/bookmark.png',
-    share: 'library/ui/share.png',
-    comment: 'library/ui/comment.png',
-    search: 'library/ui/search.png',
-    clock: 'library/ui/clock.png',
-    megaphone: 'library/ui/megaphone.png',
+    // === 2. IKON UI & CTA CHANNEL (public/images/) ===
+    bookmark: 'images/bookmark.png',
+    share: 'images/share.png',
+    comment: 'images/comment.png',
+    search: 'images/search.png',
+    clock: 'images/clock.png',
+    megaphone: 'images/megaphone.png',
 
-    // === 3. PROPS UMUM (ALAM, RUMAH TANGGA, FINANSIAL, HUBUNGAN) ===
-    tree: 'library/props/tree.png',
-    roots: 'library/props/roots.png',
-    leaf: 'library/props/leaf.png',
-    sprout: 'library/props/sprout.png',
-    flower: 'library/props/flower.png',
-    fruit: 'library/props/fruit.png',
-    ring: 'library/props/ring.png',
-    checklist: 'library/props/checklist.png',
-    house_smoke: 'library/props/house_smoke.png',
-    house_cozy: 'library/props/house_cozy.png',
-    key: 'library/props/key.png',
-    wallet: 'library/props/wallet.png',
-    piggybank: 'library/props/piggybank.png',
-    creditcard: 'library/props/creditcard.png',
-    bill: 'library/props/bill.png',
-    fence: 'library/props/fence.png',
-    stroller: 'library/props/stroller.png',
-    pacifier: 'library/props/pacifier.png',
-    baby_shoes: 'library/props/baby_shoes.png',
+    // === 3. PROPS ALAM & SAINS (public/images/) ===
+    tree: 'images/tree.png',
+    roots: 'images/roots.png',
+    leaf: 'images/leaf.png',
+    sprout: 'images/sprout.png',
+    flower: 'images/flower.png',
+    fruit: 'images/fruit.png',
 
-    // === 4. TEKSTUR ===
-    paper_grain: 'library/textures/paper_grain.png',
+    // === 4. PROPS HUBUNGAN, RUMAH TANGGA, FINANSIAL & PERNIKAHAN (public/images/) ===
+    ring: 'images/ring.png',
+    checklist: 'images/checklist.png',
+    house_smoke: 'images/house_smoke.png',
+    house_cozy: 'images/house_cozy.png',
+    key: 'images/key.png',
+    wallet: 'images/wallet.png',
+    piggybank: 'images/piggybank.png',
+    creditcard: 'images/creditcard.png',
+    bill: 'images/bill.png',
+    fence: 'images/fence.png',
+    stroller: 'images/stroller.png',
+    pacifier: 'images/pacifier.png',
+    baby_shoes: 'images/baby_shoes.png',
+    attire: 'images/attire.png',
+    batik: 'images/batik.png',
+    buffet: 'images/buffet.png',
+    camera: 'images/camera.png',
+    car: 'images/car.png',
+    cloche: 'images/cloche.png',
+    envelope: 'images/envelope.png',
+    makeup: 'images/makeup.png',
+    pelaminan: 'images/pelaminan.png',
+    venue: 'images/venue.png',
 
-    // === 5. BRAND PROMO (MenikahBersama — menikahbersama.my.id) ===
+    // === 5. PROPS BARU (OBROLAN PRA-NIKAH & KEUANGAN) (public/images/) ===
+    parents: 'images/parents.png',
+    family_group: 'images/family_group.png',
+    coffee_cup: 'images/coffee_cup.png',
+    weekend_calendar: 'images/weekend_calendar.png',
+    catering_cloche: 'images/catering_cloche.png',
+    catering_buffet: 'images/catering_buffet.png',
+    bank_book: 'images/bank_book.png',
+    mbanking_phone: 'images/mbanking_phone.png',
+
+    // === 6. TEKSTUR (public/images/) ===
+    paper_grain: 'images/paper_grain.png',
+
+    // === 7. BRAND PROMO (MenikahBersama — menikahbersama.my.id) ===
     logo_menikahbersama: 'library/brand/logo_menikahbersama.png',
     app_dashboard: 'library/brand/app_dashboard.jpg',
     app_budget: 'library/brand/app_budget.jpg',

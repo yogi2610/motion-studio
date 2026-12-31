@@ -1,5 +1,5 @@
-// File ini digenerate presisi dari Alasan Budget Nikah Jebol.wav & .srt (30 FPS)
-// Total efektif dengan TRANSITION_FRAMES = 8 adalah tepat 3723 frame (124.10 detik).
+// File ini digenerate presisi dari lamaran_v2_full.wav & .srt (30 FPS)
+// Total efektif dengan TRANSITION_FRAMES = 8 adalah tepat 2578 frame (85.93 detik).
 
 export type SpeakerRole = 'narrator' | 'pria' | 'wanita' | (string & {});
 
@@ -28,1886 +28,1520 @@ export interface SceneTiming {
   words: WordTiming[];
 }
 
-export const PROJECT_TITLE = "Bedah Realita Biaya Nikah: 50 Juta Bengkak Jadi 90 Juta";
+export const PROJECT_TITLE = "5 Obrolan 'Nggak Romantis' yang Wajib Kelar Sebelum Lamaran";
 export const FPS = 30;
-export const TOTAL_DURATION_FRAMES = 3811;
+export const TOTAL_DURATION_FRAMES = 2634;
 
 export const SCENES: SceneTiming[] = [
   {
     "id": "scene_01",
-    "text": "Bukan karena dekornya mahal, tapi 3 biaya siluman ini yang diam-diam bikin tabungan nikah 50 juta bengkak jadi 90 juta.",
-    "audioFile": "audio/budget_nikah_full.wav",
+    "text": "Cinta doang nggak cukup bayar katering, kalau lima topik ini belum dibahas, tunda dulu lamarannya.",
+    "audioFile": "audio/lamaran_v2_full.wav",
     "mascot": "shock",
-    "speaker": "narrator",
+    "speaker": "pria",
     "mascotLeft": "shock",
     "mascotRight": "shock",
     "mode": "narration",
     "sfx": "pop",
-    "audioDurationSec": 8.667,
-    "durationInSeconds": 8.667,
-    "durationInFrames": 268,
+    "audioDurationSec": 5.5,
+    "durationInSeconds": 5.5,
+    "durationInFrames": 173,
     "startFrame": 0,
-    "endFrame": 260,
+    "endFrame": 165,
     "words": [
       {
-        "word": "Bukan",
-        "startFrame": 8,
+        "word": "Cinta",
+        "startFrame": 2,
+        "endFrame": 10,
+        "speaker": "pria"
+      },
+      {
+        "word": "doang",
+        "startFrame": 10,
         "endFrame": 18,
-        "speaker": "narrator"
+        "speaker": "pria"
       },
       {
-        "word": "karena",
+        "word": "nggak",
         "startFrame": 18,
-        "endFrame": 31,
-        "speaker": "narrator"
+        "endFrame": 26,
+        "speaker": "pria"
       },
       {
-        "word": "dekornya",
-        "startFrame": 31,
-        "endFrame": 47,
-        "speaker": "narrator"
+        "word": "cukup",
+        "startFrame": 26,
+        "endFrame": 35,
+        "speaker": "pria"
       },
       {
-        "word": "mahal,",
-        "startFrame": 47,
-        "endFrame": 60,
-        "speaker": "narrator"
+        "word": "bayar",
+        "startFrame": 35,
+        "endFrame": 43,
+        "speaker": "pria"
       },
       {
-        "word": "tapi",
-        "startFrame": 60,
-        "endFrame": 68,
-        "speaker": "narrator"
+        "word": "katering,",
+        "startFrame": 43,
+        "endFrame": 55,
+        "speaker": "pria"
       },
       {
-        "word": "3",
-        "startFrame": 68,
-        "endFrame": 70,
-        "speaker": "narrator"
+        "word": "kalau",
+        "startFrame": 62,
+        "endFrame": 71,
+        "speaker": "pria"
       },
       {
-        "word": "biaya",
-        "startFrame": 70,
-        "endFrame": 80,
-        "speaker": "narrator"
+        "word": "lima",
+        "startFrame": 71,
+        "endFrame": 78,
+        "speaker": "pria"
       },
       {
-        "word": "siluman",
-        "startFrame": 80,
-        "endFrame": 95,
-        "speaker": "narrator"
+        "word": "topik",
+        "startFrame": 78,
+        "endFrame": 86,
+        "speaker": "pria"
       },
       {
         "word": "ini",
-        "startFrame": 95,
-        "endFrame": 102,
-        "speaker": "narrator"
+        "startFrame": 86,
+        "endFrame": 92,
+        "speaker": "pria"
       },
       {
-        "word": "yang",
-        "startFrame": 102,
+        "word": "belum",
+        "startFrame": 92,
+        "endFrame": 100,
+        "speaker": "pria"
+      },
+      {
+        "word": "dibahas,",
+        "startFrame": 100,
         "endFrame": 111,
-        "speaker": "narrator"
+        "speaker": "pria"
       },
       {
-        "word": "diam-diam",
-        "startFrame": 111,
-        "endFrame": 132,
-        "speaker": "narrator"
+        "word": "tunda",
+        "startFrame": 117,
+        "endFrame": 127,
+        "speaker": "pria"
       },
       {
-        "word": "bikin",
-        "startFrame": 132,
-        "endFrame": 144,
-        "speaker": "narrator"
+        "word": "dulu",
+        "startFrame": 127,
+        "endFrame": 136,
+        "speaker": "pria"
       },
       {
-        "word": "tabungan",
-        "startFrame": 144,
-        "endFrame": 162,
-        "speaker": "narrator"
-      },
-      {
-        "word": "nikah",
-        "startFrame": 162,
-        "endFrame": 174,
-        "speaker": "narrator"
-      },
-      {
-        "word": "50",
-        "startFrame": 174,
-        "endFrame": 179,
-        "speaker": "narrator"
-      },
-      {
-        "word": "juta",
-        "startFrame": 179,
-        "endFrame": 192,
-        "speaker": "narrator"
-      },
-      {
-        "word": "bengkak",
-        "startFrame": 192,
-        "endFrame": 215,
-        "speaker": "narrator"
-      },
-      {
-        "word": "jadi",
-        "startFrame": 215,
-        "endFrame": 228,
-        "speaker": "narrator"
-      },
-      {
-        "word": "90",
-        "startFrame": 228,
-        "endFrame": 235,
-        "speaker": "narrator"
-      },
-      {
-        "word": "juta.",
-        "startFrame": 235,
-        "endFrame": 251,
-        "speaker": "narrator"
+        "word": "lamarannya.",
+        "startFrame": 136,
+        "endFrame": 154,
+        "speaker": "pria"
       }
     ]
   },
   {
     "id": "scene_02",
-    "text": "Padahal pas awal bikin rencana 50 juta, hitung-hitungan kita di atas kertas udah aman banget loh, Li.",
-    "audioFile": "audio/budget_nikah_full.wav",
-    "mascot": "smug",
-    "speaker": "pria",
-    "mascotLeft": "smug",
+    "text": "Banyak pasangan sibuk ngurusin warna seragam, tapi lupa ngobrolin hal yang justru paling sering bikin ribut setelah sah.",
+    "audioFile": "audio/lamaran_v2_full.wav",
+    "mascot": "think",
+    "speaker": "wanita",
+    "mascotLeft": "think",
     "mascotRight": "think",
-    "mode": "dialogue",
-    "sfx": "bubble_chat",
-    "audioDurationSec": 6.6,
-    "durationInSeconds": 6.6,
-    "durationInFrames": 206,
-    "startFrame": 260,
-    "endFrame": 458,
+    "mode": "narration",
+    "sfx": "whoosh",
+    "audioDurationSec": 7.2,
+    "durationInSeconds": 7.2,
+    "durationInFrames": 224,
+    "startFrame": 165,
+    "endFrame": 381,
     "words": [
       {
-        "word": "Padahal",
-        "startFrame": 9,
-        "endFrame": 24,
-        "speaker": "pria"
+        "word": "Banyak",
+        "startFrame": 10,
+        "endFrame": 21,
+        "speaker": "wanita"
       },
       {
-        "word": "pas",
-        "startFrame": 24,
-        "endFrame": 31,
-        "speaker": "pria"
+        "word": "pasangan",
+        "startFrame": 21,
+        "endFrame": 35,
+        "speaker": "wanita"
       },
       {
-        "word": "awal",
-        "startFrame": 31,
-        "endFrame": 39,
-        "speaker": "pria"
+        "word": "sibuk",
+        "startFrame": 35,
+        "endFrame": 45,
+        "speaker": "wanita"
+      },
+      {
+        "word": "ngurusin",
+        "startFrame": 45,
+        "endFrame": 59,
+        "speaker": "wanita"
+      },
+      {
+        "word": "warna",
+        "startFrame": 59,
+        "endFrame": 68,
+        "speaker": "wanita"
+      },
+      {
+        "word": "seragam,",
+        "startFrame": 68,
+        "endFrame": 81,
+        "speaker": "wanita"
+      },
+      {
+        "word": "tapi",
+        "startFrame": 81,
+        "endFrame": 89,
+        "speaker": "wanita"
+      },
+      {
+        "word": "lupa",
+        "startFrame": 89,
+        "endFrame": 98,
+        "speaker": "wanita"
+      },
+      {
+        "word": "ngobrolin",
+        "startFrame": 98,
+        "endFrame": 114,
+        "speaker": "wanita"
+      },
+      {
+        "word": "hal",
+        "startFrame": 114,
+        "endFrame": 121,
+        "speaker": "wanita"
+      },
+      {
+        "word": "yang",
+        "startFrame": 121,
+        "endFrame": 129,
+        "speaker": "wanita"
+      },
+      {
+        "word": "justru",
+        "startFrame": 129,
+        "endFrame": 141,
+        "speaker": "wanita"
+      },
+      {
+        "word": "paling",
+        "startFrame": 141,
+        "endFrame": 152,
+        "speaker": "wanita"
+      },
+      {
+        "word": "sering",
+        "startFrame": 152,
+        "endFrame": 164,
+        "speaker": "wanita"
       },
       {
         "word": "bikin",
-        "startFrame": 39,
-        "endFrame": 50,
-        "speaker": "pria"
+        "startFrame": 164,
+        "endFrame": 174,
+        "speaker": "wanita"
       },
       {
-        "word": "rencana",
-        "startFrame": 50,
-        "endFrame": 65,
-        "speaker": "pria"
+        "word": "ribut",
+        "startFrame": 174,
+        "endFrame": 184,
+        "speaker": "wanita"
       },
       {
-        "word": "50",
-        "startFrame": 65,
-        "endFrame": 70,
-        "speaker": "pria"
+        "word": "setelah",
+        "startFrame": 184,
+        "endFrame": 197,
+        "speaker": "wanita"
       },
       {
-        "word": "juta,",
-        "startFrame": 70,
-        "endFrame": 81,
-        "speaker": "pria"
-      },
-      {
-        "word": "hitung-hitungan",
-        "startFrame": 81,
-        "endFrame": 113,
-        "speaker": "pria"
-      },
-      {
-        "word": "kita",
-        "startFrame": 113,
-        "endFrame": 121,
-        "speaker": "pria"
-      },
-      {
-        "word": "di",
-        "startFrame": 121,
-        "endFrame": 125,
-        "speaker": "pria"
-      },
-      {
-        "word": "atas",
-        "startFrame": 125,
-        "endFrame": 133,
-        "speaker": "pria"
-      },
-      {
-        "word": "kertas",
-        "startFrame": 133,
-        "endFrame": 145,
-        "speaker": "pria"
-      },
-      {
-        "word": "udah",
-        "startFrame": 145,
-        "endFrame": 153,
-        "speaker": "pria"
-      },
-      {
-        "word": "aman",
-        "startFrame": 153,
-        "endFrame": 161,
-        "speaker": "pria"
-      },
-      {
-        "word": "banget",
-        "startFrame": 161,
-        "endFrame": 173,
-        "speaker": "pria"
-      },
-      {
-        "word": "loh,",
-        "startFrame": 173,
-        "endFrame": 181,
-        "speaker": "pria"
-      },
-      {
-        "word": "Li.",
-        "startFrame": 181,
-        "endFrame": 187,
-        "speaker": "pria"
+        "word": "sah.",
+        "startFrame": 197,
+        "endFrame": 204,
+        "speaker": "wanita"
       }
     ]
   },
   {
     "id": "scene_03",
-    "text": "Secara umum, patokan alokasi budget nikah yang sehat biasanya dibagi seperti ini. Katering sekitar 45% karena ini pos terbesar, venue dan dekorasi 25%, rias, MUA dan busana 12%, dokumentasi 8% dan wajib sisakan 10% untuk dana cadangan.",
-    "audioFile": "audio/budget_nikah_full.wav",
-    "mascot": "idle",
-    "speaker": "narrator",
-    "mascotLeft": "idle",
-    "mascotRight": "idle",
+    "text": "Pertama, tempat tinggal setelah menikah. Mau ngontrak sendiri, atau tinggal dulu di rumah orang tua? Kalau nggak jelas dari awal, baru sebulan nikah bisa langsung drama canggung di dapur mertua, gara-gara beda kebiasaan kecil tiap pagi.",
+    "audioFile": "audio/lamaran_v2_full.wav",
+    "mascot": "point",
+    "speaker": "pria",
+    "mascotLeft": "point",
+    "mascotRight": "point",
     "mode": "narration",
-    "sfx": "whoosh",
-    "audioDurationSec": 20.867,
-    "durationInSeconds": 20.867,
-    "durationInFrames": 634,
-    "startFrame": 458,
-    "endFrame": 1084,
+    "sfx": "ding",
+    "audioDurationSec": 12.267,
+    "durationInSeconds": 12.267,
+    "durationInFrames": 376,
+    "startFrame": 381,
+    "endFrame": 749,
     "words": [
       {
-        "word": "Secara",
-        "startFrame": 11,
-        "endFrame": 24,
-        "speaker": "narrator"
+        "word": "Pertama,",
+        "startFrame": 13,
+        "endFrame": 23,
+        "speaker": "pria"
       },
       {
-        "word": "umum,",
-        "startFrame": 24,
-        "endFrame": 35,
-        "speaker": "narrator"
+        "word": "tempat",
+        "startFrame": 23,
+        "endFrame": 33,
+        "speaker": "pria"
       },
       {
-        "word": "patokan",
-        "startFrame": 35,
-        "endFrame": 50,
-        "speaker": "narrator"
+        "word": "tinggal",
+        "startFrame": 33,
+        "endFrame": 44,
+        "speaker": "pria"
       },
       {
-        "word": "alokasi",
-        "startFrame": 50,
+        "word": "setelah",
+        "startFrame": 44,
+        "endFrame": 55,
+        "speaker": "pria"
+      },
+      {
+        "word": "menikah.",
+        "startFrame": 55,
         "endFrame": 65,
-        "speaker": "narrator"
+        "speaker": "pria"
       },
       {
-        "word": "budget",
-        "startFrame": 65,
-        "endFrame": 78,
-        "speaker": "narrator"
+        "word": "Mau",
+        "startFrame": 74,
+        "endFrame": 80,
+        "speaker": "pria"
+      },
+      {
+        "word": "ngontrak",
+        "startFrame": 80,
+        "endFrame": 91,
+        "speaker": "pria"
+      },
+      {
+        "word": "sendiri,",
+        "startFrame": 91,
+        "endFrame": 101,
+        "speaker": "pria"
+      },
+      {
+        "word": "atau",
+        "startFrame": 110,
+        "endFrame": 116,
+        "speaker": "pria"
+      },
+      {
+        "word": "tinggal",
+        "startFrame": 116,
+        "endFrame": 124,
+        "speaker": "pria"
+      },
+      {
+        "word": "dulu",
+        "startFrame": 124,
+        "endFrame": 130,
+        "speaker": "pria"
+      },
+      {
+        "word": "di",
+        "startFrame": 130,
+        "endFrame": 133,
+        "speaker": "pria"
+      },
+      {
+        "word": "rumah",
+        "startFrame": 133,
+        "endFrame": 140,
+        "speaker": "pria"
+      },
+      {
+        "word": "orang",
+        "startFrame": 140,
+        "endFrame": 146,
+        "speaker": "pria"
+      },
+      {
+        "word": "tua?",
+        "startFrame": 146,
+        "endFrame": 151,
+        "speaker": "pria"
+      },
+      {
+        "word": "Kalau",
+        "startFrame": 161,
+        "endFrame": 169,
+        "speaker": "pria"
+      },
+      {
+        "word": "nggak",
+        "startFrame": 169,
+        "endFrame": 178,
+        "speaker": "pria"
+      },
+      {
+        "word": "jelas",
+        "startFrame": 178,
+        "endFrame": 187,
+        "speaker": "pria"
+      },
+      {
+        "word": "dari",
+        "startFrame": 187,
+        "endFrame": 194,
+        "speaker": "pria"
+      },
+      {
+        "word": "awal,",
+        "startFrame": 194,
+        "endFrame": 201,
+        "speaker": "pria"
+      },
+      {
+        "word": "baru",
+        "startFrame": 201,
+        "endFrame": 209,
+        "speaker": "pria"
+      },
+      {
+        "word": "sebulan",
+        "startFrame": 209,
+        "endFrame": 220,
+        "speaker": "pria"
       },
       {
         "word": "nikah",
-        "startFrame": 78,
-        "endFrame": 88,
-        "speaker": "narrator"
+        "startFrame": 220,
+        "endFrame": 229,
+        "speaker": "pria"
       },
       {
-        "word": "yang",
-        "startFrame": 88,
-        "endFrame": 97,
-        "speaker": "narrator"
+        "word": "bisa",
+        "startFrame": 229,
+        "endFrame": 236,
+        "speaker": "pria"
       },
       {
-        "word": "sehat",
-        "startFrame": 97,
-        "endFrame": 108,
-        "speaker": "narrator"
-      },
-      {
-        "word": "biasanya",
-        "startFrame": 108,
-        "endFrame": 122,
-        "speaker": "narrator"
-      },
-      {
-        "word": "dibagi",
-        "startFrame": 122,
-        "endFrame": 132,
-        "speaker": "narrator"
-      },
-      {
-        "word": "seperti",
-        "startFrame": 132,
-        "endFrame": 144,
-        "speaker": "narrator"
-      },
-      {
-        "word": "ini.",
-        "startFrame": 144,
-        "endFrame": 151,
-        "speaker": "narrator"
-      },
-      {
-        "word": "Katering",
-        "startFrame": 151,
-        "endFrame": 180,
-        "speaker": "narrator"
-      },
-      {
-        "word": "sekitar",
-        "startFrame": 180,
-        "endFrame": 206,
-        "speaker": "narrator"
-      },
-      {
-        "word": "45%",
-        "startFrame": 206,
-        "endFrame": 217,
-        "speaker": "narrator"
-      },
-      {
-        "word": "karena",
-        "startFrame": 217,
-        "endFrame": 238,
-        "speaker": "narrator"
-      },
-      {
-        "word": "ini",
-        "startFrame": 238,
+        "word": "langsung",
+        "startFrame": 236,
         "endFrame": 249,
-        "speaker": "narrator"
+        "speaker": "pria"
       },
       {
-        "word": "pos",
+        "word": "drama",
         "startFrame": 249,
-        "endFrame": 260,
-        "speaker": "narrator"
+        "endFrame": 258,
+        "speaker": "pria"
       },
       {
-        "word": "terbesar,",
-        "startFrame": 260,
-        "endFrame": 295,
-        "speaker": "narrator"
+        "word": "canggung",
+        "startFrame": 258,
+        "endFrame": 271,
+        "speaker": "pria"
       },
       {
-        "word": "venue",
-        "startFrame": 295,
+        "word": "di",
+        "startFrame": 271,
+        "endFrame": 275,
+        "speaker": "pria"
+      },
+      {
+        "word": "dapur",
+        "startFrame": 275,
+        "endFrame": 284,
+        "speaker": "pria"
+      },
+      {
+        "word": "mertua,",
+        "startFrame": 284,
+        "endFrame": 294,
+        "speaker": "pria"
+      },
+      {
+        "word": "gara-gara",
+        "startFrame": 301,
         "endFrame": 314,
-        "speaker": "narrator"
+        "speaker": "pria"
       },
       {
-        "word": "dan",
+        "word": "beda",
         "startFrame": 314,
-        "endFrame": 326,
-        "speaker": "narrator"
+        "endFrame": 321,
+        "speaker": "pria"
       },
       {
-        "word": "dekorasi",
-        "startFrame": 326,
-        "endFrame": 357,
-        "speaker": "narrator"
+        "word": "kebiasaan",
+        "startFrame": 321,
+        "endFrame": 334,
+        "speaker": "pria"
       },
       {
-        "word": "25%,",
-        "startFrame": 357,
-        "endFrame": 372,
-        "speaker": "narrator"
+        "word": "kecil",
+        "startFrame": 334,
+        "endFrame": 342,
+        "speaker": "pria"
       },
       {
-        "word": "rias,",
-        "startFrame": 372,
-        "endFrame": 391,
-        "speaker": "narrator"
+        "word": "tiap",
+        "startFrame": 342,
+        "endFrame": 349,
+        "speaker": "pria"
       },
       {
-        "word": "MUA",
-        "startFrame": 391,
-        "endFrame": 403,
-        "speaker": "narrator"
-      },
-      {
-        "word": "dan",
-        "startFrame": 403,
-        "endFrame": 414,
-        "speaker": "narrator"
-      },
-      {
-        "word": "busana",
-        "startFrame": 414,
-        "endFrame": 438,
-        "speaker": "narrator"
-      },
-      {
-        "word": "12%,",
-        "startFrame": 438,
-        "endFrame": 454,
-        "speaker": "narrator"
-      },
-      {
-        "word": "dokumentasi",
-        "startFrame": 454,
-        "endFrame": 497,
-        "speaker": "narrator"
-      },
-      {
-        "word": "8%",
-        "startFrame": 497,
-        "endFrame": 504,
-        "speaker": "narrator"
-      },
-      {
-        "word": "dan",
-        "startFrame": 504,
-        "endFrame": 516,
-        "speaker": "narrator"
-      },
-      {
-        "word": "wajib",
-        "startFrame": 516,
-        "endFrame": 536,
-        "speaker": "narrator"
-      },
-      {
-        "word": "sisakan",
-        "startFrame": 536,
-        "endFrame": 563,
-        "speaker": "narrator"
-      },
-      {
-        "word": "10%",
-        "startFrame": 563,
-        "endFrame": 571,
-        "speaker": "narrator"
-      },
-      {
-        "word": "untuk",
-        "startFrame": 571,
-        "endFrame": 584,
-        "speaker": "narrator"
-      },
-      {
-        "word": "dana",
-        "startFrame": 584,
-        "endFrame": 594,
-        "speaker": "narrator"
-      },
-      {
-        "word": "cadangan.",
-        "startFrame": 594,
-        "endFrame": 617,
-        "speaker": "narrator"
+        "word": "pagi.",
+        "startFrame": 349,
+        "endFrame": 356,
+        "speaker": "pria"
       }
     ]
   },
   {
     "id": "scene_04",
-    "text": "Kelihatannya rapi ya? Nah masalahnya angka di brosur vendor itu baru harga dasar. Begitu masuk H-1 bulan, barulah 3 biaya siluman ini mulai muncul.",
-    "audioFile": "audio/budget_nikah_full.wav",
-    "mascot": "smug",
+    "text": "Kedua, manajemen gaji dan pengeluaran. Penghasilan mau digabung jadi satu rekening, atau patungan per pos? Tanpa kesepakatan, hal sepele kayak jatah nongkrong atau transfer ke orang tua bisa berubah jadi saling curiga tiap akhir bulan.",
+    "audioFile": "audio/lamaran_v2_full.wav",
+    "mascot": "think",
     "speaker": "wanita",
-    "mascotLeft": "worried",
-    "mascotRight": "smug",
-    "mode": "dialogue",
-    "sfx": "bubble_chat",
-    "audioDurationSec": 10.9,
-    "durationInSeconds": 10.9,
-    "durationInFrames": 335,
-    "startFrame": 1084,
-    "endFrame": 1411,
+    "mascotLeft": "think",
+    "mascotRight": "think",
+    "mode": "narration",
+    "sfx": "coin",
+    "audioDurationSec": 14.3,
+    "durationInSeconds": 14.3,
+    "durationInFrames": 437,
+    "startFrame": 749,
+    "endFrame": 1178,
     "words": [
       {
-        "word": "Kelihatannya",
-        "startFrame": 12,
-        "endFrame": 34,
+        "word": "Kedua,",
+        "startFrame": 11,
+        "endFrame": 23,
         "speaker": "wanita"
       },
       {
-        "word": "rapi",
-        "startFrame": 34,
-        "endFrame": 42,
+        "word": "manajemen",
+        "startFrame": 23,
+        "endFrame": 41,
         "speaker": "wanita"
       },
       {
-        "word": "ya?",
-        "startFrame": 42,
-        "endFrame": 48,
+        "word": "gaji",
+        "startFrame": 41,
+        "endFrame": 51,
         "speaker": "wanita"
       },
       {
-        "word": "Nah",
-        "startFrame": 61,
-        "endFrame": 68,
+        "word": "dan",
+        "startFrame": 51,
+        "endFrame": 59,
         "speaker": "wanita"
       },
       {
-        "word": "masalahnya",
-        "startFrame": 68,
-        "endFrame": 91,
+        "word": "pengeluaran.",
+        "startFrame": 59,
+        "endFrame": 81,
         "speaker": "wanita"
       },
       {
-        "word": "angka",
-        "startFrame": 91,
-        "endFrame": 103,
+        "word": "Penghasilan",
+        "startFrame": 96,
+        "endFrame": 114,
         "speaker": "wanita"
       },
       {
-        "word": "di",
-        "startFrame": 103,
-        "endFrame": 108,
+        "word": "mau",
+        "startFrame": 114,
+        "endFrame": 120,
         "speaker": "wanita"
       },
       {
-        "word": "brosur",
-        "startFrame": 108,
-        "endFrame": 122,
+        "word": "digabung",
+        "startFrame": 120,
+        "endFrame": 134,
         "speaker": "wanita"
       },
       {
-        "word": "vendor",
-        "startFrame": 122,
-        "endFrame": 136,
+        "word": "jadi",
+        "startFrame": 134,
+        "endFrame": 142,
         "speaker": "wanita"
       },
       {
-        "word": "itu",
-        "startFrame": 136,
-        "endFrame": 143,
+        "word": "satu",
+        "startFrame": 142,
+        "endFrame": 150,
         "speaker": "wanita"
       },
       {
-        "word": "baru",
-        "startFrame": 143,
-        "endFrame": 153,
-        "speaker": "wanita"
-      },
-      {
-        "word": "harga",
-        "startFrame": 153,
+        "word": "rekening,",
+        "startFrame": 150,
         "endFrame": 163,
         "speaker": "wanita"
       },
       {
-        "word": "dasar.",
-        "startFrame": 163,
+        "word": "atau",
+        "startFrame": 167,
         "endFrame": 176,
         "speaker": "wanita"
       },
       {
-        "word": "Begitu",
-        "startFrame": 188,
-        "endFrame": 206,
+        "word": "patungan",
+        "startFrame": 176,
+        "endFrame": 190,
         "speaker": "wanita"
       },
       {
-        "word": "masuk",
-        "startFrame": 206,
-        "endFrame": 220,
+        "word": "per",
+        "startFrame": 190,
+        "endFrame": 196,
         "speaker": "wanita"
       },
       {
-        "word": "H-1",
-        "startFrame": 220,
-        "endFrame": 229,
+        "word": "pos?",
+        "startFrame": 196,
+        "endFrame": 203,
         "speaker": "wanita"
       },
       {
-        "word": "bulan,",
-        "startFrame": 229,
-        "endFrame": 247,
+        "word": "Tanpa",
+        "startFrame": 215,
+        "endFrame": 224,
         "speaker": "wanita"
       },
       {
-        "word": "barulah",
-        "startFrame": 247,
-        "endFrame": 267,
+        "word": "kesepakatan,",
+        "startFrame": 224,
+        "endFrame": 243,
         "speaker": "wanita"
       },
       {
-        "word": "3",
-        "startFrame": 267,
-        "endFrame": 270,
+        "word": "hal",
+        "startFrame": 243,
+        "endFrame": 250,
         "speaker": "wanita"
       },
       {
-        "word": "biaya",
-        "startFrame": 270,
-        "endFrame": 285,
+        "word": "sepele",
+        "startFrame": 250,
+        "endFrame": 261,
         "speaker": "wanita"
       },
       {
-        "word": "siluman",
-        "startFrame": 285,
-        "endFrame": 298,
+        "word": "kayak",
+        "startFrame": 261,
+        "endFrame": 271,
         "speaker": "wanita"
       },
       {
-        "word": "ini",
-        "startFrame": 298,
+        "word": "jatah",
+        "startFrame": 271,
+        "endFrame": 280,
+        "speaker": "wanita"
+      },
+      {
+        "word": "nongkrong",
+        "startFrame": 280,
+        "endFrame": 296,
+        "speaker": "wanita"
+      },
+      {
+        "word": "atau",
+        "startFrame": 296,
         "endFrame": 304,
         "speaker": "wanita"
       },
       {
-        "word": "mulai",
+        "word": "transfer",
         "startFrame": 304,
-        "endFrame": 313,
+        "endFrame": 319,
         "speaker": "wanita"
       },
       {
-        "word": "muncul.",
-        "startFrame": 313,
-        "endFrame": 327,
+        "word": "ke",
+        "startFrame": 319,
+        "endFrame": 324,
+        "speaker": "wanita"
+      },
+      {
+        "word": "orang",
+        "startFrame": 324,
+        "endFrame": 334,
+        "speaker": "wanita"
+      },
+      {
+        "word": "tua",
+        "startFrame": 334,
+        "endFrame": 340,
+        "speaker": "wanita"
+      },
+      {
+        "word": "bisa",
+        "startFrame": 340,
+        "endFrame": 348,
+        "speaker": "wanita"
+      },
+      {
+        "word": "berubah",
+        "startFrame": 348,
+        "endFrame": 361,
+        "speaker": "wanita"
+      },
+      {
+        "word": "jadi",
+        "startFrame": 361,
+        "endFrame": 369,
+        "speaker": "wanita"
+      },
+      {
+        "word": "saling",
+        "startFrame": 369,
+        "endFrame": 381,
+        "speaker": "wanita"
+      },
+      {
+        "word": "curiga",
+        "startFrame": 381,
+        "endFrame": 392,
+        "speaker": "wanita"
+      },
+      {
+        "word": "tiap",
+        "startFrame": 392,
+        "endFrame": 400,
+        "speaker": "wanita"
+      },
+      {
+        "word": "akhir",
+        "startFrame": 400,
+        "endFrame": 410,
+        "speaker": "wanita"
+      },
+      {
+        "word": "bulan.",
+        "startFrame": 410,
+        "endFrame": 420,
         "speaker": "wanita"
       }
     ]
   },
   {
     "id": "scene_05",
-    "text": "Pertama, tambahan porsi katering. Awalnya sepakat 300 tamu. Eh pas mau cetak undangan, daftar rekan orang tua nambah 100 orang lagi.",
-    "audioFile": "audio/budget_nikah_full.wav",
+    "text": "Ketiga, utang lama dan cicilan. Cicilan kartu kredit, paylater, atau tanggungan sebelum nikah wajib dibuka transparan. Jangan sampai pasanganmu baru kaget setelah akad, pas tahu setengah gajimu langsung habis buat bayar tagihan masa lalu.",
+    "audioFile": "audio/lamaran_v2_full.wav",
     "mascot": "shock",
     "speaker": "pria",
     "mascotLeft": "shock",
     "mascotRight": "shock",
-    "mode": "dialogue",
-    "sfx": "whoosh",
-    "audioDurationSec": 10.033,
-    "durationInSeconds": 10.033,
-    "durationInFrames": 309,
-    "startFrame": 1411,
-    "endFrame": 1712,
+    "mode": "narration",
+    "sfx": "stamp",
+    "audioDurationSec": 13.2,
+    "durationInSeconds": 13.2,
+    "durationInFrames": 404,
+    "startFrame": 1178,
+    "endFrame": 1574,
     "words": [
       {
-        "word": "Pertama,",
-        "startFrame": 0,
-        "endFrame": 19,
-        "speaker": "narrator"
+        "word": "Ketiga,",
+        "startFrame": 9,
+        "endFrame": 22,
+        "speaker": "pria"
       },
       {
-        "word": "tambahan",
-        "startFrame": 19,
-        "endFrame": 38,
-        "speaker": "narrator"
+        "word": "utang",
+        "startFrame": 22,
+        "endFrame": 33,
+        "speaker": "pria"
       },
       {
-        "word": "porsi",
-        "startFrame": 38,
+        "word": "lama",
+        "startFrame": 33,
+        "endFrame": 42,
+        "speaker": "pria"
+      },
+      {
+        "word": "dan",
+        "startFrame": 42,
         "endFrame": 50,
-        "speaker": "narrator"
+        "speaker": "pria"
       },
       {
-        "word": "katering.",
+        "word": "cicilan.",
         "startFrame": 50,
-        "endFrame": 71,
-        "speaker": "narrator"
+        "endFrame": 64,
+        "speaker": "pria"
       },
       {
-        "word": "Awalnya",
+        "word": "Cicilan",
         "startFrame": 71,
-        "endFrame": 97,
+        "endFrame": 82,
         "speaker": "pria"
       },
       {
-        "word": "sepakat",
-        "startFrame": 97,
-        "endFrame": 123,
+        "word": "kartu",
+        "startFrame": 82,
+        "endFrame": 91,
         "speaker": "pria"
       },
       {
-        "word": "300",
-        "startFrame": 123,
-        "endFrame": 135,
+        "word": "kredit,",
+        "startFrame": 91,
+        "endFrame": 101,
         "speaker": "pria"
       },
       {
-        "word": "tamu.",
-        "startFrame": 135,
-        "endFrame": 153,
+        "word": "paylater,",
+        "startFrame": 110,
+        "endFrame": 124,
         "speaker": "pria"
       },
       {
-        "word": "Eh",
-        "startFrame": 162,
-        "endFrame": 166,
+        "word": "atau",
+        "startFrame": 124,
+        "endFrame": 132,
+        "speaker": "pria"
+      },
+      {
+        "word": "tanggungan",
+        "startFrame": 132,
+        "endFrame": 148,
+        "speaker": "pria"
+      },
+      {
+        "word": "sebelum",
+        "startFrame": 148,
+        "endFrame": 160,
+        "speaker": "pria"
+      },
+      {
+        "word": "nikah",
+        "startFrame": 160,
+        "endFrame": 170,
+        "speaker": "pria"
+      },
+      {
+        "word": "wajib",
+        "startFrame": 170,
+        "endFrame": 179,
+        "speaker": "pria"
+      },
+      {
+        "word": "dibuka",
+        "startFrame": 179,
+        "endFrame": 190,
+        "speaker": "pria"
+      },
+      {
+        "word": "transparan.",
+        "startFrame": 190,
+        "endFrame": 206,
+        "speaker": "pria"
+      },
+      {
+        "word": "Jangan",
+        "startFrame": 218,
+        "endFrame": 228,
+        "speaker": "pria"
+      },
+      {
+        "word": "sampai",
+        "startFrame": 228,
+        "endFrame": 237,
+        "speaker": "pria"
+      },
+      {
+        "word": "pasanganmu",
+        "startFrame": 237,
+        "endFrame": 252,
+        "speaker": "pria"
+      },
+      {
+        "word": "baru",
+        "startFrame": 252,
+        "endFrame": 259,
+        "speaker": "pria"
+      },
+      {
+        "word": "kaget",
+        "startFrame": 259,
+        "endFrame": 267,
+        "speaker": "pria"
+      },
+      {
+        "word": "setelah",
+        "startFrame": 267,
+        "endFrame": 278,
+        "speaker": "pria"
+      },
+      {
+        "word": "akad,",
+        "startFrame": 278,
+        "endFrame": 285,
         "speaker": "pria"
       },
       {
         "word": "pas",
-        "startFrame": 166,
-        "endFrame": 172,
+        "startFrame": 290,
+        "endFrame": 296,
         "speaker": "pria"
       },
       {
-        "word": "mau",
-        "startFrame": 172,
-        "endFrame": 178,
+        "word": "tahu",
+        "startFrame": 296,
+        "endFrame": 303,
         "speaker": "pria"
       },
       {
-        "word": "cetak",
-        "startFrame": 178,
-        "endFrame": 189,
+        "word": "setengah",
+        "startFrame": 303,
+        "endFrame": 315,
         "speaker": "pria"
       },
       {
-        "word": "undangan,",
-        "startFrame": 189,
-        "endFrame": 207,
+        "word": "gajimu",
+        "startFrame": 315,
+        "endFrame": 324,
         "speaker": "pria"
       },
       {
-        "word": "daftar",
-        "startFrame": 207,
-        "endFrame": 220,
+        "word": "langsung",
+        "startFrame": 324,
+        "endFrame": 336,
         "speaker": "pria"
       },
       {
-        "word": "rekan",
-        "startFrame": 220,
-        "endFrame": 230,
+        "word": "habis",
+        "startFrame": 336,
+        "endFrame": 344,
         "speaker": "pria"
       },
       {
-        "word": "orang",
-        "startFrame": 230,
-        "endFrame": 241,
+        "word": "buat",
+        "startFrame": 344,
+        "endFrame": 351,
         "speaker": "pria"
       },
       {
-        "word": "tua",
-        "startFrame": 241,
-        "endFrame": 247,
+        "word": "bayar",
+        "startFrame": 351,
+        "endFrame": 360,
         "speaker": "pria"
       },
       {
-        "word": "nambah",
-        "startFrame": 247,
-        "endFrame": 261,
+        "word": "tagihan",
+        "startFrame": 360,
+        "endFrame": 370,
         "speaker": "pria"
       },
       {
-        "word": "100",
-        "startFrame": 261,
-        "endFrame": 268,
+        "word": "masa",
+        "startFrame": 370,
+        "endFrame": 377,
         "speaker": "pria"
       },
       {
-        "word": "orang",
-        "startFrame": 268,
-        "endFrame": 279,
-        "speaker": "pria"
-      },
-      {
-        "word": "lagi.",
-        "startFrame": 279,
-        "endFrame": 291,
+        "word": "lalu.",
+        "startFrame": 377,
+        "endFrame": 384,
         "speaker": "pria"
       }
     ]
   },
   {
     "id": "scene_06",
-    "text": "Akhirnya harus tambah porsi cadangan plus pondokan ekstra. Sekali nambah, puluhan juta langsung kepotong.",
-    "audioFile": "audio/budget_nikah_full.wav",
-    "mascot": "worried",
+    "text": "Keempat, batas campur tangan keluarga. Sejauh mana orang tua atau saudara boleh ikut campur urusan rumah tangga kalian? Kalau batas ini kabur, ribut kecil antara suami istri bisa langsung melebar jadi perang dingin dua keluarga besar.",
+    "audioFile": "audio/lamaran_v2_full.wav",
+    "mascot": "smug",
     "speaker": "wanita",
-    "mascotLeft": "shock",
-    "mascotRight": "worried",
-    "mode": "dialogue",
-    "sfx": "bubble_chat",
-    "audioDurationSec": 7.033,
-    "durationInSeconds": 7.033,
-    "durationInFrames": 219,
-    "startFrame": 1712,
-    "endFrame": 1923,
+    "mascotLeft": "smug",
+    "mascotRight": "smug",
+    "mode": "narration",
+    "sfx": "whoosh",
+    "audioDurationSec": 13.567,
+    "durationInSeconds": 13.567,
+    "durationInFrames": 415,
+    "startFrame": 1574,
+    "endFrame": 1981,
     "words": [
       {
-        "word": "Akhirnya",
-        "startFrame": 11,
-        "endFrame": 26,
+        "word": "Keempat,",
+        "startFrame": 10,
+        "endFrame": 24,
         "speaker": "wanita"
       },
       {
-        "word": "harus",
-        "startFrame": 26,
+        "word": "batas",
+        "startFrame": 24,
         "endFrame": 35,
         "speaker": "wanita"
       },
       {
-        "word": "tambah",
+        "word": "campur",
         "startFrame": 35,
-        "endFrame": 46,
+        "endFrame": 48,
         "speaker": "wanita"
       },
       {
-        "word": "porsi",
-        "startFrame": 46,
-        "endFrame": 55,
+        "word": "tangan",
+        "startFrame": 48,
+        "endFrame": 60,
         "speaker": "wanita"
       },
       {
-        "word": "cadangan",
-        "startFrame": 55,
-        "endFrame": 70,
+        "word": "keluarga.",
+        "startFrame": 60,
+        "endFrame": 76,
         "speaker": "wanita"
       },
       {
-        "word": "plus",
-        "startFrame": 70,
-        "endFrame": 77,
+        "word": "Sejauh",
+        "startFrame": 90,
+        "endFrame": 100,
         "speaker": "wanita"
       },
       {
-        "word": "pondokan",
-        "startFrame": 77,
-        "endFrame": 91,
+        "word": "mana",
+        "startFrame": 100,
+        "endFrame": 107,
         "speaker": "wanita"
       },
       {
-        "word": "ekstra.",
-        "startFrame": 91,
-        "endFrame": 104,
+        "word": "orang",
+        "startFrame": 107,
+        "endFrame": 116,
         "speaker": "wanita"
       },
       {
-        "word": "Sekali",
-        "startFrame": 117,
-        "endFrame": 130,
+        "word": "tua",
+        "startFrame": 116,
+        "endFrame": 122,
         "speaker": "wanita"
       },
       {
-        "word": "nambah,",
-        "startFrame": 130,
-        "endFrame": 144,
+        "word": "atau",
+        "startFrame": 122,
+        "endFrame": 129,
         "speaker": "wanita"
       },
       {
-        "word": "puluhan",
-        "startFrame": 144,
-        "endFrame": 158,
+        "word": "saudara",
+        "startFrame": 129,
+        "endFrame": 141,
         "speaker": "wanita"
       },
       {
-        "word": "juta",
-        "startFrame": 158,
-        "endFrame": 166,
+        "word": "boleh",
+        "startFrame": 141,
+        "endFrame": 150,
+        "speaker": "wanita"
+      },
+      {
+        "word": "ikut",
+        "startFrame": 150,
+        "endFrame": 157,
+        "speaker": "wanita"
+      },
+      {
+        "word": "campur",
+        "startFrame": 157,
+        "endFrame": 167,
+        "speaker": "wanita"
+      },
+      {
+        "word": "urusan",
+        "startFrame": 167,
+        "endFrame": 177,
+        "speaker": "wanita"
+      },
+      {
+        "word": "rumah",
+        "startFrame": 177,
+        "endFrame": 186,
+        "speaker": "wanita"
+      },
+      {
+        "word": "tangga",
+        "startFrame": 186,
+        "endFrame": 196,
+        "speaker": "wanita"
+      },
+      {
+        "word": "kalian?",
+        "startFrame": 196,
+        "endFrame": 206,
+        "speaker": "wanita"
+      },
+      {
+        "word": "Kalau",
+        "startFrame": 220,
+        "endFrame": 229,
+        "speaker": "wanita"
+      },
+      {
+        "word": "batas",
+        "startFrame": 229,
+        "endFrame": 239,
+        "speaker": "wanita"
+      },
+      {
+        "word": "ini",
+        "startFrame": 239,
+        "endFrame": 245,
+        "speaker": "wanita"
+      },
+      {
+        "word": "kabur,",
+        "startFrame": 245,
+        "endFrame": 255,
+        "speaker": "wanita"
+      },
+      {
+        "word": "ribut",
+        "startFrame": 255,
+        "endFrame": 264,
+        "speaker": "wanita"
+      },
+      {
+        "word": "kecil",
+        "startFrame": 264,
+        "endFrame": 273,
+        "speaker": "wanita"
+      },
+      {
+        "word": "antara",
+        "startFrame": 273,
+        "endFrame": 284,
+        "speaker": "wanita"
+      },
+      {
+        "word": "suami",
+        "startFrame": 284,
+        "endFrame": 293,
+        "speaker": "wanita"
+      },
+      {
+        "word": "istri",
+        "startFrame": 293,
+        "endFrame": 303,
+        "speaker": "wanita"
+      },
+      {
+        "word": "bisa",
+        "startFrame": 303,
+        "endFrame": 311,
         "speaker": "wanita"
       },
       {
         "word": "langsung",
-        "startFrame": 166,
-        "endFrame": 182,
+        "startFrame": 311,
+        "endFrame": 324,
         "speaker": "wanita"
       },
       {
-        "word": "kepotong.",
-        "startFrame": 182,
-        "endFrame": 200,
+        "word": "melebar",
+        "startFrame": 324,
+        "endFrame": 337,
+        "speaker": "wanita"
+      },
+      {
+        "word": "jadi",
+        "startFrame": 337,
+        "endFrame": 344,
+        "speaker": "wanita"
+      },
+      {
+        "word": "perang",
+        "startFrame": 344,
+        "endFrame": 355,
+        "speaker": "wanita"
+      },
+      {
+        "word": "dingin",
+        "startFrame": 355,
+        "endFrame": 366,
+        "speaker": "wanita"
+      },
+      {
+        "word": "dua",
+        "startFrame": 366,
+        "endFrame": 372,
+        "speaker": "wanita"
+      },
+      {
+        "word": "keluarga",
+        "startFrame": 372,
+        "endFrame": 386,
+        "speaker": "wanita"
+      },
+      {
+        "word": "besar.",
+        "startFrame": 386,
+        "endFrame": 396,
         "speaker": "wanita"
       }
     ]
   },
   {
     "id": "scene_07",
-    "text": "Kedua, transport keluarga dan seragam dadakan. Tiba-tiba ada keluarga luar kota yang butuh sewa mobil dan penginapan. Belum lagi, kain seragam keluarga besar yang awalnya nggak masuk daftar.",
-    "audioFile": "audio/budget_nikah_full.wav",
+    "text": "Kelima, rencana punya anak. Kapan siap punya anak? Berapa jumlahnya? Dan siapa yang ambil peran pengasuhan? Beda ekspektasi di sini sering diam-diam jadi tekanan batin bertahun-tahun setelah menikah.",
+    "audioFile": "audio/lamaran_v2_full.wav",
     "mascot": "think",
-    "speaker": "wanita",
-    "mascotLeft": "worried",
-    "mascotRight": "think",
-    "mode": "dialogue",
-    "sfx": "whoosh",
-    "audioDurationSec": 10.967,
-    "durationInSeconds": 10.967,
-    "durationInFrames": 337,
-    "startFrame": 1923,
-    "endFrame": 2252,
-    "words": [
-      {
-        "word": "Kedua,",
-        "startFrame": 11,
-        "endFrame": 22,
-        "speaker": "narrator"
-      },
-      {
-        "word": "transport",
-        "startFrame": 22,
-        "endFrame": 39,
-        "speaker": "narrator"
-      },
-      {
-        "word": "keluarga",
-        "startFrame": 39,
-        "endFrame": 54,
-        "speaker": "narrator"
-      },
-      {
-        "word": "dan",
-        "startFrame": 54,
-        "endFrame": 60,
-        "speaker": "narrator"
-      },
-      {
-        "word": "seragam",
-        "startFrame": 60,
-        "endFrame": 73,
-        "speaker": "narrator"
-      },
-      {
-        "word": "dadakan.",
-        "startFrame": 73,
-        "endFrame": 88,
-        "speaker": "narrator"
-      },
-      {
-        "word": "Tiba-tiba",
-        "startFrame": 107,
-        "endFrame": 123,
-        "speaker": "wanita"
-      },
-      {
-        "word": "ada",
-        "startFrame": 123,
-        "endFrame": 128,
-        "speaker": "wanita"
-      },
-      {
-        "word": "keluarga",
-        "startFrame": 128,
-        "endFrame": 143,
-        "speaker": "wanita"
-      },
-      {
-        "word": "luar",
-        "startFrame": 143,
-        "endFrame": 150,
-        "speaker": "wanita"
-      },
-      {
-        "word": "kota",
-        "startFrame": 150,
-        "endFrame": 157,
-        "speaker": "wanita"
-      },
-      {
-        "word": "yang",
-        "startFrame": 157,
-        "endFrame": 164,
-        "speaker": "wanita"
-      },
-      {
-        "word": "butuh",
-        "startFrame": 164,
-        "endFrame": 173,
-        "speaker": "wanita"
-      },
-      {
-        "word": "sewa",
-        "startFrame": 173,
-        "endFrame": 180,
-        "speaker": "wanita"
-      },
-      {
-        "word": "mobil",
-        "startFrame": 180,
-        "endFrame": 188,
-        "speaker": "wanita"
-      },
-      {
-        "word": "dan",
-        "startFrame": 188,
-        "endFrame": 193,
-        "speaker": "wanita"
-      },
-      {
-        "word": "penginapan.",
-        "startFrame": 193,
-        "endFrame": 212,
-        "speaker": "wanita"
-      },
-      {
-        "word": "Belum",
-        "startFrame": 227,
-        "endFrame": 235,
-        "speaker": "wanita"
-      },
-      {
-        "word": "lagi,",
-        "startFrame": 235,
-        "endFrame": 244,
-        "speaker": "wanita"
-      },
-      {
-        "word": "kain",
-        "startFrame": 244,
-        "endFrame": 250,
-        "speaker": "wanita"
-      },
-      {
-        "word": "seragam",
-        "startFrame": 250,
-        "endFrame": 262,
-        "speaker": "wanita"
-      },
-      {
-        "word": "keluarga",
-        "startFrame": 262,
-        "endFrame": 276,
-        "speaker": "wanita"
-      },
-      {
-        "word": "besar",
-        "startFrame": 276,
-        "endFrame": 284,
-        "speaker": "wanita"
-      },
-      {
-        "word": "yang",
-        "startFrame": 284,
-        "endFrame": 291,
-        "speaker": "wanita"
-      },
-      {
-        "word": "awalnya",
-        "startFrame": 291,
-        "endFrame": 302,
-        "speaker": "wanita"
-      },
-      {
-        "word": "nggak",
-        "startFrame": 302,
-        "endFrame": 310,
-        "speaker": "wanita"
-      },
-      {
-        "word": "masuk",
-        "startFrame": 310,
-        "endFrame": 318,
-        "speaker": "wanita"
-      },
-      {
-        "word": "daftar.",
-        "startFrame": 318,
-        "endFrame": 329,
-        "speaker": "wanita"
-      }
-    ]
-  },
-  {
-    "id": "scene_08",
-    "text": "Kelihatannya cuma 1 juta-2 juta per item, tapi pas ditotal, bikin kaget.",
-    "audioFile": "audio/budget_nikah_full.wav",
-    "mascot": "shock",
     "speaker": "pria",
-    "mascotLeft": "shock",
-    "mascotRight": "worried",
-    "mode": "dialogue",
-    "sfx": "stamp",
-    "audioDurationSec": 5.8,
-    "durationInSeconds": 5.8,
-    "durationInFrames": 182,
-    "startFrame": 2252,
-    "endFrame": 2426,
+    "mascotLeft": "think",
+    "mascotRight": "think",
+    "mode": "narration",
+    "sfx": "ding",
+    "audioDurationSec": 11.033,
+    "durationInSeconds": 11.033,
+    "durationInFrames": 339,
+    "startFrame": 1981,
+    "endFrame": 2312,
     "words": [
       {
-        "word": "Kelihatannya",
-        "startFrame": 0,
-        "endFrame": 30,
+        "word": "Kelima,",
+        "startFrame": 12,
+        "endFrame": 23,
         "speaker": "pria"
       },
       {
-        "word": "cuma",
-        "startFrame": 30,
-        "endFrame": 40,
+        "word": "rencana",
+        "startFrame": 23,
+        "endFrame": 37,
         "speaker": "pria"
       },
       {
-        "word": "1",
-        "startFrame": 40,
-        "endFrame": 42,
+        "word": "punya",
+        "startFrame": 37,
+        "endFrame": 47,
         "speaker": "pria"
       },
       {
-        "word": "juta-2",
-        "startFrame": 42,
-        "endFrame": 57,
+        "word": "anak.",
+        "startFrame": 47,
+        "endFrame": 56,
         "speaker": "pria"
       },
       {
-        "word": "juta",
-        "startFrame": 57,
-        "endFrame": 67,
-        "speaker": "pria"
-      },
-      {
-        "word": "per",
+        "word": "Kapan",
         "startFrame": 67,
         "endFrame": 74,
         "speaker": "pria"
       },
       {
-        "word": "item,",
+        "word": "siap",
         "startFrame": 74,
-        "endFrame": 87,
-        "speaker": "pria"
-      },
-      {
-        "word": "tapi",
-        "startFrame": 94,
-        "endFrame": 105,
-        "speaker": "pria"
-      },
-      {
-        "word": "pas",
-        "startFrame": 105,
-        "endFrame": 113,
-        "speaker": "pria"
-      },
-      {
-        "word": "ditotal,",
-        "startFrame": 113,
-        "endFrame": 134,
-        "speaker": "pria"
-      },
-      {
-        "word": "bikin",
-        "startFrame": 134,
-        "endFrame": 148,
-        "speaker": "pria"
-      },
-      {
-        "word": "kaget.",
-        "startFrame": 148,
-        "endFrame": 164,
-        "speaker": "pria"
-      }
-    ]
-  },
-  {
-    "id": "scene_09",
-    "text": "Ketiga, biaya operasional kecil dan tip kru lapangan. Uang makan kru, tip WO, keamanan parkir sampai revisi printilan mendadak di hari-H. Nilainya receh per amplop, tapi keluarnya serentak di akhir.",
-    "audioFile": "audio/budget_nikah_full.wav",
-    "mascot": "worried",
-    "speaker": "pria",
-    "mascotLeft": "worried",
-    "mascotRight": "shock",
-    "mode": "dialogue",
-    "sfx": "whoosh",
-    "audioDurationSec": 13.333,
-    "durationInSeconds": 13.333,
-    "durationInFrames": 408,
-    "startFrame": 2426,
-    "endFrame": 2826,
-    "words": [
-      {
-        "word": "Ketiga,",
-        "startFrame": 10,
-        "endFrame": 24,
-        "speaker": "narrator"
-      },
-      {
-        "word": "biaya",
-        "startFrame": 24,
-        "endFrame": 34,
-        "speaker": "narrator"
-      },
-      {
-        "word": "operasional",
-        "startFrame": 34,
-        "endFrame": 56,
-        "speaker": "narrator"
-      },
-      {
-        "word": "kecil",
-        "startFrame": 56,
-        "endFrame": 66,
-        "speaker": "narrator"
-      },
-      {
-        "word": "dan",
-        "startFrame": 66,
-        "endFrame": 71,
-        "speaker": "narrator"
-      },
-      {
-        "word": "tip",
-        "startFrame": 71,
-        "endFrame": 77,
-        "speaker": "narrator"
-      },
-      {
-        "word": "kru",
-        "startFrame": 77,
-        "endFrame": 83,
-        "speaker": "narrator"
-      },
-      {
-        "word": "lapangan.",
-        "startFrame": 83,
-        "endFrame": 101,
-        "speaker": "narrator"
-      },
-      {
-        "word": "Uang",
-        "startFrame": 121,
-        "endFrame": 132,
-        "speaker": "pria"
-      },
-      {
-        "word": "makan",
-        "startFrame": 132,
-        "endFrame": 146,
-        "speaker": "pria"
-      },
-      {
-        "word": "kru,",
-        "startFrame": 146,
-        "endFrame": 157,
-        "speaker": "pria"
-      },
-      {
-        "word": "tip",
-        "startFrame": 157,
-        "endFrame": 165,
-        "speaker": "pria"
-      },
-      {
-        "word": "WO,",
-        "startFrame": 165,
-        "endFrame": 173,
-        "speaker": "pria"
-      },
-      {
-        "word": "keamanan",
-        "startFrame": 173,
-        "endFrame": 195,
-        "speaker": "pria"
-      },
-      {
-        "word": "parkir",
-        "startFrame": 195,
-        "endFrame": 211,
-        "speaker": "pria"
-      },
-      {
-        "word": "sampai",
-        "startFrame": 211,
-        "endFrame": 228,
-        "speaker": "pria"
-      },
-      {
-        "word": "revisi",
-        "startFrame": 228,
-        "endFrame": 238,
-        "speaker": "pria"
-      },
-      {
-        "word": "printilan",
-        "startFrame": 238,
-        "endFrame": 255,
-        "speaker": "pria"
-      },
-      {
-        "word": "mendadak",
-        "startFrame": 255,
-        "endFrame": 269,
-        "speaker": "pria"
-      },
-      {
-        "word": "di",
-        "startFrame": 269,
-        "endFrame": 272,
-        "speaker": "pria"
-      },
-      {
-        "word": "hari-H.",
-        "startFrame": 272,
-        "endFrame": 285,
-        "speaker": "pria"
-      },
-      {
-        "word": "Nilainya",
-        "startFrame": 294,
-        "endFrame": 309,
-        "speaker": "pria"
-      },
-      {
-        "word": "receh",
-        "startFrame": 309,
-        "endFrame": 318,
-        "speaker": "pria"
-      },
-      {
-        "word": "per",
-        "startFrame": 318,
-        "endFrame": 324,
-        "speaker": "pria"
-      },
-      {
-        "word": "amplop,",
-        "startFrame": 324,
-        "endFrame": 337,
-        "speaker": "pria"
-      },
-      {
-        "word": "tapi",
-        "startFrame": 337,
-        "endFrame": 344,
-        "speaker": "pria"
-      },
-      {
-        "word": "keluarnya",
-        "startFrame": 344,
-        "endFrame": 361,
-        "speaker": "pria"
-      },
-      {
-        "word": "serentak",
-        "startFrame": 361,
-        "endFrame": 376,
-        "speaker": "pria"
-      },
-      {
-        "word": "di",
-        "startFrame": 376,
-        "endFrame": 379,
-        "speaker": "pria"
-      },
-      {
-        "word": "akhir.",
-        "startFrame": 379,
-        "endFrame": 390,
-        "speaker": "pria"
-      }
-    ]
-  },
-  {
-    "id": "scene_10",
-    "text": "Dan kesalahan paling sering, semua pengeluaran cuma dicatat di chat WhatsApp. Harga DP tenggelam di ratusan pesan, revisi angka tercecer, sampai kamu nggak sadar total pengeluaran sudah lewat jauh dari rencana awal.",
-    "audioFile": "audio/budget_nikah_full.wav",
-    "mascot": "worried",
-    "speaker": "wanita",
-    "mascotLeft": "think",
-    "mascotRight": "worried",
-    "mode": "dialogue",
-    "sfx": "bubble_chat",
-    "audioDurationSec": 12.967,
-    "durationInSeconds": 12.967,
-    "durationInFrames": 397,
-    "startFrame": 2826,
-    "endFrame": 3215,
-    "words": [
-      {
-        "word": "Dan",
-        "startFrame": 11,
-        "endFrame": 17,
-        "speaker": "wanita"
-      },
-      {
-        "word": "kesalahan",
-        "startFrame": 17,
-        "endFrame": 34,
-        "speaker": "wanita"
-      },
-      {
-        "word": "paling",
-        "startFrame": 34,
-        "endFrame": 46,
-        "speaker": "wanita"
-      },
-      {
-        "word": "sering,",
-        "startFrame": 46,
-        "endFrame": 59,
-        "speaker": "wanita"
-      },
-      {
-        "word": "semua",
-        "startFrame": 59,
-        "endFrame": 69,
-        "speaker": "wanita"
-      },
-      {
-        "word": "pengeluaran",
-        "startFrame": 69,
-        "endFrame": 89,
-        "speaker": "wanita"
-      },
-      {
-        "word": "cuma",
-        "startFrame": 89,
-        "endFrame": 97,
-        "speaker": "wanita"
-      },
-      {
-        "word": "dicatat",
-        "startFrame": 97,
-        "endFrame": 110,
-        "speaker": "wanita"
-      },
-      {
-        "word": "di",
-        "startFrame": 110,
-        "endFrame": 114,
-        "speaker": "wanita"
-      },
-      {
-        "word": "chat",
-        "startFrame": 114,
-        "endFrame": 120,
-        "speaker": "wanita"
-      },
-      {
-        "word": "WhatsApp.",
-        "startFrame": 120,
-        "endFrame": 135,
-        "speaker": "wanita"
-      },
-      {
-        "word": "Harga",
-        "startFrame": 151,
-        "endFrame": 162,
-        "speaker": "narrator"
-      },
-      {
-        "word": "DP",
-        "startFrame": 162,
-        "endFrame": 166,
-        "speaker": "narrator"
-      },
-      {
-        "word": "tenggelam",
-        "startFrame": 166,
-        "endFrame": 184,
-        "speaker": "narrator"
-      },
-      {
-        "word": "di",
-        "startFrame": 184,
-        "endFrame": 188,
-        "speaker": "narrator"
-      },
-      {
-        "word": "ratusan",
-        "startFrame": 188,
-        "endFrame": 203,
-        "speaker": "narrator"
-      },
-      {
-        "word": "pesan,",
-        "startFrame": 203,
-        "endFrame": 215,
-        "speaker": "narrator"
-      },
-      {
-        "word": "revisi",
-        "startFrame": 215,
-        "endFrame": 228,
-        "speaker": "narrator"
-      },
-      {
-        "word": "angka",
-        "startFrame": 228,
-        "endFrame": 238,
-        "speaker": "narrator"
-      },
-      {
-        "word": "tercecer,",
-        "startFrame": 238,
-        "endFrame": 255,
-        "speaker": "narrator"
-      },
-      {
-        "word": "sampai",
-        "startFrame": 255,
-        "endFrame": 266,
-        "speaker": "narrator"
-      },
-      {
-        "word": "kamu",
-        "startFrame": 266,
-        "endFrame": 273,
-        "speaker": "narrator"
-      },
-      {
-        "word": "nggak",
-        "startFrame": 273,
-        "endFrame": 283,
-        "speaker": "narrator"
-      },
-      {
-        "word": "sadar",
-        "startFrame": 283,
-        "endFrame": 292,
-        "speaker": "narrator"
-      },
-      {
-        "word": "total",
-        "startFrame": 292,
-        "endFrame": 301,
-        "speaker": "narrator"
-      },
-      {
-        "word": "pengeluaran",
-        "startFrame": 301,
-        "endFrame": 321,
-        "speaker": "narrator"
-      },
-      {
-        "word": "sudah",
-        "startFrame": 321,
-        "endFrame": 331,
-        "speaker": "narrator"
-      },
-      {
-        "word": "lewat",
-        "startFrame": 331,
-        "endFrame": 341,
-        "speaker": "narrator"
-      },
-      {
-        "word": "jauh",
-        "startFrame": 341,
-        "endFrame": 349,
-        "speaker": "narrator"
-      },
-      {
-        "word": "dari",
-        "startFrame": 349,
-        "endFrame": 358,
-        "speaker": "narrator"
-      },
-      {
-        "word": "rencana",
-        "startFrame": 358,
-        "endFrame": 372,
-        "speaker": "narrator"
-      },
-      {
-        "word": "awal.",
-        "startFrame": 372,
-        "endFrame": 383,
-        "speaker": "narrator"
-      }
-    ]
-  },
-  {
-    "id": "scene_11",
-    "text": "Makanya, seberapa pun budgetnya wajib punya sistem tracking anggaran yang rapi. Biar setiap rupiah yang keluar langsung kelihatan sisanya.",
-    "audioFile": "audio/budget_nikah_full.wav",
-    "mascot": "happy",
-    "speaker": "pria",
-    "mascotLeft": "happy",
-    "mascotRight": "happy",
-    "mode": "dialogue",
-    "sfx": "ding",
-    "audioDurationSec": 8.367,
-    "durationInSeconds": 8.367,
-    "durationInFrames": 259,
-    "startFrame": 3215,
-    "endFrame": 3466,
-    "words": [
-      {
-        "word": "Makanya,",
-        "startFrame": 7,
-        "endFrame": 24,
-        "speaker": "pria"
-      },
-      {
-        "word": "seberapa",
-        "startFrame": 24,
-        "endFrame": 41,
-        "speaker": "pria"
-      },
-      {
-        "word": "pun",
-        "startFrame": 41,
-        "endFrame": 48,
-        "speaker": "pria"
-      },
-      {
-        "word": "budgetnya",
-        "startFrame": 48,
-        "endFrame": 67,
-        "speaker": "pria"
-      },
-      {
-        "word": "wajib",
-        "startFrame": 67,
-        "endFrame": 77,
+        "endFrame": 80,
         "speaker": "pria"
       },
       {
         "word": "punya",
-        "startFrame": 77,
+        "startFrame": 80,
         "endFrame": 88,
         "speaker": "pria"
       },
       {
-        "word": "sistem",
+        "word": "anak?",
         "startFrame": 88,
-        "endFrame": 101,
+        "endFrame": 93,
         "speaker": "pria"
       },
       {
-        "word": "tracking",
-        "startFrame": 101,
-        "endFrame": 118,
+        "word": "Berapa",
+        "startFrame": 103,
+        "endFrame": 112,
         "speaker": "pria"
       },
       {
-        "word": "anggaran",
-        "startFrame": 118,
-        "endFrame": 132,
+        "word": "jumlahnya?",
+        "startFrame": 112,
+        "endFrame": 125,
         "speaker": "pria"
       },
       {
-        "word": "yang",
-        "startFrame": 132,
-        "endFrame": 140,
+        "word": "Dan",
+        "startFrame": 130,
+        "endFrame": 136,
         "speaker": "pria"
       },
       {
-        "word": "rapi.",
-        "startFrame": 140,
-        "endFrame": 149,
-        "speaker": "pria"
-      },
-      {
-        "word": "Biar",
-        "startFrame": 156,
-        "endFrame": 163,
-        "speaker": "pria"
-      },
-      {
-        "word": "setiap",
-        "startFrame": 163,
-        "endFrame": 173,
-        "speaker": "pria"
-      },
-      {
-        "word": "rupiah",
-        "startFrame": 173,
-        "endFrame": 184,
+        "word": "siapa",
+        "startFrame": 136,
+        "endFrame": 144,
         "speaker": "pria"
       },
       {
         "word": "yang",
-        "startFrame": 184,
-        "endFrame": 191,
+        "startFrame": 144,
+        "endFrame": 151,
         "speaker": "pria"
       },
       {
-        "word": "keluar",
-        "startFrame": 191,
+        "word": "ambil",
+        "startFrame": 151,
+        "endFrame": 159,
+        "speaker": "pria"
+      },
+      {
+        "word": "peran",
+        "startFrame": 159,
+        "endFrame": 166,
+        "speaker": "pria"
+      },
+      {
+        "word": "pengasuhan?",
+        "startFrame": 166,
+        "endFrame": 181,
+        "speaker": "pria"
+      },
+      {
+        "word": "Beda",
+        "startFrame": 194,
         "endFrame": 201,
         "speaker": "pria"
       },
       {
-        "word": "langsung",
+        "word": "ekspektasi",
         "startFrame": 201,
-        "endFrame": 215,
+        "endFrame": 217,
         "speaker": "pria"
       },
       {
-        "word": "kelihatan",
-        "startFrame": 215,
-        "endFrame": 231,
+        "word": "di",
+        "startFrame": 217,
+        "endFrame": 221,
         "speaker": "pria"
       },
       {
-        "word": "sisanya.",
-        "startFrame": 231,
-        "endFrame": 245,
+        "word": "sini",
+        "startFrame": 221,
+        "endFrame": 229,
+        "speaker": "pria"
+      },
+      {
+        "word": "sering",
+        "startFrame": 229,
+        "endFrame": 239,
+        "speaker": "pria"
+      },
+      {
+        "word": "diam-diam",
+        "startFrame": 239,
+        "endFrame": 251,
+        "speaker": "pria"
+      },
+      {
+        "word": "jadi",
+        "startFrame": 251,
+        "endFrame": 259,
+        "speaker": "pria"
+      },
+      {
+        "word": "tekanan",
+        "startFrame": 259,
+        "endFrame": 270,
+        "speaker": "pria"
+      },
+      {
+        "word": "batin",
+        "startFrame": 270,
+        "endFrame": 279,
+        "speaker": "pria"
+      },
+      {
+        "word": "bertahun-tahun",
+        "startFrame": 279,
+        "endFrame": 298,
+        "speaker": "pria"
+      },
+      {
+        "word": "setelah",
+        "startFrame": 298,
+        "endFrame": 310,
+        "speaker": "pria"
+      },
+      {
+        "word": "menikah.",
+        "startFrame": 310,
+        "endFrame": 321,
         "speaker": "pria"
       }
     ]
   },
   {
-    "id": "scene_12",
-    "text": "Jangan tunggu tabungan jebol baru panik hitung ulang. Save video ini buat patokan budget nikahmu dan kirim ke pasanganmu sebelum mulai DP vendor.",
-    "audioFile": "audio/budget_nikah_full.wav",
+    "id": "scene_08",
+    "text": "Obrolannya memang nggak romantis, tapi justru ini yang bikin rumah tangga tetap tenang. Simpan video ini dan kirim ke pasanganmu buat bahan obrolan akhir pekan ini.",
+    "audioFile": "audio/lamaran_v2_full.wav",
     "mascot": "happy",
     "speaker": "wanita",
     "mascotLeft": "happy",
     "mascotRight": "happy",
-    "mode": "dialogue",
+    "mode": "narration",
     "sfx": "chime_cta",
-    "audioDurationSec": 8.567,
-    "durationInSeconds": 8.567,
-    "durationInFrames": 257,
-    "startFrame": 3466,
-    "endFrame": 3723,
+    "audioDurationSec": 8.867,
+    "durationInSeconds": 8.867,
+    "durationInFrames": 266,
+    "startFrame": 2312,
+    "endFrame": 2578,
     "words": [
       {
-        "word": "Jangan",
-        "startFrame": 9,
-        "endFrame": 19,
-        "speaker": "wanita"
-      },
-      {
-        "word": "tunggu",
-        "startFrame": 19,
+        "word": "Obrolannya",
+        "startFrame": 11,
         "endFrame": 29,
         "speaker": "wanita"
       },
       {
-        "word": "tabungan",
+        "word": "memang",
         "startFrame": 29,
-        "endFrame": 42,
+        "endFrame": 41,
         "speaker": "wanita"
       },
       {
-        "word": "jebol",
-        "startFrame": 42,
-        "endFrame": 50,
+        "word": "nggak",
+        "startFrame": 41,
+        "endFrame": 51,
         "speaker": "wanita"
       },
       {
-        "word": "baru",
-        "startFrame": 50,
-        "endFrame": 57,
+        "word": "romantis,",
+        "startFrame": 51,
+        "endFrame": 66,
         "speaker": "wanita"
       },
       {
-        "word": "panik",
-        "startFrame": 57,
-        "endFrame": 65,
+        "word": "tapi",
+        "startFrame": 70,
+        "endFrame": 77,
         "speaker": "wanita"
       },
       {
-        "word": "hitung",
-        "startFrame": 65,
-        "endFrame": 75,
+        "word": "justru",
+        "startFrame": 77,
+        "endFrame": 86,
         "speaker": "wanita"
-      },
-      {
-        "word": "ulang.",
-        "startFrame": 75,
-        "endFrame": 85,
-        "speaker": "wanita"
-      },
-      {
-        "word": "Save",
-        "startFrame": 101,
-        "endFrame": 108,
-        "speaker": "narrator"
-      },
-      {
-        "word": "video",
-        "startFrame": 108,
-        "endFrame": 117,
-        "speaker": "narrator"
       },
       {
         "word": "ini",
-        "startFrame": 117,
-        "endFrame": 123,
-        "speaker": "narrator"
+        "startFrame": 86,
+        "endFrame": 92,
+        "speaker": "wanita"
       },
       {
-        "word": "buat",
-        "startFrame": 123,
-        "endFrame": 130,
-        "speaker": "narrator"
+        "word": "yang",
+        "startFrame": 92,
+        "endFrame": 99,
+        "speaker": "wanita"
       },
       {
-        "word": "patokan",
-        "startFrame": 130,
-        "endFrame": 143,
-        "speaker": "narrator"
+        "word": "bikin",
+        "startFrame": 99,
+        "endFrame": 107,
+        "speaker": "wanita"
       },
       {
-        "word": "budget",
-        "startFrame": 143,
-        "endFrame": 154,
-        "speaker": "narrator"
+        "word": "rumah",
+        "startFrame": 107,
+        "endFrame": 115,
+        "speaker": "wanita"
       },
       {
-        "word": "nikahmu",
-        "startFrame": 154,
-        "endFrame": 166,
-        "speaker": "narrator"
+        "word": "tangga",
+        "startFrame": 115,
+        "endFrame": 124,
+        "speaker": "wanita"
+      },
+      {
+        "word": "tetap",
+        "startFrame": 124,
+        "endFrame": 133,
+        "speaker": "wanita"
+      },
+      {
+        "word": "tenang.",
+        "startFrame": 133,
+        "endFrame": 142,
+        "speaker": "wanita"
+      },
+      {
+        "word": "Simpan",
+        "startFrame": 153,
+        "endFrame": 163,
+        "speaker": "wanita"
+      },
+      {
+        "word": "video",
+        "startFrame": 163,
+        "endFrame": 172,
+        "speaker": "wanita"
+      },
+      {
+        "word": "ini",
+        "startFrame": 172,
+        "endFrame": 178,
+        "speaker": "wanita"
       },
       {
         "word": "dan",
-        "startFrame": 166,
-        "endFrame": 172,
-        "speaker": "narrator"
+        "startFrame": 178,
+        "endFrame": 184,
+        "speaker": "wanita"
       },
       {
         "word": "kirim",
-        "startFrame": 172,
-        "endFrame": 182,
-        "speaker": "narrator"
+        "startFrame": 184,
+        "endFrame": 192,
+        "speaker": "wanita"
       },
       {
         "word": "ke",
-        "startFrame": 182,
-        "endFrame": 186,
-        "speaker": "narrator"
+        "startFrame": 192,
+        "endFrame": 197,
+        "speaker": "wanita"
       },
       {
         "word": "pasanganmu",
-        "startFrame": 186,
-        "endFrame": 206,
-        "speaker": "narrator"
+        "startFrame": 197,
+        "endFrame": 212,
+        "speaker": "wanita"
       },
       {
-        "word": "sebelum",
-        "startFrame": 206,
-        "endFrame": 220,
-        "speaker": "narrator"
+        "word": "buat",
+        "startFrame": 212,
+        "endFrame": 219,
+        "speaker": "wanita"
       },
       {
-        "word": "mulai",
-        "startFrame": 220,
-        "endFrame": 230,
-        "speaker": "narrator"
+        "word": "bahan",
+        "startFrame": 219,
+        "endFrame": 227,
+        "speaker": "wanita"
       },
       {
-        "word": "DP",
-        "startFrame": 230,
-        "endFrame": 234,
-        "speaker": "narrator"
+        "word": "obrolan",
+        "startFrame": 227,
+        "endFrame": 238,
+        "speaker": "wanita"
       },
       {
-        "word": "vendor.",
-        "startFrame": 234,
-        "endFrame": 248,
-        "speaker": "narrator"
+        "word": "akhir",
+        "startFrame": 238,
+        "endFrame": 247,
+        "speaker": "wanita"
+      },
+      {
+        "word": "pekan",
+        "startFrame": 247,
+        "endFrame": 256,
+        "speaker": "wanita"
+      },
+      {
+        "word": "ini.",
+        "startFrame": 256,
+        "endFrame": 261,
+        "speaker": "wanita"
       }
     ]
   }

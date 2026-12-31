@@ -42,14 +42,21 @@ Tulis naskah yang natural, faktual, dan siap dibacakan, dibagi jelas menjadi:
 - **Total Perkiraan Durasi:** cantumkan total estimasi durasi baca.
 
 #### 2. Tabel Daftar Aset yang Dibutuhkan
+**Sebelum menyusun tabel permintaan aset, WAJIB periksa dulu isi `public/images/` (folder rata/flat tanpa subfolder tempat semua aset gambar, stiker, ikon UI, prop, dan tekstur disimpan), `src/library/assets.tsx`, `public/mascot/`, dan `public/library/brand/`:**
+- **Semua gambar baru dari user WAJIB disimpan langsung di `public/images/` (tanpa subfolder)** dan langsung didaftarkan ke `src/library/assets.tsx` agar mudah dicari dan ikut tersinkronisasi lewat GitHub.
+- **Tampilkan ringkasan singkat aset yang SUDAH ADA di `public/images/` & library** dan siap dipakai ulang untuk topik ini (agar user tidak perlu membuat ulang aset yang sudah tersedia).
+- **Minta hanya aset yang BELUM ADA di `public/images/`** (voiceover baru, aset gambar/ilustrasi spesifik baru yang akan menaikkan level visual adegan, video referensi opsional, dan musik opsional).
+- Cantumkan juga pilihan **Promo Outro MenikahBersama** (`Konsep A` / `Konsep B` / `Konsep C` / `Tanpa Promo`) yang sudah tersimpan siap tempel.
+
 Sajikan tabel permintaan aset kepada user sebelum produksi dimulai:
 
-| No | Jenis Aset | Peruntukan / Adegan | Sifat | Format & Catatan |
+| No | Jenis Aset | Peruntukan / Adegan | Status | Format & Catatan |
 | :- | :--- | :--- | :--- | :--- |
-| 1 | **Voiceover** | Narasi utama video | Wajib | `.wav` / `.mp3` (+ `.srt` sangat disarankan untuk sinkronisasi) |
-| 2 | **Gambar** | **Selalu rincikan daftar aset gambar spesifik per adegan** yang perlu disiapkan user (ilustrasi, ikon objek, karakter) agar visual naik level | Wajib diminta ke user di tiap proyek *(wajib dipakai jika dikirim; jika user memilih tidak mengirim, buat grafis lewat kode)* | `.png` transparan / `.jpg` / `.webp` |
+| 1 | **Voiceover** | Narasi utama video | **Wajib (Baru)** | `.wav` / `.mp3` (+ `.srt` opsional; jika tidak ada `.srt`, agent buat transkrip & timing sendiri) |
+| 2 | **Gambar Baru (Belum di Library)** | **Rincikan hanya aset gambar spesifik per adegan yang belum ada di `src/library/assets.tsx`** agar visual naik level | **Diminta jika belum ada di library** *(wajib dipakai jika dikirim; jika user memilih tidak mengirim, buat grafis lewat kode)* | `.png` transparan / `.jpg` / `.webp` (gaya 2D outline cokelat tua cozy) |
 | 3 | **Video Referensi** | Acuan gaya gerak, warna, & pacing | Opsional (hanya inspirasi, tidak disalin) | `.mp4` / tautan deskripsi gaya |
 | 4 | **Musik (BGM)** | Musik latar belakang | Opsional | `.mp3` / `.wav` |
+| 5 | **Promo Outro (Opsional)** | Penutup promosi MenikahBersama (siap tempel) | Sudah ada di library | Pilih: `Konsep A` (Anti-Drama) / `Konsep B` (2-in-1 Launch) / `Konsep C` (POV Pasangan + Maskot) / `Tanpa Promo` |
 
 **BERHENTI di sini** dan minta user mengirimkan aset-aset tersebut (atau mengonfirmasi aset mana yang tidak dipakai agar grafis dibuat lewat kode).
 
