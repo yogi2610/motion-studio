@@ -60,7 +60,7 @@ export const LIBRARY_ASSETS = {
     pelaminan: 'images/pelaminan.png',
     venue: 'images/venue.png',
 
-    // === 5. PROPS BARU (OBROLAN PRA-NIKAH & KEUANGAN) (public/images/) ===
+    // === 5. PROPS OBROLAN PRA-NIKAH, KEUANGAN & PRIORITAS NAFKAH (public/images/) ===
     parents: 'images/parents.png',
     family_group: 'images/family_group.png',
     coffee_cup: 'images/coffee_cup.png',
@@ -69,6 +69,13 @@ export const LIBRARY_ASSETS = {
     catering_buffet: 'images/catering_buffet.png',
     bank_book: 'images/bank_book.png',
     mbanking_phone: 'images/mbanking_phone.png',
+    balance_scale: 'images/balance_scale.png',
+    priority_ribbon: 'images/priority_ribbon.png',
+    coin_jar: 'images/coin_jar.png',
+    money_envelope: 'images/money_envelope.png',
+    mother: 'images/mother.png',
+    agreement_hands: 'images/agreement_hands.png',
+    family_discussion: 'images/family_discussion.png',
 
     // === 6. TEKSTUR (public/images/) ===
     paper_grain: 'images/paper_grain.png',

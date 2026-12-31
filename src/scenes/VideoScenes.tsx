@@ -21,7 +21,6 @@ import {
 } from '../components/MascotRig';
 import {
     ChatBubble,
-    ChecklistCard,
     CozyStageBg,
     DepthFocus,
     GroundingShadow,
@@ -66,7 +65,7 @@ const CozyCard: React.FC<{
 }> = ({
     children,
     bg = '#FFFDF9',
-    padding = '26px 30px',
+    padding = '24px 28px',
     radius = 30,
     borderColor = COZY.brown,
     style,
@@ -85,7 +84,7 @@ const CozyCard: React.FC<{
     </div>
 );
 
-/** Header topik konsisten di area atas (aman dari ProgressBar & main stage) */
+/** Header topik konsisten di area atas */
 const EditorialHeader: React.FC<{
     eyebrow?: string;
     title: string;
@@ -97,7 +96,7 @@ const EditorialHeader: React.FC<{
     title,
     highlight,
     highlightColor = COZY.gold,
-    top = 185,
+    top = 180,
 }) => {
     const frame = useCurrentFrame();
     const { fps } = useVideoConfig();
@@ -112,13 +111,13 @@ const EditorialHeader: React.FC<{
             style={{
                 position: 'absolute',
                 top,
-                left: 64,
-                right: 64,
+                left: 60,
+                right: 60,
                 display: 'flex',
                 flexDirection: 'column',
                 alignItems: 'center',
                 textAlign: 'center',
-                transform: `translateY(${(1 - pop) * -28}px) scale(${0.92 + pop * 0.08})`,
+                transform: `translateY(${(1 - pop) * -26}px) scale(${0.92 + pop * 0.08})`,
                 opacity: pop,
             }}
         >
@@ -130,10 +129,10 @@ const EditorialHeader: React.FC<{
                         fontFamily: THEME.fonts.heading,
                         fontSize: 22,
                         fontWeight: 800,
-                        letterSpacing: 1.6,
+                        letterSpacing: 1.5,
                         padding: '8px 22px',
                         borderRadius: 999,
-                        marginBottom: 14,
+                        marginBottom: 12,
                         textTransform: 'uppercase',
                     }}
                 >
@@ -143,7 +142,7 @@ const EditorialHeader: React.FC<{
             <div
                 style={{
                     fontFamily: THEME.fonts.heading,
-                    fontSize: 56,
+                    fontSize: 54,
                     fontWeight: 900,
                     lineHeight: 1.12,
                     color: COZY.brown,
@@ -156,7 +155,7 @@ const EditorialHeader: React.FC<{
                         style={{
                             display: 'inline-block',
                             background: highlightColor,
-                            color: highlightColor === COZY.coral ? '#FFFDF9' : COZY.brown,
+                            color: highlightColor === COZY.coral || highlightColor === COZY.teal ? '#FFFDF9' : COZY.brown,
                             padding: '2px 18px 6px',
                             borderRadius: 18,
                             border: `4px solid ${COZY.brown}`,
@@ -174,7 +173,7 @@ const EditorialHeader: React.FC<{
                     height: 6,
                     borderRadius: 99,
                     background: COZY.coral,
-                    marginTop: 14,
+                    marginTop: 12,
                 }}
             />
         </div>
@@ -189,6 +188,7 @@ const EditorialStage: React.FC<{
     showRays?: boolean;
     particleColors?: string[];
     topicStep?: number;
+    topicTotal?: number;
     topicLabel?: string;
     shakeTrigger?: number;
     shakeIntensity?: number;
@@ -205,6 +205,7 @@ const EditorialStage: React.FC<{
     showRays = false,
     particleColors = ['#F2B84B', '#E86A58', '#4A9E92'],
     topicStep,
+    topicTotal = 3,
     topicLabel,
     shakeTrigger,
     shakeIntensity = 12,
@@ -258,7 +259,7 @@ const EditorialStage: React.FC<{
             )}
 
             {topicStep !== undefined && (
-                <TopicProgressBar current={topicStep} total={5} label={topicLabel} />
+                <TopicProgressBar current={topicStep} total={topicTotal} label={topicLabel} />
             )}
 
             {/* Pasangan Maskot Resmi Channel: Ogi (kiri) & Lia (kanan) */}
@@ -308,8 +309,8 @@ const FloatingAsset: React.FC<{
     style?: React.CSSProperties;
 }> = ({
     name,
-    size = 240,
-    bobAmp = 8,
+    size = 220,
+    bobAmp = 7,
     bobSpeed = 0.08,
     phase = 0,
     shadowWidth,
@@ -335,65 +336,61 @@ const FloatingAsset: React.FC<{
 };
 
 /* ============================================================================
- * SCENE 01 — HOOK (0..173 fr | Pria)
- * "Cinta doang nggak cukup bayar katering, kalau lima topik ini belum dibahas,
- *  tunda dulu lamarannya."
+ * SCENE 01 — HOOK (0..208 fr | Ogi)
+ * "Banyak rumah tangga retak bukan karena rezekinya seret,
+ *  tapi karena suami salah urutan prioritas nafkah."
  * ========================================================================== */
 export const Scene01: React.FC<SceneComponentProps> = ({ scene }) => {
     const frame = useCurrentFrame();
     const { fps } = useVideoConfig();
 
-    const showCatering = frame >= 28;
-    const showFiveTopics = frame >= 60;
-    const showTundaStamp = frame >= 114;
+    const showCross = frame >= 52;
+    const showScaleHero = frame >= 106;
 
     const stampSpring = spring({
         fps,
-        frame: Math.max(0, frame - 114),
-        config: { damping: 11, stiffness: 260, mass: 0.7 },
+        frame: Math.max(0, frame - 108),
+        config: { damping: 11, stiffness: 250, mass: 0.7 },
     });
 
-    const billPop = spring({
-        fps,
-        frame: Math.max(0, frame - 34),
-        config: THEME.spring.bouncy,
-    });
+    const scaleTilt = showScaleHero
+        ? Math.sin((frame - 106) * 0.14) * 9 - 8
+        : 0;
 
     return (
         <EditorialStage
             scene={scene}
             bgFrom={COZY.cream}
             bgTo={COZY.peach}
-            showRays={showTundaStamp}
-            shakeTrigger={114}
-            shakeIntensity={18}
-            ogiExpr={showTundaStamp ? 'shock' : showFiveTopics ? 'think' : 'smug'}
-            liaExpr={showTundaStamp ? 'shock' : 'worried'}
-            ogiHand={showTundaStamp ? 'stop' : 'point'}
-            bothActive={showTundaStamp}
+            showRays={showScaleHero}
+            shakeTrigger={108}
+            shakeIntensity={16}
+            ogiExpr={showScaleHero ? 'shock' : 'worried'}
+            liaExpr={showScaleHero ? 'shock' : 'worried'}
+            ogiHand={showScaleHero ? 'stop' : 'point'}
+            bothActive={showScaleHero}
         >
-            <ImpactFlash triggerFrame={114} color="#FFF4E0" />
-            {showTundaStamp && <SpeedLines opacity={0.14} />}
+            <ImpactFlash triggerFrame={108} color="#FFF4E0" />
+            {showScaleHero && <SpeedLines opacity={0.14} />}
             <ParticleBurst
-                triggerFrame={114}
+                triggerFrame={108}
                 x={540}
-                y={820}
+                y={760}
                 colors={[COZY.coral, COZY.gold, '#FFFDF9']}
                 count={20}
             />
 
             <MicroSfx at={4} type="pop" volume={0.3} />
-            <MicroSfx at={34} type="nope" volume={0.32} />
-            <MicroSfx at={64} type="whoosh" volume={0.28} />
-            <MicroSfx at={114} type="stamp" volume={0.38} />
+            <MicroSfx at={52} type="nope" volume={0.32} />
+            <MicroSfx at={108} type="stamp" volume={0.38} />
 
             {/* Judul Kinetik Besar Hook 0-3 Detik */}
             <div
                 style={{
                     position: 'absolute',
-                    top: 160,
-                    left: 56,
-                    right: 56,
+                    top: 130,
+                    left: 52,
+                    right: 52,
                     textAlign: 'center',
                 }}
             >
@@ -401,17 +398,17 @@ export const Scene01: React.FC<SceneComponentProps> = ({ scene }) => {
                     <div
                         style={{
                             fontFamily: THEME.fonts.heading,
-                            fontSize: 70,
+                            fontSize: 64,
                             fontWeight: 900,
                             color: COZY.brown,
                             lineHeight: 1.06,
-                            letterSpacing: -1.5,
+                            letterSpacing: -1.2,
                         }}
                     >
-                        CINTA DOANG
+                        RUMAH TANGGA RETAK
                     </div>
                 </SquashBounce>
-                <SquashBounce delay={14} idleBob={false}>
+                <SquashBounce delay={18} idleBob={false}>
                     <div
                         style={{
                             display: 'inline-block',
@@ -419,7 +416,7 @@ export const Scene01: React.FC<SceneComponentProps> = ({ scene }) => {
                             background: COZY.coral,
                             color: '#FFFDF9',
                             fontFamily: THEME.fonts.heading,
-                            fontSize: 42,
+                            fontSize: 40,
                             fontWeight: 900,
                             padding: '8px 26px 12px',
                             borderRadius: 22,
@@ -428,149 +425,83 @@ export const Scene01: React.FC<SceneComponentProps> = ({ scene }) => {
                             transform: 'rotate(-1.5deg)',
                         }}
                     >
-                        NGGAK CUKUP BAYAR KATERING!
+                        BUKAN KARENA REZEKI SERET!
                     </div>
                 </SquashBounce>
             </div>
 
-            {/* Area Tengah: Beat 1 (Heart vs Katering) -> Beat 2 (5 Topik) */}
-            <DepthFocus activeFrom={110} blurPx={5} dimOpacity={0.3}>
+            {/* Beat 1: Rumah Retak vs Dompet Seret (Blur saat Beat 2 masuk) */}
+            <DepthFocus activeFrom={104} blurPx={5} dimOpacity={0.3}>
                 <div
                     style={{
                         position: 'absolute',
-                        top: 410,
-                        left: 58,
-                        right: 58,
+                        top: 390,
+                        left: 60,
+                        right: 60,
                         display: 'flex',
-                        flexDirection: 'column',
                         alignItems: 'center',
-                        gap: 28,
+                        justifyContent: 'center',
+                        gap: 24,
                     }}
                 >
-                    <div
-                        style={{
-                            display: 'flex',
-                            alignItems: 'center',
-                            justifyContent: 'center',
-                            gap: 22,
-                            width: '100%',
-                        }}
-                    >
-                        <SquashBounce delay={6}>
-                            <CozyCard
-                                bg="#FFF5F3"
-                                padding="22px 24px"
-                                style={{ width: 290, textAlign: 'center' }}
+                    <SquashBounce delay={6}>
+                        <CozyCard
+                            bg="#FFF4F2"
+                            padding="24px 26px"
+                            style={{ width: 380, textAlign: 'center' }}
+                        >
+                            <FloatingAsset name="house_smoke" size={190} bobAmp={6} />
+                            <div
+                                style={{
+                                    fontFamily: THEME.fonts.heading,
+                                    fontSize: 30,
+                                    fontWeight: 900,
+                                    color: COZY.coral,
+                                    marginTop: 10,
+                                }}
                             >
-                                <FloatingAsset name="heart" size={145} bobAmp={6} />
+                                Konflik Rumah Tangga
+                            </div>
+                        </CozyCard>
+                    </SquashBounce>
+
+                    {showCross && (
+                        <SquashBounce delay={52} idleBob={false}>
+                            <LibraryAsset name="cross" size={92} />
+                        </SquashBounce>
+                    )}
+
+                    {showCross && (
+                        <SquashBounce delay={54}>
+                            <CozyCard
+                                bg="#FFFDF9"
+                                padding="24px 26px"
+                                style={{ width: 380, textAlign: 'center' }}
+                            >
+                                <FloatingAsset name="wallet" size={190} bobAmp={6} phase={1.2} />
                                 <div
                                     style={{
                                         fontFamily: THEME.fonts.heading,
-                                        fontSize: 28,
+                                        fontSize: 30,
                                         fontWeight: 900,
                                         color: COZY.brown,
-                                        marginTop: 8,
+                                        marginTop: 10,
                                     }}
                                 >
-                                    Modal Cinta
+                                    Bukan Soal Rezeki
                                 </div>
-                            </CozyCard>
-                        </SquashBounce>
-
-                        {showCatering && (
-                            <SquashBounce delay={28} idleBob={false}>
-                                <LibraryAsset name="cross" size={92} />
-                            </SquashBounce>
-                        )}
-
-                        {showCatering && (
-                            <SquashBounce delay={30}>
-                                <CozyCard
-                                    bg="#FFF9EC"
-                                    padding="20px 22px"
-                                    style={{ width: 410, textAlign: 'center' }}
-                                >
-                                    <div
-                                        style={{
-                                            display: 'flex',
-                                            alignItems: 'flex-end',
-                                            justifyContent: 'center',
-                                            gap: 6,
-                                        }}
-                                    >
-                                        <LibraryAsset name="catering_buffet" size={185} />
-                                        <LibraryAsset name="catering_cloche" size={125} />
-                                    </div>
-                                    <div
-                                        style={{
-                                            marginTop: 10,
-                                            background: COZY.gold,
-                                            border: `3px solid ${COZY.brown}`,
-                                            borderRadius: 14,
-                                            padding: '6px 14px',
-                                            fontFamily: THEME.fonts.heading,
-                                            fontSize: 24,
-                                            fontWeight: 900,
-                                            color: COZY.brown,
-                                            transform: `scale(${billPop})`,
-                                        }}
-                                    >
-                                        Tagihan Katering &amp; Acara
-                                    </div>
-                                </CozyCard>
-                            </SquashBounce>
-                        )}
-                    </div>
-
-                    {showFiveTopics && (
-                        <SquashBounce delay={62}>
-                            <CozyCard
-                                bg="#FFFDF9"
-                                padding="22px 32px"
-                                style={{
-                                    display: 'flex',
-                                    alignItems: 'center',
-                                    gap: 24,
-                                    width: 820,
-                                }}
-                            >
-                                <LibraryAsset name="checklist" size={125} />
-                                <div style={{ textAlign: 'left', flex: 1 }}>
-                                    <div
-                                        style={{
-                                            fontFamily: THEME.fonts.heading,
-                                            fontSize: 34,
-                                            fontWeight: 900,
-                                            color: COZY.brown,
-                                        }}
-                                    >
-                                        5 Obrolan Wajib Kelar
-                                    </div>
-                                    <div
-                                        style={{
-                                            fontFamily: THEME.fonts.body,
-                                            fontSize: 25,
-                                            fontWeight: 700,
-                                            color: '#7A5B47',
-                                            marginTop: 4,
-                                        }}
-                                    >
-                                        Rumah • Gaji • Utang • Keluarga • Anak
-                                    </div>
-                                </div>
-                                <LibraryAsset name="warning" size={94} />
                             </CozyCard>
                         </SquashBounce>
                     )}
                 </div>
             </DepthFocus>
 
-            {/* Beat 3: Overlay Hero Cincin + Stempel TUNDA DULU! */}
-            {showTundaStamp && (
+            {/* Beat 2: Timbangan Prioritas Miring + Stempel SALAH URUTAN PRIORITAS! */}
+            {showScaleHero && (
                 <div
                     style={{
                         position: 'absolute',
-                        top: 560,
+                        top: 465,
                         left: 0,
                         right: 0,
                         display: 'flex',
@@ -581,7 +512,7 @@ export const Scene01: React.FC<SceneComponentProps> = ({ scene }) => {
                 >
                     <CozyCard
                         bg="#FFFDF9"
-                        padding="34px 56px"
+                        padding="30px 56px 38px"
                         radius={38}
                         style={{
                             display: 'flex',
@@ -591,26 +522,27 @@ export const Scene01: React.FC<SceneComponentProps> = ({ scene }) => {
                             transform: `scale(${0.82 + stampSpring * 0.18})`,
                         }}
                     >
-                        <FloatingAsset name="ring" size={265} bobAmp={5} />
+                        <div style={{ transform: `rotate(${scaleTilt}deg)` }}>
+                            <LibraryAsset name="balance_scale" size={290} />
+                        </div>
+                        <GroundingShadow width={200} style={{ marginTop: 4 }} />
                         <div
                             style={{
-                                position: 'absolute',
-                                top: '42%',
+                                marginTop: 18,
                                 background: COZY.coral,
                                 color: '#FFFDF9',
                                 fontFamily: THEME.fonts.heading,
-                                fontSize: 64,
+                                fontSize: 44,
                                 fontWeight: 900,
-                                padding: '12px 38px',
-                                borderRadius: 24,
-                                border: `6px solid ${COZY.brown}`,
-                                boxShadow: `0 12px 0 ${THEME.colors.celShadow}`,
-                                transform: `rotate(-8deg) scale(${interpolate(stampSpring, [0, 1], [1.9, 1])})`,
-                                letterSpacing: 2,
+                                padding: '10px 34px',
+                                borderRadius: 22,
+                                border: `5px solid ${COZY.brown}`,
+                                boxShadow: `0 10px 0 ${THEME.colors.celShadow}`,
+                                transform: `rotate(-3deg) scale(${interpolate(stampSpring, [0, 1], [1.6, 1])})`,
                                 whiteSpace: 'nowrap',
                             }}
                         >
-                            TUNDA DULU!
+                            SALAH URUTAN PRIORITAS!
                         </div>
                     </CozyCard>
                 </div>
@@ -620,164 +552,739 @@ export const Scene01: React.FC<SceneComponentProps> = ({ scene }) => {
 };
 
 /* ============================================================================
- * SCENE 02 — INTRO JEMBATAN (0..224 fr | Wanita)
- * "Banyak pasangan sibuk ngurusin warna seragam, tapi lupa ngobrolin hal yang
- *  justru paling sering bikin ribut setelah sah."
+ * SCENE 02 — MELURUSKAN MISKONSEPSI (0..383 fr | Lia)
+ * "Sering banget muncul kalimat, 'suami tetap milik ibunya.' Akibat salah paham
+ *  soal ini, nggak sedikit menantu dan mertua jadi saling tarik-menarik,
+ *  padahal keduanya sama-sama punya kedudukan mulia."
  * ========================================================================== */
 export const Scene02: React.FC<SceneComponentProps> = ({ scene }) => {
     const frame = useCurrentFrame();
-    const showConflict = frame >= 80;
-    const showBubble = frame >= 122;
-
-    const swatches = ['#C7D8C6', '#E8C5C8', '#D8C7E8', '#F2D5A7'];
+    const showTug = frame >= 145;
+    const showNoble = frame >= 286;
 
     return (
         <EditorialStage
             scene={scene}
             bgFrom={COZY.peach}
             bgTo={COZY.sand}
-            shakeTrigger={82}
-            shakeIntensity={12}
-            ogiExpr={showConflict ? 'worried' : 'idle'}
-            liaExpr={showConflict ? 'shock' : 'think'}
-            liaHand={showConflict ? 'stop' : 'point'}
+            showRays={showNoble}
+            shakeTrigger={150}
+            shakeIntensity={10}
+            ogiExpr={showNoble ? 'happy' : 'worried'}
+            liaExpr={showNoble ? 'happy' : showTug ? 'worried' : 'think'}
+            liaHand={showNoble ? 'ok' : showTug ? 'stop' : 'point'}
+            bothActive={showNoble}
         >
-            <MicroSfx at={10} type="pop" volume={0.28} />
-            <MicroSfx at={82} type="nope" volume={0.34} />
-            <MicroSfx at={122} type="bubble_chat" volume={0.32} />
+            <ParticleBurst
+                triggerFrame={288}
+                x={540}
+                y={740}
+                colors={[COZY.gold, COZY.teal, COZY.coral]}
+                count={18}
+            />
+            <MicroSfx at={12} type="bubble_chat" volume={0.3} />
+            <MicroSfx at={148} type="nope" volume={0.32} />
+            <MicroSfx at={288} type="chime_cta" volume={0.32} />
 
             <EditorialHeader
-                eyebrow="Realita Persiapan Nikah"
-                title="Sibuk Urus"
-                highlight="Estetika,"
+                eyebrow="Luruskan Miskonsepsi"
+                title="Salah Paham Soal"
+                highlight="Peran Suami"
                 highlightColor={COZY.gold}
-                top={165}
+                top={145}
             />
 
-            {/* Beat 1: Sibuk Warna Seragam (Blur saat Beat 2 masuk) */}
-            <DepthFocus activeFrom={80} blurPx={4} dimOpacity={0.4}>
+            {/* Beat 1: Miskonsepsi "Suami tetap milik ibunya" */}
+            <DepthFocus activeFrom={284} blurPx={4} dimOpacity={0.28}>
                 <div
                     style={{
                         position: 'absolute',
-                        top: 380,
-                        left: 70,
-                        right: 70,
+                        top: 350,
+                        left: 64,
+                        right: 64,
+                        display: 'flex',
+                        flexDirection: 'column',
+                        gap: 20,
                     }}
                 >
-                    <SquashBounce delay={8} idleBob={false} style={{ width: '100%' }}>
+                    <SquashBounce delay={12} idleBob={false} style={{ width: '100%' }}>
                         <CozyCard
                             bg="#FFFDF9"
-                            padding="24px 30px"
+                            padding="20px 28px"
                             style={{
                                 width: '100%',
                                 display: 'flex',
                                 alignItems: 'center',
-                                justifyContent: 'space-between',
-                                gap: 20,
+                                gap: 22,
                             }}
                         >
-                            <div style={{ display: 'flex', gap: 10, alignItems: 'center' }}>
-                                <LibraryAsset name="batik" size={160} />
-                                <LibraryAsset name="attire" size={160} />
-                            </div>
+                            <FloatingAsset name="mother" size={160} bobAmp={5} />
                             <div style={{ flex: 1 }}>
                                 <div
                                     style={{
+                                        display: 'inline-block',
+                                        background: COZY.gold,
+                                        border: `3px solid ${COZY.brown}`,
+                                        borderRadius: 999,
+                                        padding: '4px 16px',
                                         fontFamily: THEME.fonts.heading,
-                                        fontSize: 32,
-                                        fontWeight: 900,
+                                        fontSize: 20,
+                                        fontWeight: 800,
                                         color: COZY.brown,
+                                        marginBottom: 8,
                                     }}
                                 >
-                                    Warna Seragam Bridesmaid
+                                    KALIMAT YANG SERING SALAH DIPAHAMI
                                 </div>
-                                <div style={{ display: 'flex', gap: 12, marginTop: 14 }}>
-                                    {swatches.map((hex) => (
-                                        <div
-                                            key={hex}
-                                            style={{
-                                                width: 48,
-                                                height: 48,
-                                                borderRadius: 14,
-                                                background: hex,
-                                                border: `3px solid ${COZY.brown}`,
-                                                boxShadow: `0 4px 0 ${THEME.colors.celShadow}`,
-                                            }}
-                                        />
-                                    ))}
+                                <div
+                                    style={{
+                                        fontFamily: THEME.fonts.heading,
+                                        fontSize: 36,
+                                        fontWeight: 900,
+                                        color: COZY.brown,
+                                        lineHeight: 1.18,
+                                    }}
+                                >
+                                    &ldquo;Suami tetap milik ibunya...&rdquo;
                                 </div>
                             </div>
-                            <LibraryAsset name="sparkle" size={82} />
+                            <LibraryAsset name="warning" size={86} />
                         </CozyCard>
                     </SquashBounce>
+
+                    {/* Beat 2: Menantu vs Mertua Saling Tarik-Menarik */}
+                    {showTug && (
+                        <SquashBounce delay={145} idleBob={false} style={{ width: '100%' }}>
+                            <CozyCard
+                                bg="#FFF4F2"
+                                padding="22px 28px"
+                                style={{
+                                    width: '100%',
+                                    display: 'flex',
+                                    flexDirection: 'column',
+                                    alignItems: 'center',
+                                    gap: 14,
+                                }}
+                            >
+                                <div
+                                    style={{
+                                        display: 'flex',
+                                        alignItems: 'center',
+                                        justifyContent: 'space-around',
+                                        width: '100%',
+                                    }}
+                                >
+                                    <div style={{ textAlign: 'center' }}>
+                                        <LibraryAsset name="house_smoke" size={140} />
+                                        <div
+                                            style={{
+                                                fontFamily: THEME.fonts.heading,
+                                                fontSize: 24,
+                                                fontWeight: 900,
+                                                color: COZY.brown,
+                                            }}
+                                        >
+                                            Menantu
+                                        </div>
+                                    </div>
+                                    <div style={{ textAlign: 'center' }}>
+                                        <LibraryAsset name="fire" size={105} />
+                                        <div
+                                            style={{
+                                                background: COZY.coral,
+                                                color: '#FFFDF9',
+                                                border: `3px solid ${COZY.brown}`,
+                                                borderRadius: 999,
+                                                padding: '4px 18px',
+                                                fontFamily: THEME.fonts.heading,
+                                                fontSize: 22,
+                                                fontWeight: 900,
+                                                marginTop: 6,
+                                            }}
+                                        >
+                                            SALING TARIK-MENARIK
+                                        </div>
+                                    </div>
+                                    <div style={{ textAlign: 'center' }}>
+                                        <LibraryAsset name="mother" size={140} />
+                                        <div
+                                            style={{
+                                                fontFamily: THEME.fonts.heading,
+                                                fontSize: 24,
+                                                fontWeight: 900,
+                                                color: COZY.brown,
+                                            }}
+                                        >
+                                            Mertua
+                                        </div>
+                                    </div>
+                                </div>
+                            </CozyCard>
+                        </SquashBounce>
+                    )}
+
+                    {showTug && (
+                        <ChatBubble
+                            sender="Akibat Salah Paham"
+                            message='"Padahal ibu dan istri bukanlah saingan..."'
+                            align="right"
+                            delay={185}
+                            accentColor={COZY.coral}
+                        />
+                    )}
                 </div>
             </DepthFocus>
 
-            {/* Beat 2: Lupa Hal Paling Sering Bikin Ribut Setelah Sah */}
-            {showConflict && (
+            {/* Beat 3: Keduanya Sama-Sama Mulia */}
+            {showNoble && (
                 <div
                     style={{
                         position: 'absolute',
-                        top: 610,
-                        left: 68,
-                        right: 68,
-                        display: 'flex',
-                        flexDirection: 'column',
-                        alignItems: 'center',
-                        gap: 16,
+                        top: 500,
+                        left: 74,
+                        right: 74,
+                        zIndex: 20,
                     }}
                 >
-                    <SquashBounce delay={80} idleBob={false}>
-                        <div
-                            style={{
-                                background: COZY.coral,
-                                color: '#FFFDF9',
-                                fontFamily: THEME.fonts.heading,
-                                fontSize: 32,
-                                fontWeight: 900,
-                                padding: '8px 26px',
-                                borderRadius: 999,
-                                border: `4px solid ${COZY.brown}`,
-                                boxShadow: `0 7px 0 ${THEME.colors.celShadow}`,
-                            }}
-                        >
-                            TAPI LUPA BAHAS PEMICU RIBUT!
-                        </div>
-                    </SquashBounce>
-
-                    <SquashBounce delay={88}>
+                    <SquashBounce delay={286} idleBob={false} style={{ width: '100%' }}>
                         <CozyCard
-                            bg="#FFF4F2"
-                            padding="18px 30px"
-                            style={{
-                                width: 880,
-                                display: 'flex',
-                                alignItems: 'center',
-                                justifyContent: 'space-around',
-                            }}
-                        >
-                            <LibraryAsset name="fire" size={105} />
-                            <FloatingAsset name="house_smoke" size={190} bobAmp={6} />
-                            <LibraryAsset name="exclamation" size={105} />
-                        </CozyCard>
-                    </SquashBounce>
-
-                    {showBubble && (
-                        <div
+                            bg="#EFFBF8"
+                            padding="34px 36px"
+                            radius={36}
                             style={{
                                 width: '100%',
                                 display: 'flex',
                                 flexDirection: 'column',
+                                alignItems: 'center',
+                                textAlign: 'center',
+                                gap: 16,
                             }}
                         >
-                            <ChatBubble
-                                sender="Setelah Sah..."
-                                message='"Loh, aku kira kita bakal tinggal misah dan keuangan dibagi dua?!"'
-                                align="right"
-                                delay={122}
-                                accentColor={COZY.coral}
-                            />
-                        </div>
+                            <div style={{ display: 'flex', alignItems: 'center', gap: 30 }}>
+                                <LibraryAsset name="sparkle" size={90} />
+                                <FloatingAsset name="priority_ribbon" size={200} bobAmp={6} />
+                                <LibraryAsset name="heart" size={95} />
+                            </div>
+                            <div
+                                style={{
+                                    fontFamily: THEME.fonts.heading,
+                                    fontSize: 40,
+                                    fontWeight: 900,
+                                    color: COZY.brown,
+                                }}
+                            >
+                                KEDUANYA SAMA-SAMA MULIA!
+                            </div>
+                            <div
+                                style={{
+                                    fontFamily: THEME.fonts.body,
+                                    fontSize: 26,
+                                    fontWeight: 700,
+                                    color: COZY.teal,
+                                }}
+                            >
+                                Masing-masing punya hak &amp; urutan yang adil.
+                            </div>
+                        </CozyCard>
+                    </SquashBounce>
+                </div>
+            )}
+        </EditorialStage>
+    );
+};
+
+/* ============================================================================
+ * SCENE 03 — PRINSIP FIQIH & PRIORITAS #1: DIRI SENDIRI (0..312 fr | Ogi)
+ * "Dalam prinsip fiqih, urutan prioritas nafkah itu sebenarnya jelas banget.
+ *  Pertama, kebutuhan pokok diri sendiri, supaya suami kuat bekerja dan
+ *  menanggung keluarga."
+ * ========================================================================== */
+export const Scene03: React.FC<SceneComponentProps> = ({ scene }) => {
+    const frame = useCurrentFrame();
+    const showStep1 = frame >= 142;
+
+    return (
+        <EditorialStage
+            scene={scene}
+            bgFrom={COZY.cream}
+            bgTo={COZY.mint}
+            topicStep={1}
+            topicTotal={3}
+            topicLabel="Prioritas #1 — Diri Sendiri"
+            ogiExpr={showStep1 ? 'smug' : 'happy'}
+            liaExpr="idle"
+            ogiHand={showStep1 ? 'point' : 'ok'}
+        >
+            <MicroSfx at={10} type="ding" volume={0.3} />
+            <MicroSfx at={142} type="pop" volume={0.32} />
+            <MicroSfx at={215} type="tick" volume={0.28} />
+
+            <EditorialHeader
+                eyebrow="Prinsip Fiqih Nafkah"
+                title="Urutan Prioritas"
+                highlight="Sangat Jelas"
+                highlightColor={COZY.teal}
+                top={180}
+            />
+
+            {/* Beat 1: Timbangan Seimbang + Medali Prioritas */}
+            <DepthFocus activeFrom={140} blurPx={3} dimOpacity={0.34}>
+                <div
+                    style={{
+                        position: 'absolute',
+                        top: 395,
+                        left: 74,
+                        right: 74,
+                        display: 'flex',
+                        justifyContent: 'center',
+                        alignItems: 'center',
+                        gap: 44,
+                    }}
+                >
+                    <SquashBounce delay={10}>
+                        <FloatingAsset name="balance_scale" size={235} bobAmp={6} />
+                    </SquashBounce>
+                    <SquashBounce delay={26}>
+                        <FloatingAsset name="priority_ribbon" size={215} bobAmp={6} phase={1.3} />
+                    </SquashBounce>
+                </div>
+            </DepthFocus>
+
+            {/* Beat 2: Prioritas #1 — Kebutuhan Pokok Diri Sendiri */}
+            {showStep1 && (
+                <div
+                    style={{
+                        position: 'absolute',
+                        top: 560,
+                        left: 64,
+                        right: 64,
+                        zIndex: 20,
+                    }}
+                >
+                    <SquashBounce delay={142} idleBob={false} style={{ width: '100%' }}>
+                        <CozyCard
+                            bg="#FFFDF9"
+                            padding="30px 34px"
+                            radius={34}
+                            style={{ width: '100%' }}
+                        >
+                            <div
+                                style={{
+                                    display: 'inline-flex',
+                                    alignItems: 'center',
+                                    gap: 12,
+                                    background: COZY.gold,
+                                    border: `4px solid ${COZY.brown}`,
+                                    borderRadius: 999,
+                                    padding: '6px 24px',
+                                    fontFamily: THEME.fonts.heading,
+                                    fontSize: 26,
+                                    fontWeight: 900,
+                                    color: COZY.brown,
+                                    marginBottom: 20,
+                                }}
+                            >
+                                PRIORITAS #1
+                            </div>
+
+                            <div
+                                style={{
+                                    display: 'flex',
+                                    alignItems: 'center',
+                                    gap: 28,
+                                }}
+                            >
+                                <div style={{ display: 'flex', alignItems: 'flex-end' }}>
+                                    <FloatingAsset name="coin_jar" size={190} bobAmp={5} />
+                                    <LibraryAsset name="wallet" size={105} style={{ marginLeft: -22 }} />
+                                </div>
+
+                                <div style={{ flex: 1 }}>
+                                    <div
+                                        style={{
+                                            fontFamily: THEME.fonts.heading,
+                                            fontSize: 38,
+                                            fontWeight: 900,
+                                            color: COZY.brown,
+                                            lineHeight: 1.15,
+                                        }}
+                                    >
+                                        Kebutuhan Pokok Diri Sendiri
+                                    </div>
+                                    <div
+                                        style={{
+                                            fontFamily: THEME.fonts.body,
+                                            fontSize: 25,
+                                            fontWeight: 700,
+                                            color: '#7A5B47',
+                                            marginTop: 10,
+                                            lineHeight: 1.35,
+                                        }}
+                                    >
+                                        Supaya suami sehat, kuat bekerja &amp; mampu menanggung keluarga.
+                                    </div>
+                                </div>
+                            </div>
+                        </CozyCard>
+                    </SquashBounce>
+                </div>
+            )}
+        </EditorialStage>
+    );
+};
+
+/* ============================================================================
+ * SCENE 04 — PRIORITAS #2: NAFKAH WAJIB ISTRI & ANAK (0..219 fr | Lia)
+ * "Kedua, nafkah wajib untuk istri dan anak, seperti pangan, sandang,
+ *  dan tempat tinggal yang layak."
+ * ========================================================================== */
+export const Scene04: React.FC<SceneComponentProps> = ({ scene }) => {
+    const frame = useCurrentFrame();
+    const showPangan = frame >= 100;
+    const showSandang = frame >= 126;
+    const showPapan = frame >= 150;
+
+    return (
+        <EditorialStage
+            scene={scene}
+            bgFrom={COZY.sand}
+            bgTo={COZY.cream}
+            topicStep={2}
+            topicTotal={3}
+            topicLabel="Prioritas #2 — Istri & Anak"
+            ogiExpr="happy"
+            liaExpr="happy"
+            liaHand="point"
+        >
+            <MicroSfx at={10} type="ding" volume={0.3} />
+            <MicroSfx at={100} type="pop" volume={0.28} />
+            <MicroSfx at={126} type="tick" volume={0.28} />
+            <MicroSfx at={150} type="click" volume={0.3} />
+
+            <EditorialHeader
+                eyebrow="Prioritas #2 — Wajib Utama"
+                title="Nafkah Wajib"
+                highlight="Istri & Anak"
+                highlightColor={COZY.coral}
+                top={180}
+            />
+
+            {/* Hero Amplop Nafkah + Stroller + Hati */}
+            <div
+                style={{
+                    position: 'absolute',
+                    top: 385,
+                    left: 64,
+                    right: 64,
+                    display: 'flex',
+                    justifyContent: 'center',
+                    alignItems: 'center',
+                    gap: 36,
+                }}
+            >
+                <SquashBounce delay={10}>
+                    <FloatingAsset name="money_envelope" size={200} bobAmp={6} />
+                </SquashBounce>
+                <SquashBounce delay={20}>
+                    <FloatingAsset name="heart" size={115} bobAmp={5} phase={1.0} />
+                </SquashBounce>
+                <SquashBounce delay={28}>
+                    <FloatingAsset name="stroller" size={190} bobAmp={6} phase={1.8} />
+                </SquashBounce>
+            </div>
+
+            {/* 3 Pilar Hak Dasar: Pangan, Sandang, Tempat Tinggal Layak */}
+            <div
+                style={{
+                    position: 'absolute',
+                    top: 660,
+                    left: 56,
+                    right: 56,
+                    display: 'flex',
+                    justifyContent: 'center',
+                    gap: 20,
+                }}
+            >
+                {showPangan && (
+                    <SquashBounce delay={100} idleBob={false}>
+                        <CozyCard
+                            bg="#FFFDF9"
+                            padding="22px 20px"
+                            style={{ width: 295, textAlign: 'center' }}
+                        >
+                            <LibraryAsset name="catering_cloche" size={130} />
+                            <div
+                                style={{
+                                    fontFamily: THEME.fonts.heading,
+                                    fontSize: 30,
+                                    fontWeight: 900,
+                                    color: COZY.brown,
+                                    marginTop: 8,
+                                }}
+                            >
+                                Pangan
+                            </div>
+                            <div
+                                style={{
+                                    fontFamily: THEME.fonts.body,
+                                    fontSize: 21,
+                                    fontWeight: 700,
+                                    color: '#7A5B47',
+                                }}
+                            >
+                                Makan &amp; gizi harian
+                            </div>
+                        </CozyCard>
+                    </SquashBounce>
+                )}
+
+                {showSandang && (
+                    <SquashBounce delay={126} idleBob={false}>
+                        <CozyCard
+                            bg="#FFFDF9"
+                            padding="22px 20px"
+                            style={{ width: 295, textAlign: 'center' }}
+                        >
+                            <LibraryAsset name="attire" size={130} />
+                            <div
+                                style={{
+                                    fontFamily: THEME.fonts.heading,
+                                    fontSize: 30,
+                                    fontWeight: 900,
+                                    color: COZY.brown,
+                                    marginTop: 8,
+                                }}
+                            >
+                                Sandang
+                            </div>
+                            <div
+                                style={{
+                                    fontFamily: THEME.fonts.body,
+                                    fontSize: 21,
+                                    fontWeight: 700,
+                                    color: '#7A5B47',
+                                }}
+                            >
+                                Pakaian yang pantas
+                            </div>
+                        </CozyCard>
+                    </SquashBounce>
+                )}
+
+                {showPapan && (
+                    <SquashBounce delay={150} idleBob={false}>
+                        <CozyCard
+                            bg="#EFFBF8"
+                            padding="22px 20px"
+                            style={{ width: 295, textAlign: 'center' }}
+                        >
+                            <LibraryAsset name="house_cozy" size={130} />
+                            <div
+                                style={{
+                                    fontFamily: THEME.fonts.heading,
+                                    fontSize: 28,
+                                    fontWeight: 900,
+                                    color: COZY.brown,
+                                    marginTop: 8,
+                                }}
+                            >
+                                Tempat Tinggal
+                            </div>
+                            <div
+                                style={{
+                                    fontFamily: THEME.fonts.body,
+                                    fontSize: 21,
+                                    fontWeight: 700,
+                                    color: COZY.teal,
+                                }}
+                            >
+                                Aman &amp; layak huni
+                            </div>
+                        </CozyCard>
+                    </SquashBounce>
+                )}
+            </div>
+        </EditorialStage>
+    );
+};
+
+/* ============================================================================
+ * SCENE 05 — PRIORITAS #3: MEMBANTU ORANG TUA (0..328 fr | Ogi)
+ * "Ketiga, baru membantu orang tua. Ini juga wajib dipenuhi kalau orang tua
+ *  memang tidak mampu atau sedang berkekurangan, diambil dari kelebihan
+ *  setelah kebutuhan pokok rumah tangga terpenuhi."
+ * ========================================================================== */
+export const Scene05: React.FC<SceneComponentProps> = ({ scene }) => {
+    const frame = useCurrentFrame();
+    const showCondition = frame >= 84;
+    const showFlow = frame >= 208;
+
+    return (
+        <EditorialStage
+            scene={scene}
+            bgFrom={COZY.sky}
+            bgTo={COZY.cream}
+            topicStep={3}
+            topicTotal={3}
+            topicLabel="Prioritas #3 — Orang Tua"
+            ogiExpr={showFlow ? 'happy' : 'think'}
+            liaExpr="happy"
+            ogiHand={showFlow ? 'thumbs_up' : 'point'}
+        >
+            <MicroSfx at={10} type="coin" volume={0.3} />
+            <MicroSfx at={86} type="pop" volume={0.28} />
+            <MicroSfx at={210} type="ding" volume={0.3} />
+
+            <EditorialHeader
+                eyebrow="Prioritas #3"
+                title="Membantu"
+                highlight="Orang Tua"
+                highlightColor={COZY.gold}
+                top={180}
+            />
+
+            {/* Beat 1: Orang Tua + Amplop Kasih */}
+            <div
+                style={{
+                    position: 'absolute',
+                    top: 380,
+                    left: 64,
+                    right: 64,
+                    display: 'flex',
+                    justifyContent: 'center',
+                    alignItems: 'center',
+                    gap: 36,
+                }}
+            >
+                <SquashBounce delay={10}>
+                    <FloatingAsset name="parents" size={215} bobAmp={6} />
+                </SquashBounce>
+                <SquashBounce delay={22}>
+                    <FloatingAsset name="money_envelope" size={185} bobAmp={6} phase={1.3} />
+                </SquashBounce>
+            </div>
+
+            {/* Beat 2: Kondisi Wajib bila Orang Tua Tidak Mampu */}
+            {showCondition && (
+                <div
+                    style={{
+                        position: 'absolute',
+                        top: 660,
+                        left: 64,
+                        right: 64,
+                        display: 'flex',
+                        flexDirection: 'column',
+                        gap: 16,
+                    }}
+                >
+                    <SquashBounce delay={84} idleBob={false} style={{ width: '100%' }}>
+                        <CozyCard
+                            bg="#FFFDF9"
+                            padding="20px 28px"
+                            style={{
+                                width: '100%',
+                                display: 'flex',
+                                alignItems: 'center',
+                                gap: 20,
+                            }}
+                        >
+                            <LibraryAsset name="lightbulb" size={82} />
+                            <div style={{ flex: 1 }}>
+                                <div
+                                    style={{
+                                        fontFamily: THEME.fonts.heading,
+                                        fontSize: 30,
+                                        fontWeight: 900,
+                                        color: COZY.brown,
+                                    }}
+                                >
+                                    Wajib bila Orang Tua Berkekurangan
+                                </div>
+                                <div
+                                    style={{
+                                        fontFamily: THEME.fonts.body,
+                                        fontSize: 23,
+                                        fontWeight: 700,
+                                        color: '#7A5B47',
+                                        marginTop: 4,
+                                    }}
+                                >
+                                    Ketika orang tua tidak mampu memenuhi kebutuhannya sendiri.
+                                </div>
+                            </div>
+                        </CozyCard>
+                    </SquashBounce>
+
+                    {/* Beat 3: Diambil dari Kelebihan Setelah Kebutuhan Pokok Rumah Tangga */}
+                    {showFlow && (
+                        <SquashBounce delay={208} idleBob={false} style={{ width: '100%' }}>
+                            <CozyCard
+                                bg="#EFFBF8"
+                                padding="20px 26px"
+                                style={{
+                                    width: '100%',
+                                    display: 'flex',
+                                    alignItems: 'center',
+                                    justifyContent: 'space-between',
+                                    gap: 16,
+                                }}
+                            >
+                                <div
+                                    style={{
+                                        display: 'flex',
+                                        alignItems: 'center',
+                                        gap: 12,
+                                        flex: 1,
+                                    }}
+                                >
+                                    <LibraryAsset name="house_cozy" size={84} />
+                                    <div
+                                        style={{
+                                            fontFamily: THEME.fonts.heading,
+                                            fontSize: 25,
+                                            fontWeight: 900,
+                                            color: COZY.teal,
+                                            lineHeight: 1.2,
+                                        }}
+                                    >
+                                        Pokok Rumah Tangga Terpenuhi
+                                    </div>
+                                </div>
+
+                                <div
+                                    style={{
+                                        fontFamily: THEME.fonts.heading,
+                                        fontSize: 34,
+                                        fontWeight: 900,
+                                        color: COZY.brown,
+                                    }}
+                                >
+                                    ➜
+                                </div>
+
+                                <div
+                                    style={{
+                                        display: 'flex',
+                                        alignItems: 'center',
+                                        gap: 12,
+                                        flex: 1,
+                                    }}
+                                >
+                                    <LibraryAsset name="coin_jar" size={84} />
+                                    <div
+                                        style={{
+                                            fontFamily: THEME.fonts.heading,
+                                            fontSize: 25,
+                                            fontWeight: 900,
+                                            color: COZY.brown,
+                                            lineHeight: 1.2,
+                                        }}
+                                    >
+                                        Kelebihan untuk Orang Tua
+                                    </div>
+                                </div>
+                            </CozyCard>
+                        </SquashBounce>
                     )}
                 </div>
             )}
@@ -786,81 +1293,278 @@ export const Scene02: React.FC<SceneComponentProps> = ({ scene }) => {
 };
 
 /* ============================================================================
- * SCENE 03 — POIN 1: TEMPAT TINGGAL (0..376 fr | Pria)
+ * SCENE 06 — BERBAKTI TANPA MENELANTARKAN ISTRI (0..287 fr | Lia)
+ * "Ingat, berbakti kepada ibu tetap wajib sepanjang hayat. Tapi bentuk bakti
+ *  itu bukan berarti mengorbankan hak dasar istri, sampai dapur sendiri
+ *  terabaikan."
  * ========================================================================== */
-export const Scene03: React.FC<SceneComponentProps> = ({ scene }) => {
+export const Scene06: React.FC<SceneComponentProps> = ({ scene }) => {
     const frame = useCurrentFrame();
-    const showOptionB = frame >= 106;
-    const showConflict = frame >= 164;
-    const showBubble2 = frame >= 245;
+    const showWarning = frame >= 112;
 
     return (
         <EditorialStage
             scene={scene}
             bgFrom={COZY.cream}
-            bgTo={COZY.mint}
-            topicStep={1}
-            topicLabel="Tempat Tinggal"
-            shakeTrigger={168}
+            bgTo="#FBE4DF"
+            shakeTrigger={116}
             shakeIntensity={10}
-            ogiExpr={showConflict ? 'worried' : 'think'}
-            liaExpr={showConflict ? 'worried' : 'idle'}
-            ogiHand={showConflict ? undefined : 'point'}
+            ogiExpr={showWarning ? 'worried' : 'happy'}
+            liaExpr={showWarning ? 'shock' : 'happy'}
+            liaHand={showWarning ? 'stop' : 'ok'}
         >
-            <MicroSfx at={12} type="ding" volume={0.3} />
-            <MicroSfx at={70} type="pop" volume={0.28} />
-            <MicroSfx at={108} type="pop" volume={0.28} />
-            <MicroSfx at={168} type="bubble_chat" volume={0.3} />
-            <MicroSfx at={245} type="nope" volume={0.3} />
+            <MicroSfx at={10} type="ding" volume={0.3} />
+            <MicroSfx at={114} type="nope" volume={0.34} />
 
             <EditorialHeader
-                eyebrow="Obrolan Wajib #1"
-                title="Tempat Tinggal"
-                highlight="Setelah Nikah"
-                highlightColor={COZY.gold}
-                top={185}
+                eyebrow="Prinsip Seimbang"
+                title="Berbakti Tanpa"
+                highlight="Menelantarkan"
+                highlightColor={COZY.coral}
+                top={155}
             />
 
-            {/* Beat 1 & 2: Perbandingan Ngontrak Mandiri vs Rumah Orang Tua */}
-            <DepthFocus activeFrom={164} blurPx={3} dimOpacity={0.38}>
+            {/* Beat 1: Berbakti kepada Ibu Wajib Sepanjang Hayat */}
+            <DepthFocus activeFrom={112} blurPx={3} dimOpacity={0.4}>
                 <div
                     style={{
                         position: 'absolute',
-                        top: 395,
-                        left: 56,
-                        right: 56,
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        gap: 20,
+                        top: 370,
+                        left: 64,
+                        right: 64,
                     }}
                 >
-                    <SquashBounce delay={12}>
+                    <SquashBounce delay={10} idleBob={false} style={{ width: '100%' }}>
+                        <CozyCard
+                            bg="#FFFDF9"
+                            padding="24px 32px"
+                            style={{
+                                width: '100%',
+                                display: 'flex',
+                                alignItems: 'center',
+                                gap: 26,
+                            }}
+                        >
+                            <FloatingAsset name="mother" size={180} bobAmp={5} />
+                            <div style={{ flex: 1 }}>
+                                <div
+                                    style={{
+                                        display: 'inline-block',
+                                        background: COZY.teal,
+                                        color: '#FFFDF9',
+                                        border: `3px solid ${COZY.brown}`,
+                                        borderRadius: 999,
+                                        padding: '4px 16px',
+                                        fontFamily: THEME.fonts.heading,
+                                        fontSize: 20,
+                                        fontWeight: 800,
+                                        marginBottom: 8,
+                                    }}
+                                >
+                                    WAJIB SEPANJANG HAYAT
+                                </div>
+                                <div
+                                    style={{
+                                        fontFamily: THEME.fonts.heading,
+                                        fontSize: 34,
+                                        fontWeight: 900,
+                                        color: COZY.brown,
+                                        lineHeight: 1.18,
+                                    }}
+                                >
+                                    Berbakti kepada Ibu Tetap Nomor Satu di Hati
+                                </div>
+                            </div>
+                            <LibraryAsset name="heart" size={88} />
+                        </CozyCard>
+                    </SquashBounce>
+                </div>
+            </DepthFocus>
+
+            {/* Beat 2: Tapi Bukan Mengorbankan Hak Dasar Istri */}
+            {showWarning && (
+                <div
+                    style={{
+                        position: 'absolute',
+                        top: 660,
+                        left: 64,
+                        right: 64,
+                        zIndex: 20,
+                    }}
+                >
+                    <SquashBounce delay={112} idleBob={false} style={{ width: '100%' }}>
+                        <CozyCard
+                            bg="#FFF4F2"
+                            padding="26px 32px"
+                            radius={34}
+                            style={{
+                                width: '100%',
+                                display: 'flex',
+                                alignItems: 'center',
+                                gap: 24,
+                                position: 'relative',
+                            }}
+                        >
+                            <div style={{ position: 'relative' }}>
+                                <FloatingAsset name="house_smoke" size={175} bobAmp={6} />
+                                <SketchAnnotate
+                                    type="circle"
+                                    delay={135}
+                                    color={COZY.coral}
+                                    width={215}
+                                    height={180}
+                                    style={{ position: 'absolute', top: -4, left: -20 }}
+                                />
+                            </div>
+                            <div style={{ flex: 1 }}>
+                                <div
+                                    style={{
+                                        display: 'inline-flex',
+                                        alignItems: 'center',
+                                        gap: 8,
+                                        background: COZY.coral,
+                                        color: '#FFFDF9',
+                                        border: `3px solid ${COZY.brown}`,
+                                        borderRadius: 999,
+                                        padding: '4px 16px',
+                                        fontFamily: THEME.fonts.heading,
+                                        fontSize: 20,
+                                        fontWeight: 900,
+                                        marginBottom: 10,
+                                    }}
+                                >
+                                    JANGAN TERABAIKAN!
+                                </div>
+                                <div
+                                    style={{
+                                        fontFamily: THEME.fonts.heading,
+                                        fontSize: 34,
+                                        fontWeight: 900,
+                                        color: COZY.brown,
+                                        lineHeight: 1.18,
+                                    }}
+                                >
+                                    Bukan Mengorbankan Hak Dasar Istri
+                                </div>
+                                <div
+                                    style={{
+                                        fontFamily: THEME.fonts.body,
+                                        fontSize: 23,
+                                        fontWeight: 700,
+                                        color: '#7A5B47',
+                                        marginTop: 8,
+                                    }}
+                                >
+                                    Jangan sampai dapur rumah tangga sendiri malah kekurangan.
+                                </div>
+                            </div>
+                            <LibraryAsset name="warning" size={88} />
+                        </CozyCard>
+                    </SquashBounce>
+                </div>
+            )}
+        </EditorialStage>
+    );
+};
+
+/* ============================================================================
+ * SCENE 07 — KUNCINYA CUMA DUA: TRANSPARANSI & MUSYAWARAH (0..261 fr | Ogi)
+ * "Kuncinya cuma dua: transparansi keuangan sejak awal, dan musyawarah terbuka
+ *  sebelum akad. Berapa pos rumah tangga, berapa pos bantu orang tua."
+ * ========================================================================== */
+export const Scene07: React.FC<SceneComponentProps> = ({ scene }) => {
+    const frame = useCurrentFrame();
+    const showKey2 = frame >= 92;
+    const showPosSplit = frame >= 162;
+
+    return (
+        <EditorialStage
+            scene={scene}
+            bgFrom={COZY.mint}
+            bgTo={COZY.cream}
+            ogiExpr="happy"
+            liaExpr="happy"
+            ogiHand={showPosSplit ? 'thumbs_up' : 'point'}
+            liaHand={showPosSplit ? 'ok' : undefined}
+            bothActive={showPosSplit}
+        >
+            <MicroSfx at={10} type="pop" volume={0.3} />
+            <MicroSfx at={92} type="click" volume={0.28} />
+            <MicroSfx at={164} type="coin" volume={0.3} />
+
+            <EditorialHeader
+                eyebrow="Solusi Anti-Drama"
+                title="Kuncinya"
+                highlight="Cuma Dua"
+                highlightColor={COZY.teal}
+                top={150}
+            />
+
+            {/* 2 Kartu Kunci: Transparansi Keuangan & Musyawarah Terbuka */}
+            <div
+                style={{
+                    position: 'absolute',
+                    top: 355,
+                    left: 58,
+                    right: 58,
+                    display: 'flex',
+                    justifyContent: 'center',
+                    gap: 24,
+                }}
+            >
+                <SquashBounce delay={16}>
+                    <CozyCard
+                        bg="#FFFDF9"
+                        padding="22px 22px"
+                        style={{ width: 455, textAlign: 'center' }}
+                    >
+                        <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'flex-end' }}>
+                            <FloatingAsset name="bank_book" size={165} bobAmp={5} />
+                            <LibraryAsset name="mbanking_phone" size={120} style={{ marginLeft: -18 }} />
+                        </div>
+                        <div
+                            style={{
+                                fontFamily: THEME.fonts.heading,
+                                fontSize: 30,
+                                fontWeight: 900,
+                                color: COZY.brown,
+                                marginTop: 8,
+                            }}
+                        >
+                            1. Transparansi Keuangan
+                        </div>
+                        <div
+                            style={{
+                                fontFamily: THEME.fonts.body,
+                                fontSize: 22,
+                                fontWeight: 700,
+                                color: '#7A5B47',
+                                marginTop: 4,
+                            }}
+                        >
+                            Terbuka soal pemasukan &amp; beban
+                        </div>
+                    </CozyCard>
+                </SquashBounce>
+
+                {showKey2 && (
+                    <SquashBounce delay={92}>
                         <CozyCard
                             bg="#EFFBF8"
-                            padding="24px 22px"
-                            style={{ width: 415, textAlign: 'center' }}
+                            padding="22px 22px"
+                            style={{ width: 455, textAlign: 'center' }}
                         >
-                            <div
-                                style={{
-                                    display: 'flex',
-                                    justifyContent: 'center',
-                                    alignItems: 'flex-end',
-                                }}
-                            >
-                                <FloatingAsset name="house_cozy" size={185} bobAmp={6} />
-                                <LibraryAsset name="key" size={92} style={{ marginLeft: -18 }} />
-                            </div>
+                            <FloatingAsset name="family_discussion" size={175} bobAmp={5} phase={1.2} />
                             <div
                                 style={{
                                     fontFamily: THEME.fonts.heading,
                                     fontSize: 30,
                                     fontWeight: 900,
                                     color: COZY.brown,
-                                    marginTop: 10,
+                                    marginTop: 8,
                                 }}
                             >
-                                Ngontrak Mandiri
+                                2. Musyawarah Terbuka
                             </div>
                             <div
                                 style={{
@@ -871,1058 +1575,86 @@ export const Scene03: React.FC<SceneComponentProps> = ({ scene }) => {
                                     marginTop: 4,
                                 }}
                             >
-                                Privasi &amp; aturan sendiri
+                                Sepakat adil sebelum akad
                             </div>
                         </CozyCard>
                     </SquashBounce>
-
-                    {showOptionB && (
-                        <SquashBounce delay={106} idleBob={false}>
-                            <div
-                                style={{
-                                    width: 78,
-                                    height: 78,
-                                    borderRadius: '50%',
-                                    background: COZY.gold,
-                                    border: `4px solid ${COZY.brown}`,
-                                    boxShadow: `0 6px 0 ${THEME.colors.celShadow}`,
-                                    display: 'flex',
-                                    alignItems: 'center',
-                                    justifyContent: 'center',
-                                    fontFamily: THEME.fonts.heading,
-                                    fontSize: 30,
-                                    fontWeight: 900,
-                                    color: COZY.brown,
-                                    flexShrink: 0,
-                                }}
-                            >
-                                VS
-                            </div>
-                        </SquashBounce>
-                    )}
-
-                    {showOptionB && (
-                        <SquashBounce delay={108}>
-                            <CozyCard
-                                bg="#FFF7EE"
-                                padding="24px 22px"
-                                style={{ width: 415, textAlign: 'center' }}
-                            >
-                                <FloatingAsset name="parents" size={190} bobAmp={6} phase={1.2} />
-                                <div
-                                    style={{
-                                        fontFamily: THEME.fonts.heading,
-                                        fontSize: 30,
-                                        fontWeight: 900,
-                                        color: COZY.brown,
-                                        marginTop: 10,
-                                    }}
-                                >
-                                    Rumah Orang Tua
-                                </div>
-                                <div
-                                    style={{
-                                        fontFamily: THEME.fonts.body,
-                                        fontSize: 22,
-                                        fontWeight: 700,
-                                        color: '#9A6340',
-                                        marginTop: 4,
-                                    }}
-                                >
-                                    Hemat, tapi butuh adaptasi
-                                </div>
-                            </CozyCard>
-                        </SquashBounce>
-                    )}
-                </div>
-            </DepthFocus>
-
-            {/* Beat 3: Skenario Konflik Nyata di Dapur Mertua */}
-            {showConflict && (
-                <div
-                    style={{
-                        position: 'absolute',
-                        top: 660,
-                        left: 64,
-                        right: 64,
-                        display: 'flex',
-                        flexDirection: 'column',
-                        gap: 14,
-                    }}
-                >
-                    <SquashBounce delay={164} idleBob={false} style={{ width: '100%' }}>
-                        <CozyCard
-                            bg="#FFF4F2"
-                            padding="16px 24px"
-                            style={{
-                                width: '100%',
-                                display: 'flex',
-                                alignItems: 'center',
-                                gap: 18,
-                            }}
-                        >
-                            <LibraryAsset name="house_smoke" size={110} />
-                            <div style={{ flex: 1 }}>
-                                <div
-                                    style={{
-                                        display: 'inline-block',
-                                        background: COZY.coral,
-                                        color: '#FFFDF9',
-                                        fontFamily: THEME.fonts.heading,
-                                        fontSize: 20,
-                                        fontWeight: 800,
-                                        padding: '4px 14px',
-                                        borderRadius: 999,
-                                        marginBottom: 8,
-                                    }}
-                                >
-                                    KONFLIK NYATA — BULAN KE-1
-                                </div>
-                                <div
-                                    style={{
-                                        fontFamily: THEME.fonts.heading,
-                                        fontSize: 30,
-                                        fontWeight: 900,
-                                        color: COZY.brown,
-                                        lineHeight: 1.2,
-                                    }}
-                                >
-                                    Drama Canggung di Dapur Mertua
-                                </div>
-                            </div>
-                            <LibraryAsset name="clock" size={92} />
-                        </CozyCard>
-                    </SquashBounce>
-
-                    <ChatBubble
-                        sender="Di Dapur Pagi Hari"
-                        message='"Kok jam segini belum masak? Piringnya biasa ditaruh di sini..."'
-                        align="left"
-                        delay={182}
-                        accentColor={COZY.coral}
-                    />
-
-                    {showBubble2 && (
-                        <ChatBubble
-                            sender="Batin Menantu"
-                            message='"Beda kebiasaan kecil tiap pagi bikin serba salah..."'
-                            align="right"
-                            delay={245}
-                            accentColor={COZY.brown}
-                        />
-                    )}
-                </div>
-            )}
-        </EditorialStage>
-    );
-};
-
-/* ============================================================================
- * SCENE 04 — POIN 2: MANAJEMEN GAJI (0..437 fr | Wanita)
- * ========================================================================== */
-export const Scene04: React.FC<SceneComponentProps> = ({ scene }) => {
-    const frame = useCurrentFrame();
-    const showSplitOptions = frame >= 156;
-    const showConflict = frame >= 210;
-    const showSuspicion = frame >= 305;
-
-    const drainPct = interpolate(frame, [220, 390], [100, 28], {
-        extrapolateLeft: 'clamp',
-        extrapolateRight: 'clamp',
-    });
-
-    return (
-        <EditorialStage
-            scene={scene}
-            bgFrom={COZY.sand}
-            bgTo={COZY.cream}
-            topicStep={2}
-            topicLabel="Manajemen Gaji"
-            shakeTrigger={216}
-            shakeIntensity={10}
-            ogiExpr={showSuspicion ? 'shock' : 'idle'}
-            liaExpr={showConflict ? 'worried' : 'think'}
-            liaHand={showConflict ? 'stop' : 'point'}
-        >
-            <MicroSfx at={10} type="coin" volume={0.3} />
-            <MicroSfx at={92} type="pop" volume={0.28} />
-            <MicroSfx at={158} type="click" volume={0.28} />
-            <MicroSfx at={214} type="bubble_chat" volume={0.3} />
-            <MicroSfx at={305} type="nope" volume={0.3} />
-
-            <EditorialHeader
-                eyebrow="Obrolan Wajib #2"
-                title="Manajemen Gaji &"
-                highlight="Pengeluaran"
-                highlightColor={COZY.teal}
-                top={185}
-            />
-
-            {/* Beat 1 & 2: Gabung 1 Rekening (bank_book) vs Patungan Per Pos (mbanking_phone) */}
-            <DepthFocus activeFrom={210} blurPx={3} dimOpacity={0.38}>
-                <div
-                    style={{
-                        position: 'absolute',
-                        top: 395,
-                        left: 60,
-                        right: 60,
-                        display: 'flex',
-                        justifyContent: 'center',
-                        gap: 26,
-                    }}
-                >
-                    <SquashBounce delay={12}>
-                        <CozyCard
-                            bg="#FFFDF9"
-                            padding="24px 24px"
-                            style={{ width: 455, textAlign: 'center' }}
-                        >
-                            <FloatingAsset name="bank_book" size={185} bobAmp={6} />
-                            <div
-                                style={{
-                                    fontFamily: THEME.fonts.heading,
-                                    fontSize: 30,
-                                    fontWeight: 900,
-                                    color: COZY.brown,
-                                    marginTop: 10,
-                                }}
-                            >
-                                Gabung 1 Rekening
-                            </div>
-                            <div
-                                style={{
-                                    fontFamily: THEME.fonts.body,
-                                    fontSize: 22,
-                                    fontWeight: 700,
-                                    color: '#7A5B47',
-                                    marginTop: 4,
-                                }}
-                            >
-                                Transparan penuh satu pintu
-                            </div>
-                        </CozyCard>
-                    </SquashBounce>
-
-                    {showSplitOptions && (
-                        <SquashBounce delay={156}>
-                            <CozyCard
-                                bg="#EFFBF8"
-                                padding="24px 24px"
-                                style={{ width: 455, textAlign: 'center' }}
-                            >
-                                <div
-                                    style={{
-                                        display: 'flex',
-                                        justifyContent: 'center',
-                                        alignItems: 'flex-end',
-                                    }}
-                                >
-                                    <FloatingAsset name="mbanking_phone" size={185} bobAmp={6} phase={1.1} />
-                                    <LibraryAsset name="piggybank" size={105} style={{ marginLeft: -16 }} />
-                                </div>
-                                <div
-                                    style={{
-                                        fontFamily: THEME.fonts.heading,
-                                        fontSize: 30,
-                                        fontWeight: 900,
-                                        color: COZY.brown,
-                                        marginTop: 10,
-                                    }}
-                                >
-                                    Patungan Per Pos
-                                </div>
-                                <div
-                                    style={{
-                                        fontFamily: THEME.fonts.body,
-                                        fontSize: 22,
-                                        fontWeight: 700,
-                                        color: COZY.teal,
-                                        marginTop: 4,
-                                    }}
-                                >
-                                    Jelas jatah rumah &amp; pribadi
-                                </div>
-                            </CozyCard>
-                        </SquashBounce>
-                    )}
-                </div>
-            </DepthFocus>
-
-            {/* Beat 3: Skenario Konflik Akhir Bulan Saling Curiga */}
-            {showConflict && (
-                <div
-                    style={{
-                        position: 'absolute',
-                        top: 685,
-                        left: 64,
-                        right: 64,
-                        display: 'flex',
-                        flexDirection: 'column',
-                        gap: 14,
-                    }}
-                >
-                    <SquashBounce delay={210} idleBob={false} style={{ width: '100%' }}>
-                        <CozyCard bg="#FFF8EE" padding="20px 28px" style={{ width: '100%' }}>
-                            <div
-                                style={{
-                                    display: 'flex',
-                                    alignItems: 'center',
-                                    justifyContent: 'space-between',
-                                    marginBottom: 12,
-                                }}
-                            >
-                                <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
-                                    <LibraryAsset name="wallet" size={76} />
-                                    <div
-                                        style={{
-                                            fontFamily: THEME.fonts.heading,
-                                            fontSize: 28,
-                                            fontWeight: 900,
-                                            color: COZY.brown,
-                                        }}
-                                    >
-                                        Saldo Rumah Tangga (Akhir Bulan)
-                                    </div>
-                                </div>
-                                <div
-                                    style={{
-                                        fontFamily: THEME.fonts.heading,
-                                        fontSize: 30,
-                                        fontWeight: 900,
-                                        color: COZY.coral,
-                                    }}
-                                >
-                                    {Math.round(drainPct)}%
-                                </div>
-                            </div>
-                            <div
-                                style={{
-                                    width: '100%',
-                                    height: 22,
-                                    borderRadius: 99,
-                                    background: '#F0E4D4',
-                                    border: `3px solid ${COZY.brown}`,
-                                    overflow: 'hidden',
-                                }}
-                            >
-                                <div
-                                    style={{
-                                        width: `${drainPct}%`,
-                                        height: '100%',
-                                        background: drainPct < 55 ? COZY.coral : COZY.gold,
-                                    }}
-                                />
-                            </div>
-                        </CozyCard>
-                    </SquashBounce>
-
-                    <ChatBubble
-                        sender="Akhir Bulan..."
-                        message='"Kok uangnya habis buat nongkrong? Transfer ke orang tua nggak bilang dulu?"'
-                        align="left"
-                        delay={238}
-                        accentColor={COZY.coral}
-                    />
-
-                    {showSuspicion && (
-                        <SquashBounce delay={305} idleBob={false} style={{ width: '100%' }}>
-                            <div
-                                style={{
-                                    width: '100%',
-                                    display: 'flex',
-                                    alignItems: 'center',
-                                    justifyContent: 'center',
-                                    gap: 16,
-                                    background: COZY.coral,
-                                    color: '#FFFDF9',
-                                    border: `4px solid ${COZY.brown}`,
-                                    borderRadius: 24,
-                                    padding: '14px 28px',
-                                    boxShadow: `0 8px 0 ${THEME.colors.celShadow}`,
-                                    fontFamily: THEME.fonts.heading,
-                                    fontSize: 30,
-                                    fontWeight: 900,
-                                }}
-                            >
-                                <LibraryAsset name="question" size={52} celShadow={false} />
-                                HAL SEPELE JADI SALING CURIGA!
-                                <LibraryAsset name="warning" size={52} celShadow={false} />
-                            </div>
-                        </SquashBounce>
-                    )}
-                </div>
-            )}
-        </EditorialStage>
-    );
-};
-
-/* ============================================================================
- * SCENE 05 — POIN 3: UTANG LAMA & CICILAN (0..404 fr | Pria)
- * ========================================================================== */
-export const Scene05: React.FC<SceneComponentProps> = ({ scene }) => {
-    const frame = useCurrentFrame();
-    const { fps } = useVideoConfig();
-    const showShock = frame >= 216;
-    const sliceAnim = spring({
-        fps,
-        frame: Math.max(0, frame - 275),
-        config: THEME.spring.snappy,
-    });
-
-    const cutRatio = interpolate(sliceAnim, [0, 1], [0, 50], {
-        extrapolateLeft: 'clamp',
-        extrapolateRight: 'clamp',
-    });
-
-    return (
-        <EditorialStage
-            scene={scene}
-            bgFrom={COZY.cream}
-            bgTo="#FBE4DF"
-            topicStep={3}
-            topicLabel="Utang Lama"
-            shakeTrigger={275}
-            shakeIntensity={14}
-            ogiExpr={showShock ? 'shock' : 'think'}
-            liaExpr={showShock ? 'shock' : 'worried'}
-            ogiHand={showShock ? 'stop' : 'point'}
-            bothActive={frame >= 275}
-        >
-            <ImpactFlash triggerFrame={275} color="#FFE5E0" />
-            <MicroSfx at={10} type="stamp" volume={0.3} />
-            <MicroSfx at={70} type="tick" volume={0.28} />
-            <MicroSfx at={112} type="tick" volume={0.28} />
-            <MicroSfx at={152} type="click" volume={0.28} />
-            <MicroSfx at={220} type="riser" volume={0.3} />
-            <MicroSfx at={275} type="nope" volume={0.36} />
-
-            <EditorialHeader
-                eyebrow="Obrolan Wajib #3"
-                title="Utang Lama &"
-                highlight="Cicilan"
-                highlightColor={COZY.coral}
-                top={185}
-            />
-
-            {/* Beat 1 & 2: Checklist Transparansi Utang */}
-            <DepthFocus activeFrom={216} blurPx={3} dimOpacity={0.38}>
-                <div
-                    style={{
-                        position: 'absolute',
-                        top: 390,
-                        left: 64,
-                        right: 64,
-                        display: 'flex',
-                        flexDirection: 'column',
-                        alignItems: 'center',
-                        gap: 24,
-                    }}
-                >
-                    <div
-                        style={{
-                            display: 'flex',
-                            alignItems: 'center',
-                            justifyContent: 'center',
-                            gap: 44,
-                        }}
-                    >
-                        <SquashBounce delay={12}>
-                            <FloatingAsset name="creditcard" size={180} bobAmp={6} />
-                        </SquashBounce>
-                        <SquashBounce delay={22}>
-                            <FloatingAsset name="bill" size={180} bobAmp={6} phase={1.3} />
-                        </SquashBounce>
-                    </div>
-
-                    <div style={{ width: 880 }}>
-                        <ChecklistCard
-                            items={[
-                                { label: 'Cicilan Kartu Kredit & KTA', checkAt: 68 },
-                                { label: 'Tagihan Paylater & Pinjaman', checkAt: 112 },
-                                { label: 'Tanggungan Sebelum Menikah', checkAt: 152 },
-                            ]}
-                        />
-                    </div>
-                </div>
-            </DepthFocus>
-
-            {/* Beat 3: Kaget Setelah Akad — Setengah Gaji Langsung Habis! */}
-            {showShock && (
-                <div
-                    style={{
-                        position: 'absolute',
-                        top: 685,
-                        left: 64,
-                        right: 64,
-                        zIndex: 18,
-                    }}
-                >
-                    <SquashBounce delay={216} idleBob={false} style={{ width: '100%' }}>
-                        <CozyCard bg="#FFFDF9" padding="30px 34px" radius={34} style={{ width: '100%' }}>
-                            <div
-                                style={{
-                                    display: 'flex',
-                                    alignItems: 'center',
-                                    justifyContent: 'space-between',
-                                    marginBottom: 18,
-                                }}
-                            >
-                                <div>
-                                    <div
-                                        style={{
-                                            fontFamily: THEME.fonts.heading,
-                                            fontSize: 22,
-                                            fontWeight: 800,
-                                            color: COZY.coral,
-                                            textTransform: 'uppercase',
-                                        }}
-                                    >
-                                        Skenario Kaget Setelah Akad
-                                    </div>
-                                    <div
-                                        style={{
-                                            fontFamily: THEME.fonts.heading,
-                                            fontSize: 38,
-                                            fontWeight: 900,
-                                            color: COZY.brown,
-                                        }}
-                                    >
-                                        Gaji Bulanan Langsung Terpotong!
-                                    </div>
-                                </div>
-                                <LibraryAsset name="exclamation" size={96} />
-                            </div>
-
-                            <div
-                                style={{
-                                    width: '100%',
-                                    height: 76,
-                                    borderRadius: 20,
-                                    border: `4px solid ${COZY.brown}`,
-                                    background: '#EFFBF8',
-                                    overflow: 'hidden',
-                                    display: 'flex',
-                                    boxShadow: `0 6px 0 ${THEME.colors.celShadow}`,
-                                }}
-                            >
-                                <div
-                                    style={{
-                                        width: `${cutRatio}%`,
-                                        height: '100%',
-                                        background: COZY.coral,
-                                        display: 'flex',
-                                        alignItems: 'center',
-                                        justifyContent: 'center',
-                                        color: '#FFFDF9',
-                                        fontFamily: THEME.fonts.heading,
-                                        fontSize: 26,
-                                        fontWeight: 900,
-                                        whiteSpace: 'nowrap',
-                                        overflow: 'hidden',
-                                    }}
-                                >
-                                    {cutRatio > 25 ? '-50% TAGIHAN LAMA' : ''}
-                                </div>
-                                <div
-                                    style={{
-                                        flex: 1,
-                                        display: 'flex',
-                                        alignItems: 'center',
-                                        justifyContent: 'center',
-                                        color: COZY.brown,
-                                        fontFamily: THEME.fonts.heading,
-                                        fontSize: 26,
-                                        fontWeight: 900,
-                                    }}
-                                >
-                                    Sisa Biaya Hidup
-                                </div>
-                            </div>
-
-                            <div
-                                style={{
-                                    marginTop: 18,
-                                    display: 'flex',
-                                    alignItems: 'center',
-                                    justifyContent: 'space-between',
-                                }}
-                            >
-                                <div
-                                    style={{
-                                        fontFamily: THEME.fonts.body,
-                                        fontSize: 24,
-                                        fontWeight: 700,
-                                        color: '#7A5B47',
-                                    }}
-                                >
-                                    Lebih baik jujur di depan daripada kecewa setelah sah.
-                                </div>
-                                <LibraryAsset name="fire" size={72} />
-                            </div>
-                        </CozyCard>
-                    </SquashBounce>
-                </div>
-            )}
-        </EditorialStage>
-    );
-};
-
-/* ============================================================================
- * SCENE 06 — POIN 4: BATAS CAMPUR TANGAN KELUARGA (0..415 fr | Wanita)
- * ========================================================================== */
-export const Scene06: React.FC<SceneComponentProps> = ({ scene }) => {
-    const frame = useCurrentFrame();
-    const boundaryBlur = frame >= 214;
-    const showWar = frame >= 265;
-
-    const fenceOpacity = interpolate(frame, [214, 248], [1, 0.22], {
-        extrapolateLeft: 'clamp',
-        extrapolateRight: 'clamp',
-    });
-
-    return (
-        <EditorialStage
-            scene={scene}
-            bgFrom={COZY.peach}
-            bgTo={COZY.cream}
-            topicStep={4}
-            topicLabel="Batas Keluarga"
-            shakeTrigger={265}
-            shakeIntensity={12}
-            ogiExpr={boundaryBlur ? 'worried' : 'idle'}
-            liaExpr={boundaryBlur ? 'shock' : 'smug'}
-            liaHand={boundaryBlur ? 'stop' : 'point'}
-        >
-            <MicroSfx at={10} type="whoosh" volume={0.28} />
-            <MicroSfx at={82} type="scribble" volume={0.28} />
-            <MicroSfx at={220} type="nope" volume={0.32} />
-            <MicroSfx at={270} type="bubble_chat" volume={0.32} />
-
-            <EditorialHeader
-                eyebrow="Obrolan Wajib #4"
-                title="Batas Campur Tangan"
-                highlight="Keluarga"
-                highlightColor={COZY.gold}
-                top={185}
-            />
-
-            {/* Beat 1 & 2: Diagram Batas Sehat (Orang Tua | Pagar | Rumah Tangga | Pagar | Keluarga Besar) */}
-            <div
-                style={{
-                    position: 'absolute',
-                    top: 405,
-                    left: 40,
-                    right: 40,
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'space-between',
-                }}
-            >
-                <SquashBounce delay={18}>
-                    <div style={{ textAlign: 'center', width: 245 }}>
-                        <FloatingAsset name="parents" size={200} bobAmp={5} />
-                        <div
-                            style={{
-                                fontFamily: THEME.fonts.heading,
-                                fontSize: 24,
-                                fontWeight: 900,
-                                color: COZY.brown,
-                                marginTop: 6,
-                            }}
-                        >
-                            Keluarga A
-                        </div>
-                    </div>
-                </SquashBounce>
-
-                <div style={{ opacity: fenceOpacity }}>
-                    <LibraryAsset name="fence" size={110} />
-                </div>
-
-                <SquashBounce delay={10}>
-                    <div style={{ position: 'relative', textAlign: 'center' }}>
-                        <CozyCard
-                            bg={boundaryBlur ? '#FFF4F2' : '#EFFBF8'}
-                            padding="22px 24px"
-                            radius={999}
-                            style={{
-                                width: 225,
-                                height: 225,
-                                display: 'flex',
-                                flexDirection: 'column',
-                                alignItems: 'center',
-                                justifyContent: 'center',
-                            }}
-                        >
-                            <LibraryAsset
-                                name={boundaryBlur ? 'house_smoke' : 'house_cozy'}
-                                size={145}
-                            />
-                        </CozyCard>
-                        <SketchAnnotate
-                            type="circle"
-                            delay={82}
-                            color={boundaryBlur ? COZY.coral : COZY.teal}
-                            width={275}
-                            height={240}
-                            style={{
-                                position: 'absolute',
-                                top: -8,
-                                left: -25,
-                            }}
-                        />
-                        <div
-                            style={{
-                                fontFamily: THEME.fonts.heading,
-                                fontSize: 24,
-                                fontWeight: 900,
-                                color: boundaryBlur ? COZY.coral : COZY.teal,
-                                marginTop: 10,
-                            }}
-                        >
-                            {boundaryBlur ? 'BATAS KABUR!' : 'Ruang Suami-Istri'}
-                        </div>
-                    </div>
-                </SquashBounce>
-
-                <div style={{ opacity: fenceOpacity }}>
-                    <LibraryAsset name="fence" size={110} />
-                </div>
-
-                <SquashBounce delay={26}>
-                    <div style={{ textAlign: 'center', width: 245 }}>
-                        <FloatingAsset name="family_group" size={200} bobAmp={5} phase={1.5} />
-                        <div
-                            style={{
-                                fontFamily: THEME.fonts.heading,
-                                fontSize: 24,
-                                fontWeight: 900,
-                                color: COZY.brown,
-                                marginTop: 6,
-                            }}
-                        >
-                            Keluarga B
-                        </div>
-                    </div>
-                </SquashBounce>
+                )}
             </div>
 
-            {/* Beat 3: Ribut Kecil Melebar Jadi Perang Dingin 2 Keluarga Besar */}
-            {boundaryBlur && (
+            {/* Pembagian Pos Jelas: Pos Rumah Tangga vs Pos Bantu Orang Tua */}
+            {showPosSplit && (
                 <div
                     style={{
                         position: 'absolute',
-                        top: 725,
+                        top: 745,
                         left: 64,
                         right: 64,
-                        display: 'flex',
-                        flexDirection: 'column',
-                        gap: 16,
                     }}
                 >
-                    <SquashBounce delay={220} idleBob={false} style={{ width: '100%' }}>
+                    <SquashBounce delay={162} idleBob={false} style={{ width: '100%' }}>
                         <CozyCard
-                            bg="#FFF4F2"
+                            bg="#FFF9EC"
                             padding="22px 30px"
                             style={{
                                 width: '100%',
                                 display: 'flex',
                                 alignItems: 'center',
-                                justifyContent: 'space-between',
-                                gap: 18,
+                                justifyContent: 'space-around',
                             }}
                         >
-                            <LibraryAsset name="warning" size={88} />
-                            <div style={{ flex: 1 }}>
-                                <div
-                                    style={{
-                                        fontFamily: THEME.fonts.heading,
-                                        fontSize: 32,
-                                        fontWeight: 900,
-                                        color: COZY.coral,
-                                    }}
-                                >
-                                    PERANG DINGIN 2 KELUARGA BESAR
-                                </div>
-                                <div
-                                    style={{
-                                        fontFamily: THEME.fonts.body,
-                                        fontSize: 24,
-                                        fontWeight: 700,
-                                        color: COZY.brown,
-                                        marginTop: 4,
-                                    }}
-                                >
-                                    Ribut kecil berdua melebar ke mana-mana
-                                </div>
-                            </div>
-                            <LibraryAsset name="fire" size={88} />
-                        </CozyCard>
-                    </SquashBounce>
-
-                    {showWar && (
-                        <ChatBubble
-                            sender="Grup Keluarga Besar"
-                            message='"Tante dengar kalian lagi ribut? Harusnya dari awal ikut saran keluarga!"'
-                            align="right"
-                            delay={265}
-                            accentColor={COZY.coral}
-                        />
-                    )}
-                </div>
-            )}
-        </EditorialStage>
-    );
-};
-
-/* ============================================================================
- * SCENE 07 — POIN 5: RENCANA PUNYA ANAK (0..339 fr | Pria)
- * ========================================================================== */
-export const Scene07: React.FC<SceneComponentProps> = ({ scene }) => {
-    const frame = useCurrentFrame();
-    const showQ1 = frame >= 60;
-    const showQ2 = frame >= 98;
-    const showQ3 = frame >= 126;
-    const showPressure = frame >= 194;
-
-    return (
-        <EditorialStage
-            scene={scene}
-            bgFrom={COZY.sky}
-            bgTo={COZY.cream}
-            topicStep={5}
-            topicLabel="Rencana Anak"
-            shakeTrigger={198}
-            shakeIntensity={10}
-            ogiExpr={showPressure ? 'worried' : 'think'}
-            liaExpr={showPressure ? 'worried' : 'idle'}
-            ogiHand={showPressure ? undefined : 'point'}
-        >
-            <MicroSfx at={12} type="ding" volume={0.3} />
-            <MicroSfx at={62} type="pop" volume={0.28} />
-            <MicroSfx at={100} type="click" volume={0.28} />
-            <MicroSfx at={128} type="tick" volume={0.28} />
-            <MicroSfx at={198} type="nope" volume={0.32} />
-
-            <EditorialHeader
-                eyebrow="Obrolan Wajib #5"
-                title="Rencana"
-                highlight="Punya Anak"
-                highlightColor={COZY.teal}
-                top={185}
-            />
-
-            {/* Baris Ilustrasi Baby Props */}
-            <div
-                style={{
-                    position: 'absolute',
-                    top: 385,
-                    left: 80,
-                    right: 80,
-                    display: 'flex',
-                    justifyContent: 'space-around',
-                    alignItems: 'flex-end',
-                }}
-            >
-                <SquashBounce delay={10}>
-                    <FloatingAsset name="stroller" size={185} bobAmp={6} />
-                </SquashBounce>
-                <SquashBounce delay={20}>
-                    <FloatingAsset name="pacifier" size={145} bobAmp={7} phase={1.2} />
-                </SquashBounce>
-                <SquashBounce delay={30}>
-                    <FloatingAsset name="baby_shoes" size={160} bobAmp={6} phase={2.1} />
-                </SquashBounce>
-            </div>
-
-            {/* Beat 2: 3 Pertanyaan Kunci (Staggered tepat di timing suara!) */}
-            <DepthFocus activeFrom={194} blurPx={3} dimOpacity={0.35}>
-                <div
-                    style={{
-                        position: 'absolute',
-                        top: 635,
-                        left: 74,
-                        right: 74,
-                        display: 'flex',
-                        flexDirection: 'column',
-                        gap: 18,
-                    }}
-                >
-                    {showQ1 && (
-                        <SquashBounce delay={60} idleBob={false} style={{ width: '100%' }}>
-                            <CozyCard
-                                bg="#FFFDF9"
-                                padding="20px 28px"
-                                style={{ width: '100%', display: 'flex', alignItems: 'center', gap: 20 }}
-                            >
-                                <LibraryAsset name="clock" size={66} />
-                                <div
-                                    style={{
-                                        fontFamily: THEME.fonts.heading,
-                                        fontSize: 32,
-                                        fontWeight: 900,
-                                        color: COZY.brown,
-                                    }}
-                                >
-                                    1. Kapan siap punya anak?
-                                </div>
-                            </CozyCard>
-                        </SquashBounce>
-                    )}
-
-                    {showQ2 && (
-                        <SquashBounce delay={98} idleBob={false} style={{ width: '100%' }}>
-                            <CozyCard
-                                bg="#FFFDF9"
-                                padding="20px 28px"
-                                style={{ width: '100%', display: 'flex', alignItems: 'center', gap: 20 }}
-                            >
-                                <LibraryAsset name="baby_shoes" size={66} />
-                                <div
-                                    style={{
-                                        fontFamily: THEME.fonts.heading,
-                                        fontSize: 32,
-                                        fontWeight: 900,
-                                        color: COZY.brown,
-                                    }}
-                                >
-                                    2. Berapa jumlah anak yang diinginkan?
-                                </div>
-                            </CozyCard>
-                        </SquashBounce>
-                    )}
-
-                    {showQ3 && (
-                        <SquashBounce delay={126} idleBob={false} style={{ width: '100%' }}>
-                            <CozyCard
-                                bg="#FFFDF9"
-                                padding="20px 28px"
-                                style={{ width: '100%', display: 'flex', alignItems: 'center', gap: 20 }}
-                            >
-                                <LibraryAsset name="heart" size={66} />
-                                <div
-                                    style={{
-                                        fontFamily: THEME.fonts.heading,
-                                        fontSize: 32,
-                                        fontWeight: 900,
-                                        color: COZY.brown,
-                                    }}
-                                >
-                                    3. Siapa ambil peran pengasuhan?
-                                </div>
-                            </CozyCard>
-                        </SquashBounce>
-                    )}
-                </div>
-            </DepthFocus>
-
-            {/* Beat 3: Beda Ekspektasi -> Tekanan Batin Bertahun-Tahun */}
-            {showPressure && (
-                <div
-                    style={{
-                        position: 'absolute',
-                        top: 720,
-                        left: 64,
-                        right: 64,
-                        zIndex: 18,
-                    }}
-                >
-                    <SquashBounce delay={194} idleBob={false} style={{ width: '100%' }}>
-                        <CozyCard bg="#FFF4F2" padding="28px 32px" radius={32} style={{ width: '100%' }}>
-                            <div
-                                style={{
-                                    display: 'flex',
-                                    alignItems: 'center',
-                                    justifyContent: 'space-between',
-                                    gap: 18,
-                                    marginBottom: 18,
-                                }}
-                            >
-                                <div
-                                    style={{
-                                        flex: 1,
-                                        background: '#FFFDF9',
-                                        border: `3px solid ${COZY.brown}`,
-                                        borderRadius: 20,
-                                        padding: '14px 18px',
-                                        textAlign: 'center',
-                                    }}
-                                >
+                            <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
+                                <LibraryAsset name="coin_jar" size={115} />
+                                <div>
                                     <div
                                         style={{
                                             fontFamily: THEME.fonts.heading,
-                                            fontSize: 22,
-                                            fontWeight: 800,
-                                            color: '#7A5B47',
-                                        }}
-                                    >
-                                        Ekspektasi A
-                                    </div>
-                                    <div
-                                        style={{
-                                            fontFamily: THEME.fonts.heading,
-                                            fontSize: 28,
+                                            fontSize: 26,
                                             fontWeight: 900,
                                             color: COZY.brown,
-                                            marginTop: 4,
                                         }}
                                     >
-                                        &ldquo;Langsung punya!&rdquo;
-                                    </div>
-                                </div>
-                                <LibraryAsset name="cross" size={64} />
-                                <div
-                                    style={{
-                                        flex: 1,
-                                        background: '#FFFDF9',
-                                        border: `3px solid ${COZY.brown}`,
-                                        borderRadius: 20,
-                                        padding: '14px 18px',
-                                        textAlign: 'center',
-                                    }}
-                                >
-                                    <div
-                                        style={{
-                                            fontFamily: THEME.fonts.heading,
-                                            fontSize: 22,
-                                            fontWeight: 800,
-                                            color: '#7A5B47',
-                                        }}
-                                    >
-                                        Ekspektasi B
+                                        Pos Rumah Tangga
                                     </div>
                                     <div
                                         style={{
-                                            fontFamily: THEME.fonts.heading,
-                                            fontSize: 28,
-                                            fontWeight: 900,
-                                            color: COZY.brown,
-                                            marginTop: 4,
+                                            fontFamily: THEME.fonts.body,
+                                            fontSize: 21,
+                                            fontWeight: 700,
+                                            color: COZY.teal,
                                         }}
                                     >
-                                        &ldquo;Tunda 2 tahun&rdquo;
+                                        Jelas &amp; aman tiap bulan
                                     </div>
                                 </div>
                             </div>
 
-                            <div
-                                style={{
-                                    display: 'flex',
-                                    alignItems: 'center',
-                                    justifyContent: 'center',
-                                    gap: 14,
-                                    background: COZY.coral,
-                                    color: '#FFFDF9',
-                                    borderRadius: 18,
-                                    border: `3px solid ${COZY.brown}`,
-                                    padding: '12px 20px',
-                                    fontFamily: THEME.fonts.heading,
-                                    fontSize: 28,
-                                    fontWeight: 900,
-                                }}
-                            >
-                                <LibraryAsset name="warning" size={46} celShadow={false} />
-                                Diam-diam Jadi Tekanan Batin Bertahun-Tahun
+                            <LibraryAsset name="check" size={64} />
+
+                            <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
+                                <LibraryAsset name="money_envelope" size={115} />
+                                <div>
+                                    <div
+                                        style={{
+                                            fontFamily: THEME.fonts.heading,
+                                            fontSize: 26,
+                                            fontWeight: 900,
+                                            color: COZY.brown,
+                                        }}
+                                    >
+                                        Pos Orang Tua
+                                    </div>
+                                    <div
+                                        style={{
+                                            fontFamily: THEME.fonts.body,
+                                            fontSize: 21,
+                                            fontWeight: 700,
+                                            color: '#9A6340',
+                                        }}
+                                    >
+                                        Rutin, ikhlas &amp; berkah
+                                    </div>
+                                </div>
                             </div>
                         </CozyCard>
                     </SquashBounce>
@@ -1933,21 +1665,20 @@ export const Scene07: React.FC<SceneComponentProps> = ({ scene }) => {
 };
 
 /* ============================================================================
- * SCENE 08 — PENUTUP & SOFT CTA (0..266 fr | Wanita)
- * "Obrolannya memang nggak romantis, tapi justru ini yang bikin rumah tangga
- *  tetap tenang. Simpan video ini dan kirim ke pasanganmu buat bahan obrolan
- *  akhir pekan ini."
+ * SCENE 08 — PENUTUP & SOFT CTA (0..198 fr | Lia)
+ * "Setuju nggak kalau urutan nafkah ini wajib disepakati sebelum lamaran?
+ *  Kirim ke pasanganmu biar satu frekuensi."
  * ========================================================================== */
 export const Scene08: React.FC<SceneComponentProps> = ({ scene }) => {
     const frame = useCurrentFrame();
-    const showCta = frame >= 146;
+    const showCta = frame >= 122;
     const pulse = 1 + Math.sin(frame * 0.16) * 0.03;
 
     return (
         <EditorialStage
             scene={scene}
             bgFrom={COZY.cream}
-            bgTo={COZY.mint}
+            bgTo={COZY.peach}
             showRays={true}
             ogiExpr="happy"
             liaExpr="happy"
@@ -1956,136 +1687,82 @@ export const Scene08: React.FC<SceneComponentProps> = ({ scene }) => {
             bothActive={true}
         >
             <ParticleBurst
-                triggerFrame={150}
+                triggerFrame={126}
                 x={540}
-                y={780}
+                y={740}
                 colors={[COZY.gold, COZY.teal, COZY.coral]}
                 count={22}
             />
-            <MicroSfx at={12} type="chime_cta" volume={0.3} />
-            <MicroSfx at={74} type="ding" volume={0.28} />
-            <MicroSfx at={150} type="pop" volume={0.3} />
-            <MicroSfx at={190} type="chime_cta" volume={0.32} />
+            <MicroSfx at={10} type="chime_cta" volume={0.3} />
+            <MicroSfx at={124} type="pop" volume={0.3} />
 
             <EditorialHeader
-                eyebrow="Kunci Rumah Tangga Tenang"
-                title="Obrolan Dewasa ="
-                highlight="Nikah Tenang"
+                eyebrow="Obrolan Sebelum Lamaran"
+                title="Biar Pasangan"
+                highlight="Satu Frekuensi"
                 highlightColor={COZY.teal}
-                top={165}
+                top={155}
             />
 
-            {/* Beat 1: Rumah Tangga Tetap Tenang */}
-            <DepthFocus activeFrom={146} blurPx={4} dimOpacity={0.3}>
-                <div
-                    style={{
-                        position: 'absolute',
-                        top: 395,
-                        left: 80,
-                        right: 80,
-                        display: 'flex',
-                        flexDirection: 'column',
-                        alignItems: 'center',
-                        gap: 24,
-                    }}
-                >
-                    <SquashBounce delay={10}>
-                        <CozyCard
-                            bg="#FFFDF9"
-                            padding="34px 48px"
-                            radius={36}
-                            style={{
-                                display: 'flex',
-                                alignItems: 'center',
-                                gap: 32,
-                            }}
-                        >
-                            <LibraryAsset name="sparkle" size={96} />
-                            <FloatingAsset name="house_cozy" size={240} bobAmp={7} />
-                            <LibraryAsset name="check" size={110} />
-                        </CozyCard>
-                    </SquashBounce>
-
-                    <SquashBounce delay={66} idleBob={false}>
+            {/* Hero Kartu Kesepakatan: Agreement Hands + Ring */}
+            <div
+                style={{
+                    position: 'absolute',
+                    top: 380,
+                    left: 74,
+                    right: 74,
+                    display: 'flex',
+                    flexDirection: 'column',
+                    alignItems: 'center',
+                    gap: 24,
+                }}
+            >
+                <SquashBounce delay={10} idleBob={false} style={{ width: '100%' }}>
+                    <CozyCard
+                        bg="#FFFDF9"
+                        padding="28px 38px"
+                        radius={36}
+                        style={{
+                            width: '100%',
+                            display: 'flex',
+                            flexDirection: 'column',
+                            alignItems: 'center',
+                        }}
+                    >
                         <div
                             style={{
-                                background: COZY.teal,
-                                color: '#FFFDF9',
-                                border: `4px solid ${COZY.brown}`,
+                                background: COZY.gold,
+                                color: COZY.brown,
+                                border: `3px solid ${COZY.brown}`,
                                 borderRadius: 999,
-                                padding: '12px 34px',
+                                padding: '6px 24px',
                                 fontFamily: THEME.fonts.heading,
-                                fontSize: 32,
+                                fontSize: 24,
                                 fontWeight: 900,
-                                boxShadow: `0 8px 0 ${THEME.colors.celShadow}`,
+                                marginBottom: 16,
                             }}
                         >
-                            Kelar Sebelum Lamaran = Hati Lebih Tenang
+                            SEPAKATI URUTAN NAFKAH SEBELUM LAMARAN
                         </div>
-                    </SquashBounce>
-                </div>
-            </DepthFocus>
 
-            {/* Beat 2: Soft CTA — Kopi + Kalender Akhir Pekan + Simpan & Kirim Pasangan */}
-            {showCta && (
-                <div
-                    style={{
-                        position: 'absolute',
-                        top: 410,
-                        left: 64,
-                        right: 64,
-                        display: 'flex',
-                        flexDirection: 'column',
-                        alignItems: 'center',
-                        gap: 26,
-                        zIndex: 20,
-                    }}
-                >
-                    <SquashBounce delay={146} idleBob={false}>
-                        <CozyCard
-                            bg="#FFFDF9"
-                            padding="30px 42px"
-                            radius={36}
+                        <div
                             style={{
-                                width: 880,
                                 display: 'flex',
-                                flexDirection: 'column',
                                 alignItems: 'center',
+                                justifyContent: 'center',
+                                gap: 40,
                             }}
                         >
-                            <div
-                                style={{
-                                    background: COZY.gold,
-                                    color: COZY.brown,
-                                    border: `3px solid ${COZY.brown}`,
-                                    borderRadius: 999,
-                                    padding: '6px 24px',
-                                    fontFamily: THEME.fonts.heading,
-                                    fontSize: 24,
-                                    fontWeight: 900,
-                                    marginBottom: 18,
-                                }}
-                            >
-                                AGENDA OBROLAN AKHIR PEKAN INI
-                            </div>
+                            <FloatingAsset name="agreement_hands" size={230} bobAmp={6} />
+                            <LibraryAsset name="sparkle" size={86} />
+                            <FloatingAsset name="ring" size={210} bobAmp={6} phase={1.4} />
+                        </div>
+                    </CozyCard>
+                </SquashBounce>
 
-                            <div
-                                style={{
-                                    display: 'flex',
-                                    alignItems: 'center',
-                                    justifyContent: 'center',
-                                    gap: 48,
-                                }}
-                            >
-                                <FloatingAsset name="coffee_cup" size={220} bobAmp={6} />
-                                <LibraryAsset name="heart" size={92} />
-                                <FloatingAsset name="weekend_calendar" size={225} bobAmp={6} phase={1.4} />
-                            </div>
-                        </CozyCard>
-                    </SquashBounce>
-
-                    {/* Dual Tombol CTA Simpan & Kirim */}
-                    <SquashBounce delay={172} idleBob={false}>
+                {/* Dual Tombol CTA Komen & Kirim Pasangan */}
+                {showCta && (
+                    <SquashBounce delay={122} idleBob={false}>
                         <div
                             style={{
                                 display: 'flex',
@@ -2109,8 +1786,8 @@ export const Scene08: React.FC<SceneComponentProps> = ({ scene }) => {
                                     color: COZY.brown,
                                 }}
                             >
-                                <LibraryAsset name="bookmark" size={52} celShadow={false} />
-                                SIMPAN VIDEO
+                                <LibraryAsset name="comment" size={50} celShadow={false} />
+                                SETUJU? KOMEN!
                             </div>
 
                             <div
@@ -2129,13 +1806,13 @@ export const Scene08: React.FC<SceneComponentProps> = ({ scene }) => {
                                     color: '#FFFDF9',
                                 }}
                             >
-                                <LibraryAsset name="share" size={52} celShadow={false} />
+                                <LibraryAsset name="share" size={50} celShadow={false} />
                                 KIRIM PASANGAN
                             </div>
                         </div>
                     </SquashBounce>
-                </div>
-            )}
+                )}
+            </div>
         </EditorialStage>
     );
 };
