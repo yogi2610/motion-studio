@@ -11,7 +11,7 @@ import {
 } from 'remotion';
 import { AmbientParticles, ParticleBurst } from '../FXEngine';
 import { KineticCaption } from '../KineticCaption';
-import { MascotExpression, MascotRig } from '../MascotRig';
+import { HandGesture, MascotExpression, MascotRig } from '../MascotRig';
 import {
     ChatBubble,
     CozyStageBg,
@@ -115,15 +115,18 @@ export const PromoConceptC: React.FC<PromoConceptCProps> = ({
     const isPhase3 = frame >= 339 && frame < CLOSING_START; // Pria pamer live preview undangan
     const isClosing = frame >= CLOSING_START; // Penutup romantis + logo MenikahBersama
 
-    // Ekspresi dinamis maskot pasangan (Pria di kiri, Wanita di kanan)
+    // Ekspresi dinamis pasangan maskot resmi Ogi (pria, kiri) & Lia (wanita, kanan)
+    // Catatan: folder pria & wanita punya 6 ekspresi: idle, happy, shock, smug, think, worried
     const priaExpr: MascotExpression = isPhase1
-        ? 'think'
-        : frame < 235
-            ? 'shock'
+        ? 'worried'
+        : isPhase2
+            ? frame < 235
+                ? 'shock'
+                : 'happy'
             : isPhase3
                 ? frame < 444
                     ? 'smug'
-                    : 'point'
+                    : 'happy'
                 : 'happy';
 
     const wanitaExpr: MascotExpression = isPhase1
@@ -131,12 +134,33 @@ export const PromoConceptC: React.FC<PromoConceptCProps> = ({
         : isPhase2
             ? frame < 218
                 ? 'smug'
-                : 'point'
+                : 'happy'
             : isPhase3
                 ? frame < 490
                     ? 'shock'
                     : 'happy'
                 : 'happy';
+
+    const priaHand: HandGesture | undefined = isPhase1
+        ? 'wave'
+        : isPhase3
+            ? frame < 444
+                ? 'point'
+                : 'thumbs_up'
+            : isClosing
+                ? 'ok'
+                : undefined;
+
+    const wanitaHand: HandGesture | undefined = isPhase2
+        ? frame < 218
+            ? 'ok'
+            : 'point'
+        : isClosing
+            ? 'thumbs_up'
+            : undefined;
+
+    const priaActive = isPhase1 || isPhase3 || isClosing;
+    const wanitaActive = isPhase2 || isClosing;
 
     // Pilih screen aktif di dalam mockup HP saat Phase 2 & 3
     let phoneAsset: LibraryAssetName = 'app_dashboard';
@@ -427,24 +451,36 @@ export const PromoConceptC: React.FC<PromoConceptCProps> = ({
                     </div>
                 )}
 
-                {/* === DUAL MASCOT COUPLE (Saling Berhadapan & Talking-Bounce per Pembicara!) === */}
+                {/* === DUAL MASCOT COUPLE: Ogi (Pria) & Lia (Wanita) + ChibiHand === */}
                 <MascotRig
+                    character="pria"
                     expression={priaExpr}
                     words={PROMO_C_PRIA_WORDS}
-                    size={285}
+                    isActive={priaActive}
+                    badgeLabel="Ogi"
+                    hand={priaHand}
+                    handSide="right"
+                    size={265}
                     x={-265}
-                    y={310}
+                    y={300}
                     flipX={false}
                     enterDelay={0}
+                    enterFrom="left"
                 />
                 <MascotRig
+                    character="wanita"
                     expression={wanitaExpr}
                     words={PROMO_C_WANITA_WORDS}
-                    size={285}
-                    x={225}
-                    y={310}
-                    flipX={true}
+                    isActive={wanitaActive}
+                    badgeLabel="Lia"
+                    hand={wanitaHand}
+                    handSide="left"
+                    size={265}
+                    x={255}
+                    y={300}
+                    flipX={false}
                     enterDelay={6}
+                    enterFrom="right"
                 />
 
                 {/* Hati kecil di antara pasangan saat closing */}

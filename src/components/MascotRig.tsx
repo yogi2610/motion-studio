@@ -47,10 +47,10 @@ export interface CharacterProfile {
 
 export const CHARACTER_PROFILES: Record<string, CharacterProfile> = {
     default: {
-        label: 'Maskot',
-        folder: '',
-        accentColor: THEME.colors.accentMustard,
-        surfaceTint: THEME.colors.surface,
+        label: 'Ogi',
+        folder: 'pria',
+        accentColor: THEME.colors.accentTeal,
+        surfaceTint: '#E6F4F1',
     },
     pria: {
         label: 'Ogi',

@@ -15,6 +15,11 @@ import {
 } from '../components/FXEngine';
 import { KineticCaption } from '../components/KineticCaption';
 import {
+    HandGesture,
+    MascotExpression,
+    MascotRig,
+} from '../components/MascotRig';
+import {
     ChatBubble,
     ChecklistCard,
     CozyStageBg,
@@ -176,33 +181,7 @@ const EditorialHeader: React.FC<{
     );
 };
 
-/** Pill badge kecil untuk menandai penutur (Pria / Wanita) secara halus di sudut kanan atas */
-const SpeakerTag: React.FC<{ role: 'pria' | 'wanita' }> = ({ role }) => {
-    const isPria = role === 'pria';
-    return (
-        <div
-            style={{
-                position: 'absolute',
-                top: 90,
-                right: 54,
-                background: isPria ? '#E3F2FD' : '#FCE4EC',
-                border: `3px solid ${COZY.brown}`,
-                borderRadius: 999,
-                padding: '6px 16px',
-                fontFamily: THEME.fonts.heading,
-                fontSize: 20,
-                fontWeight: 800,
-                color: COZY.brown,
-                boxShadow: `0 4px 0 ${THEME.colors.celShadow}`,
-                zIndex: 25,
-            }}
-        >
-            {isPria ? 'POV Calon Suami' : 'POV Calon Istri'}
-        </div>
-    );
-};
-
-/** Wrapper panggung full-screen 3-lapis (CozyStageBg + Parallax + CameraShake + Grain + Caption) */
+/** Wrapper panggung full-screen 3-lapis + pasangan maskot resmi Ogi (pria) & Lia (wanita) */
 const EditorialStage: React.FC<{
     scene: SceneTiming;
     bgFrom: string;
@@ -213,6 +192,11 @@ const EditorialStage: React.FC<{
     topicLabel?: string;
     shakeTrigger?: number;
     shakeIntensity?: number;
+    ogiExpr?: MascotExpression;
+    liaExpr?: MascotExpression;
+    ogiHand?: HandGesture;
+    liaHand?: HandGesture;
+    bothActive?: boolean;
     children: React.ReactNode;
 }> = ({
     scene,
@@ -224,9 +208,14 @@ const EditorialStage: React.FC<{
     topicLabel,
     shakeTrigger,
     shakeIntensity = 12,
+    ogiExpr = 'idle',
+    liaExpr = 'idle',
+    ogiHand,
+    liaHand,
+    bothActive = false,
     children,
 }) => {
-    const speakerRole = scene.speaker === 'wanita' ? 'wanita' : 'pria';
+    const isPriaSpeaking = scene.speaker !== 'wanita';
     const stageContent = (
         <SceneCamera
             fromZoom={1.0}
@@ -271,7 +260,36 @@ const EditorialStage: React.FC<{
             {topicStep !== undefined && (
                 <TopicProgressBar current={topicStep} total={5} label={topicLabel} />
             )}
-            {topicStep === undefined && <SpeakerTag role={speakerRole} />}
+
+            {/* Pasangan Maskot Resmi Channel: Ogi (kiri) & Lia (kanan) */}
+            <MascotRig
+                character="pria"
+                expression={ogiExpr}
+                words={scene.words}
+                isActive={bothActive || isPriaSpeaking}
+                badgeLabel="Ogi"
+                hand={ogiHand}
+                handSide="right"
+                size={215}
+                x={-300}
+                y={330}
+                enterDelay={0}
+                enterFrom="left"
+            />
+            <MascotRig
+                character="wanita"
+                expression={liaExpr}
+                words={scene.words}
+                isActive={bothActive || !isPriaSpeaking}
+                badgeLabel="Lia"
+                hand={liaHand}
+                handSide="left"
+                size={215}
+                x={300}
+                y={330}
+                enterDelay={4}
+                enterFrom="right"
+            />
 
             <KineticCaption words={scene.words} variant="reels" />
             <PaperGrainOverlay opacity={0.1} />
@@ -349,6 +367,10 @@ export const Scene01: React.FC<SceneComponentProps> = ({ scene }) => {
             showRays={showTundaStamp}
             shakeTrigger={114}
             shakeIntensity={18}
+            ogiExpr={showTundaStamp ? 'shock' : showFiveTopics ? 'think' : 'smug'}
+            liaExpr={showTundaStamp ? 'shock' : 'worried'}
+            ogiHand={showTundaStamp ? 'stop' : 'point'}
+            bothActive={showTundaStamp}
         >
             <ImpactFlash triggerFrame={114} color="#FFF4E0" />
             {showTundaStamp && <SpeedLines opacity={0.14} />}
@@ -616,6 +638,9 @@ export const Scene02: React.FC<SceneComponentProps> = ({ scene }) => {
             bgTo={COZY.sand}
             shakeTrigger={82}
             shakeIntensity={12}
+            ogiExpr={showConflict ? 'worried' : 'idle'}
+            liaExpr={showConflict ? 'shock' : 'think'}
+            liaHand={showConflict ? 'stop' : 'point'}
         >
             <MicroSfx at={10} type="pop" volume={0.28} />
             <MicroSfx at={82} type="nope" volume={0.34} />
@@ -693,13 +718,13 @@ export const Scene02: React.FC<SceneComponentProps> = ({ scene }) => {
                 <div
                     style={{
                         position: 'absolute',
-                        top: 660,
+                        top: 610,
                         left: 68,
                         right: 68,
                         display: 'flex',
                         flexDirection: 'column',
                         alignItems: 'center',
-                        gap: 22,
+                        gap: 16,
                     }}
                 >
                     <SquashBounce delay={80} idleBob={false}>
@@ -708,9 +733,9 @@ export const Scene02: React.FC<SceneComponentProps> = ({ scene }) => {
                                 background: COZY.coral,
                                 color: '#FFFDF9',
                                 fontFamily: THEME.fonts.heading,
-                                fontSize: 34,
+                                fontSize: 32,
                                 fontWeight: 900,
-                                padding: '10px 28px',
+                                padding: '8px 26px',
                                 borderRadius: 999,
                                 border: `4px solid ${COZY.brown}`,
                                 boxShadow: `0 7px 0 ${THEME.colors.celShadow}`,
@@ -723,17 +748,17 @@ export const Scene02: React.FC<SceneComponentProps> = ({ scene }) => {
                     <SquashBounce delay={88}>
                         <CozyCard
                             bg="#FFF4F2"
-                            padding="26px 34px"
+                            padding="18px 30px"
                             style={{
-                                width: 920,
+                                width: 880,
                                 display: 'flex',
                                 alignItems: 'center',
                                 justifyContent: 'space-around',
                             }}
                         >
-                            <LibraryAsset name="fire" size={120} />
-                            <FloatingAsset name="house_smoke" size={230} bobAmp={7} />
-                            <LibraryAsset name="exclamation" size={120} />
+                            <LibraryAsset name="fire" size={105} />
+                            <FloatingAsset name="house_smoke" size={190} bobAmp={6} />
+                            <LibraryAsset name="exclamation" size={105} />
                         </CozyCard>
                     </SquashBounce>
 
@@ -778,6 +803,9 @@ export const Scene03: React.FC<SceneComponentProps> = ({ scene }) => {
             topicLabel="Tempat Tinggal"
             shakeTrigger={168}
             shakeIntensity={10}
+            ogiExpr={showConflict ? 'worried' : 'think'}
+            liaExpr={showConflict ? 'worried' : 'idle'}
+            ogiHand={showConflict ? undefined : 'point'}
         >
             <MicroSfx at={12} type="ding" volume={0.3} />
             <MicroSfx at={70} type="pop" volume={0.28} />
@@ -914,26 +942,26 @@ export const Scene03: React.FC<SceneComponentProps> = ({ scene }) => {
                 <div
                     style={{
                         position: 'absolute',
-                        top: 745,
+                        top: 660,
                         left: 64,
                         right: 64,
                         display: 'flex',
                         flexDirection: 'column',
-                        gap: 18,
+                        gap: 14,
                     }}
                 >
                     <SquashBounce delay={164} idleBob={false} style={{ width: '100%' }}>
                         <CozyCard
                             bg="#FFF4F2"
-                            padding="20px 28px"
+                            padding="16px 24px"
                             style={{
                                 width: '100%',
                                 display: 'flex',
                                 alignItems: 'center',
-                                gap: 22,
+                                gap: 18,
                             }}
                         >
-                            <LibraryAsset name="house_smoke" size={130} />
+                            <LibraryAsset name="house_smoke" size={110} />
                             <div style={{ flex: 1 }}>
                                 <div
                                     style={{
@@ -1012,6 +1040,9 @@ export const Scene04: React.FC<SceneComponentProps> = ({ scene }) => {
             topicLabel="Manajemen Gaji"
             shakeTrigger={216}
             shakeIntensity={10}
+            ogiExpr={showSuspicion ? 'shock' : 'idle'}
+            liaExpr={showConflict ? 'worried' : 'think'}
+            liaHand={showConflict ? 'stop' : 'point'}
         >
             <MicroSfx at={10} type="coin" volume={0.3} />
             <MicroSfx at={92} type="pop" volume={0.28} />
@@ -1122,12 +1153,12 @@ export const Scene04: React.FC<SceneComponentProps> = ({ scene }) => {
                 <div
                     style={{
                         position: 'absolute',
-                        top: 745,
+                        top: 685,
                         left: 64,
                         right: 64,
                         display: 'flex',
                         flexDirection: 'column',
-                        gap: 18,
+                        gap: 14,
                     }}
                 >
                     <SquashBounce delay={210} idleBob={false} style={{ width: '100%' }}>
@@ -1252,6 +1283,10 @@ export const Scene05: React.FC<SceneComponentProps> = ({ scene }) => {
             topicLabel="Utang Lama"
             shakeTrigger={275}
             shakeIntensity={14}
+            ogiExpr={showShock ? 'shock' : 'think'}
+            liaExpr={showShock ? 'shock' : 'worried'}
+            ogiHand={showShock ? 'stop' : 'point'}
+            bothActive={frame >= 275}
         >
             <ImpactFlash triggerFrame={275} color="#FFE5E0" />
             <MicroSfx at={10} type="stamp" volume={0.3} />
@@ -1316,7 +1351,7 @@ export const Scene05: React.FC<SceneComponentProps> = ({ scene }) => {
                 <div
                     style={{
                         position: 'absolute',
-                        top: 720,
+                        top: 685,
                         left: 64,
                         right: 64,
                         zIndex: 18,
@@ -1454,6 +1489,9 @@ export const Scene06: React.FC<SceneComponentProps> = ({ scene }) => {
             topicLabel="Batas Keluarga"
             shakeTrigger={265}
             shakeIntensity={12}
+            ogiExpr={boundaryBlur ? 'worried' : 'idle'}
+            liaExpr={boundaryBlur ? 'shock' : 'smug'}
+            liaHand={boundaryBlur ? 'stop' : 'point'}
         >
             <MicroSfx at={10} type="whoosh" volume={0.28} />
             <MicroSfx at={82} type="scribble" volume={0.28} />
@@ -1574,12 +1612,12 @@ export const Scene06: React.FC<SceneComponentProps> = ({ scene }) => {
                 <div
                     style={{
                         position: 'absolute',
-                        top: 760,
+                        top: 725,
                         left: 64,
                         right: 64,
                         display: 'flex',
                         flexDirection: 'column',
-                        gap: 18,
+                        gap: 16,
                     }}
                 >
                     <SquashBounce delay={220} idleBob={false} style={{ width: '100%' }}>
@@ -1656,6 +1694,9 @@ export const Scene07: React.FC<SceneComponentProps> = ({ scene }) => {
             topicLabel="Rencana Anak"
             shakeTrigger={198}
             shakeIntensity={10}
+            ogiExpr={showPressure ? 'worried' : 'think'}
+            liaExpr={showPressure ? 'worried' : 'idle'}
+            ogiHand={showPressure ? undefined : 'point'}
         >
             <MicroSfx at={12} type="ding" volume={0.3} />
             <MicroSfx at={62} type="pop" volume={0.28} />
@@ -1780,7 +1821,7 @@ export const Scene07: React.FC<SceneComponentProps> = ({ scene }) => {
                 <div
                     style={{
                         position: 'absolute',
-                        top: 750,
+                        top: 720,
                         left: 64,
                         right: 64,
                         zIndex: 18,
@@ -1908,6 +1949,11 @@ export const Scene08: React.FC<SceneComponentProps> = ({ scene }) => {
             bgFrom={COZY.cream}
             bgTo={COZY.mint}
             showRays={true}
+            ogiExpr="happy"
+            liaExpr="happy"
+            ogiHand={showCta ? 'thumbs_up' : 'wave'}
+            liaHand={showCta ? 'ok' : 'wave'}
+            bothActive={true}
         >
             <ParticleBurst
                 triggerFrame={150}
