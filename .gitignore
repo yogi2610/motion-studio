@@ -7,6 +7,8 @@ out/
 *.mp4
 *.mov
 *.webm
+# Tetap simpan video aset sumber di Brand Asset Library (mis. live_preview.mp4)
+!public/library/**/*.mp4
 
 # Python & audio scratch
 __pycache__/

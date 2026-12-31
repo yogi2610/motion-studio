@@ -130,7 +130,8 @@ export const TopicProgressBar: React.FC<{
     current: number;
     total: number;
     label?: string;
-}> = ({ current, total, label }) => {
+    top?: number;
+}> = ({ current, total, label, top = 78 }) => {
     const frame = useCurrentFrame();
     const { fps } = useVideoConfig();
     const pop = spring({ fps, frame, config: THEME.spring.snappy });
@@ -139,7 +140,7 @@ export const TopicProgressBar: React.FC<{
         <div
             style={{
                 position: 'absolute',
-                top: 78,
+                top,
                 left: 64,
                 right: 110,
                 display: 'flex',

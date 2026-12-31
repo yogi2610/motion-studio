@@ -9,6 +9,10 @@ import {
 import { linearTiming, TransitionSeries } from '@remotion/transitions';
 import { slide } from '@remotion/transitions/slide';
 import { zoomThrough } from './components/FXEngine';
+import { PromoConceptA, PromoConceptB, PromoConceptC } from './components/promo';
+import { PROMO_DURATION_FRAMES } from './library/promoTiming';
+import { PROMO_B_DURATION_FRAMES } from './library/promoBTiming';
+import { PROMO_C_DURATION_FRAMES } from './library/promoCTiming';
 // Ganti ke './scenes/VideoScenes' saat mulai produksi video baru via SKILL.md
 import { SCENE_COMPONENTS, Scene01 } from './scenes/VideoScenes';
 import { SCENES, SceneTiming } from './scenes/timing';
@@ -16,10 +20,33 @@ import { SCENES, SceneTiming } from './scenes/timing';
 /** Durasi overlap transisi antaradegan (8 frame ≈ 0,26 detik pada 30 fps) */
 export const TRANSITION_FRAMES = 8;
 
+export type PromoConceptType = 'A' | 'B' | 'C' | 'none';
+
 // === SAKLAR ASET STUDIO ===
 const USE_MASCOT_PLACEHOLDER = false; // Ubah ke false setelah PNG ada di public/mascot/
 const ENABLE_SFX = true;            // Ubah ke true setelah MP3 ada di public/sfx/
 const ENABLE_BGM = false;           // Ubah ke true setelah file ada di public/bgm/main.mp3
+/**
+ * Pilih template promo MenikahBersama yang ditempel di akhir video:
+ * - 'A'    : Anti-Drama Setelah Sepakat (27,1 detik)
+ * - 'B'    : 2-in-1 Launch Showcase (29,1 detik)
+ * - 'C'    : POV Pasangan Santai + Maskot Bebek (24,1 detik)
+ * - 'none' : Tanpa promo outro
+ */
+export const PROMO_CONCEPT: PromoConceptType = 'A' as PromoConceptType;
+
+export function getPromoDurationFrames(): number {
+    switch (PROMO_CONCEPT) {
+        case 'A':
+            return PROMO_DURATION_FRAMES;
+        case 'B':
+            return PROMO_B_DURATION_FRAMES;
+        case 'C':
+            return PROMO_C_DURATION_FRAMES;
+        default:
+            return 0;
+    }
+}
 
 // === PENGATURAN MIXING AUDIO (GAYA KURZGESAGT) ===
 const BGM_FILE = 'bgm/main.mp3';
@@ -213,6 +240,33 @@ export const MainVideo: React.FC = () => {
             }
         }
     });
+
+    const selectedPromo: PromoConceptType = PROMO_CONCEPT;
+    const promoDuration = getPromoDurationFrames();
+    if (selectedPromo !== 'none' && promoDuration > 0) {
+        const promoFramesWithTransition = promoDuration + TRANSITION_FRAMES;
+        sequenceItems.push(
+            <TransitionSeries.Transition
+                key="transition-promo-outro"
+                presentation={zoomThrough({ direction: 'in', maxScale: 2.6 })}
+                timing={linearTiming({ durationInFrames: TRANSITION_FRAMES })}
+            />
+        );
+        sequenceItems.push(
+            <TransitionSeries.Sequence
+                key={`scene-promo-${selectedPromo}`}
+                durationInFrames={promoFramesWithTransition}
+            >
+                {selectedPromo === 'A' ? (
+                    <PromoConceptA durationInFrames={promoFramesWithTransition} />
+                ) : selectedPromo === 'B' ? (
+                    <PromoConceptB durationInFrames={promoFramesWithTransition} />
+                ) : (
+                    <PromoConceptC durationInFrames={promoFramesWithTransition} />
+                )}
+            </TransitionSeries.Sequence>
+        );
+    }
 
     return (
         <AbsoluteFill>

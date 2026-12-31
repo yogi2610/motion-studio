@@ -49,6 +49,24 @@ export const LIBRARY_ASSETS = {
 
     // === 4. TEKSTUR ===
     paper_grain: 'library/textures/paper_grain.png',
+
+    // === 5. BRAND PROMO (MenikahBersama — menikahbersama.my.id) ===
+    logo_menikahbersama: 'library/brand/logo_menikahbersama.png',
+    app_dashboard: 'library/brand/app_dashboard.jpg',
+    app_budget: 'library/brand/app_budget.jpg',
+    app_checklist: 'library/brand/app_checklist.jpg',
+    app_kua: 'library/brand/app_kua.jpg',
+    app_rundown: 'library/brand/app_rundown.jpg',
+    app_seragam: 'library/brand/app_seragam.jpg',
+    app_seserahan: 'library/brand/app_seserahan.jpg',
+    app_tamu: 'library/brand/app_tamu.jpg',
+    studio_tema: 'library/brand/studio_tema.jpg',
+    studio_efek: 'library/brand/studio_efek.jpg',
+    studio_mempelai: 'library/brand/studio_mempelai.jpg',
+} as const;
+
+export const BRAND_VIDEOS = {
+    live_preview: 'library/brand/live_preview.mp4',
 } as const;
 
 export type LibraryAssetName = keyof typeof LIBRARY_ASSETS;
