@@ -81,14 +81,22 @@ Setelah user memberikan aset:
    - Pilih preset warna dari `THEME_PRESETS` (`cozyWarm`, `freshNature`, `cosmicDark`) di `src/theme.ts`, dan tambahkan `<PaperGrainOverlay />` untuk sentuhan ilustrasi *cozy* premium.
 3. **Aturan Retensi 2–3 Detik (*Visual Beat*):** Jangan biarkan layar statis atau hanya *bobbing* lebih dari 3 detik. Pecah adegan panjang menjadi beberapa *visual beat* (`SquashBounce`, `DepthFocus`, `SketchAnnotate`, `ChecklistCard`, `CameraShake`, `ParticleBurst`) yang disinkronkan persis ke `startFrame` kata kunci di `timing.ts`.
 4. **Hook 0–3 Detik Berdampak Tinggi:** Jangan pakai template header polos di adegan pertama—gunakan tipografi kinetik besar, coretan/stempel animasi, dan gerak *overshoot spring* untuk menghentikan *scroll*. Untuk konten daftar (*listicle*), tampilkan **progress tracker (`1/N` s/d `N/N`)** di atas layar.
-5. **Canvas Full-Screen & Kedalaman 3 Lapis:**
+5. **Canvas Full-Screen & Kedalaman 3 Lapis + Maskot Ogi & Lia Bergantian & Bebas:**
    - Latar (`depth={-0.35}`): pola bergerak halus (`CozyStageBg`) — hindari latar warna polos kosong.
    - Tengah (`depth={0}`): seluruh aset gambar dari user + `GroundingShadow` + **micro-UI / diagram vektor SVG** (`ChatBubble`, `ChecklistCard`, bar progres) agar skenario terasa nyata.
+   - **Maskot Ogi (`pria`) & Lia (`wanita`) — Muncul Bergantian Sesuai Suara Aktif:**
+     - Gunakan ukuran besar (`265–385 px`) dengan gerakan napas/bicara tenang (anti-wobble berlebihan).
+     - **TIDAK perlu selalu menampilkan kedua maskot sekaligus di layar** (satu aktif + satu redup/fade). Munculkan kepala **bergantian sesuai siapa yang sedang bicara berdasarkan analisis suara audio** (suara cowok → tampilkan **Ogi**; suara cewek → tampilkan **Lia**).
+     - **Boleh tidak memunculkan maskot sama sekali** pada segmen/adegan tertentu jika tampilan fokus ke grafis/diagram/ilustrasi terasa lebih bersih dan kuat.
+     - **Posisi bebas di seluruh kanvas `1080×1920`:** Jangan terpaku di bawah layar; maskot boleh masuk, mengintip, atau berpindah bebas di area atas, tengah, samping, pojok, maupun bawah sesuai ritme visual.
+   - **Gestur Tangan Chibi (`<ChibiHand>`):** Tidak perlu menempel di samping kepala maskot; tempatkan dan gerakkan bebas di mana saja di kanvas untuk menunjuk angka, kartu, checklist, atau tombol CTA.
    - Depan (`depth={+0.25}`): partikel atmosfer halus (`AmbientParticles`).
 6. **Micro-SFX (12 SFX Studio) & Subtitle Modern:**
    - Pasang **micro-SFX di dalam adegan** lewat `<MicroSfx at={frame} type="..." />` (`pop`, `whoosh`, `ding`, `click`, `stamp`, `bubble_chat`, `scribble`, `riser`, `coin`, `tick`, `nope`, `chime_cta`) tepat di frame aksi.
    - Gunakan `<KineticCaption variant="reels" />` dengan sorotan warna semantik (coral untuk konflik/peringatan, teal untuk solusi/CTA, mustard untuk kata kunci umum).
 7. Satukan seluruh layer visual dengan track **voiceover asli utuh** (tanpa potong/speed-up) serta **musik latar (BGM)** dengan *audio ducking* bila user menyertakan musik.
+8. **Aturan Jeda Video Promosi Lanjutan (Wajib 0,3 Detik):**
+   - Jika video dilengkapi dengan **video promosi lanjutan** di bagian akhir (setelah CTA penutup video utama), **wajib berikan jeda tepat `0,3 detik` (`9 frame` pada 30 fps)** di antara berakhirnya CTA video utama dan dimulainya video promosi lanjutan agar perpindahannya cepat, rapi, dan tidak memutus ritme penonton.
 
 ---
 

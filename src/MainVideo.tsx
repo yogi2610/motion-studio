@@ -7,8 +7,10 @@ import {
     useVideoConfig,
 } from 'remotion';
 import { linearTiming, TransitionSeries } from '@remotion/transitions';
+import { fade } from '@remotion/transitions/fade';
 import { slide } from '@remotion/transitions/slide';
 import { zoomThrough } from './components/FXEngine';
+import { CozyStageBg, PaperGrainOverlay } from './components/ReelsKit';
 import { PromoConceptA, PromoConceptB, PromoConceptC } from './components/promo';
 import { PROMO_DURATION_FRAMES } from './library/promoTiming';
 import { PROMO_B_DURATION_FRAMES } from './library/promoBTiming';
@@ -16,9 +18,13 @@ import { PROMO_C_DURATION_FRAMES } from './library/promoCTiming';
 // Ganti ke './scenes/VideoScenes' saat mulai produksi video baru via SKILL.md
 import { SCENE_COMPONENTS, Scene01 } from './scenes/VideoScenes';
 import { SCENES, SceneTiming } from './scenes/timing';
+import { THEME, THEME_PRESETS } from './theme';
 
 /** Durasi overlap transisi antaradegan (8 frame ≈ 0,26 detik pada 30 fps) */
 export const TRANSITION_FRAMES = 8;
+
+/** Jeda wajib 0,3 detik (9 frame @ 30 fps) antara CTA akhir & video promosi lanjutan */
+export const PROMO_GAP_FRAMES = 9;
 
 export type PromoConceptType = 'A' | 'B' | 'C' | 'none';
 
@@ -35,7 +41,7 @@ const ENABLE_BGM = false;           // Ubah ke true setelah file ada di public/b
  */
 export const PROMO_CONCEPT: PromoConceptType = 'A' as PromoConceptType;
 
-export function getPromoDurationFrames(): number {
+export function getRawPromoFrames(): number {
     switch (PROMO_CONCEPT) {
         case 'A':
             return PROMO_DURATION_FRAMES;
@@ -46,6 +52,12 @@ export function getPromoDurationFrames(): number {
         default:
             return 0;
     }
+}
+
+/** Total tambahan durasi untuk Root.tsx (sudah termasuk jeda wajib 0,3 detik sebelum promo) */
+export function getPromoDurationFrames(): number {
+    const raw = getRawPromoFrames();
+    return raw > 0 ? PROMO_GAP_FRAMES + raw : 0;
 }
 
 // === PENGATURAN MIXING AUDIO (GAYA KURZGESAGT) ===
@@ -242,27 +254,68 @@ export const MainVideo: React.FC = () => {
     });
 
     const selectedPromo: PromoConceptType = PROMO_CONCEPT;
-    const promoDuration = getPromoDurationFrames();
-    if (selectedPromo !== 'none' && promoDuration > 0) {
-        const promoFramesWithTransition = promoDuration + TRANSITION_FRAMES;
+    const rawPromoDuration = getRawPromoFrames();
+    if (selectedPromo !== 'none' && rawPromoDuration > 0) {
+        // Jeda tepat 0,3 detik (9 frame) antara berakhirnya CTA utama dan mulainya Promo:
+        // gapSeq = PROMO_GAP_FRAMES + 2 * TRANSITION_FRAMES agar setelah 2 overlap transisi (8 + 8),
+        // PromoConcept mulai tepat 9 frame (0,30s) setelah akhir video utama & selesai tanpa terpotong!
+        const gapSequenceDuration = PROMO_GAP_FRAMES + TRANSITION_FRAMES * 2;
         sequenceItems.push(
             <TransitionSeries.Transition
-                key="transition-promo-outro"
-                presentation={zoomThrough({ direction: 'in', maxScale: 2.6 })}
+                key="transition-cta-to-gap"
+                presentation={fade()}
+                timing={linearTiming({ durationInFrames: TRANSITION_FRAMES })}
+            />
+        );
+        sequenceItems.push(
+            <TransitionSeries.Sequence
+                key="scene-promo-gap-300ms"
+                durationInFrames={gapSequenceDuration}
+            >
+                <AbsoluteFill
+                    style={{
+                        backgroundColor: THEME_PRESETS.cozyWarm.bgPrimary,
+                        display: 'flex',
+                        flexDirection: 'column',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        gap: 20,
+                    }}
+                >
+                    <CozyStageBg />
+                    <div
+                        style={{
+                            display: 'flex',
+                            gap: 16,
+                            zIndex: 10,
+                        }}
+                    >
+                        <div style={{ width: 22, height: 22, borderRadius: '50%', backgroundColor: THEME.colors.accentTeal, border: `4px solid ${THEME.stroke.color}` }} />
+                        <div style={{ width: 22, height: 22, borderRadius: '50%', backgroundColor: THEME.colors.accentCoral, border: `4px solid ${THEME.stroke.color}` }} />
+                        <div style={{ width: 22, height: 22, borderRadius: '50%', backgroundColor: THEME.colors.accentMustard, border: `4px solid ${THEME.stroke.color}` }} />
+                    </div>
+                    <PaperGrainOverlay />
+                </AbsoluteFill>
+            </TransitionSeries.Sequence>
+        );
+        sequenceItems.push(
+            <TransitionSeries.Transition
+                key="transition-gap-to-promo"
+                presentation={fade()}
                 timing={linearTiming({ durationInFrames: TRANSITION_FRAMES })}
             />
         );
         sequenceItems.push(
             <TransitionSeries.Sequence
                 key={`scene-promo-${selectedPromo}`}
-                durationInFrames={promoFramesWithTransition}
+                durationInFrames={rawPromoDuration}
             >
                 {selectedPromo === 'A' ? (
-                    <PromoConceptA durationInFrames={promoFramesWithTransition} />
+                    <PromoConceptA durationInFrames={rawPromoDuration} />
                 ) : selectedPromo === 'B' ? (
-                    <PromoConceptB durationInFrames={promoFramesWithTransition} />
+                    <PromoConceptB durationInFrames={rawPromoDuration} />
                 ) : (
-                    <PromoConceptC durationInFrames={promoFramesWithTransition} />
+                    <PromoConceptC durationInFrames={rawPromoDuration} />
                 )}
             </TransitionSeries.Sequence>
         );
@@ -271,7 +324,7 @@ export const MainVideo: React.FC = () => {
     return (
         <AbsoluteFill>
             {/* Voiceover utama utuh tanpa dipotong/dipercepat */}
-            <Audio src={staticFile('audio/nafkah_prioritas_full.wav')} volume={1} />
+            <Audio src={staticFile('audio/evaluasi_mingguan_full.wav')} volume={1} />
             {/* Musik latar global dengan auto-ducking, fade-in/out, dan loop */}
             {ENABLE_BGM && (
                 <Audio src={staticFile(BGM_FILE)} loop volume={getBgmVolume} />
