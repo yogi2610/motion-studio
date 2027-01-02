@@ -458,8 +458,6 @@ export const SpeedLines: React.FC<SpeedLinesProps> = ({
     const { width, height } = useVideoConfig();
 
     const localFrame = frame - activeFrom;
-    if (localFrame < 0) return null;
-    if (durationFrames !== undefined && localFrame > durationFrames) return null;
 
     const lines = useMemo(() => {
         return Array.from({ length: count }, (_, i) => ({
@@ -469,6 +467,9 @@ export const SpeedLines: React.FC<SpeedLinesProps> = ({
             phase: random(`${seed}-p-${i}`) * 20,
         }));
     }, [count, seed]);
+
+    if (localFrame < 0) return null;
+    if (durationFrames !== undefined && localFrame > durationFrames) return null;
 
     const cx = width / 2;
     const cy = height / 2;
